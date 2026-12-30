@@ -1,0 +1,221 @@
+const https = require('https');
+const fs = require('fs');
+const path = require('path');
+
+const DEFAULT_CITY = 'Pimpri Chinchwad, Maharashtra';
+const OUT_FILE = path.join(__dirname, '..', 'public', 'data.json');
+
+const MARKET_SYMBOLS = [
+  { symbol: '^NSEI', name: 'NIFTY 50' },
+  { symbol: '^NSEBANK', name: 'BANK NIFTY' },
+  { symbol: '^BSESN', name: 'BSE SENSEX' }
+];
+
+function httpsGet(url, headers) {
+  return new Promise((resolve, reject) => {
+    https
+      .get(url, { timeout: 10000, headers: headers || { 'User-Agent': 'ipad2-dashboard/1.0' } }, (res) => {
+        let body = '';
+        res.on('data', (chunk) => {
+          body += chunk;
+        });
+        res.on('end', () => resolve({ status: res.statusCode, body }));
+      })
+      .on('error', reject)
+      .on('timeout', function () {
+        this.destroy(new Error('Request timed out'));
+      });
+  });
+}
+
+function getAqiCategory(aqi) {
+  if (aqi === null || aqi === undefined || Number.isNaN(aqi)) return { label: 'Unavailable', level: 'unknown' };
+  if (aqi <= 50) return { label: 'Good', level: 'good' };
+  if (aqi <= 100) return { label: 'Moderate', level: 'moderate' };
+  if (aqi <= 150) return { label: 'Unhealthy (Sensitive)', level: 'sensitive' };
+  if (aqi <= 200) return { label: 'Unhealthy', level: 'unhealthy' };
+  if (aqi <= 300) return { label: 'Very Unhealthy', level: 'very-unhealthy' };
+  return { label: 'Hazardous', level: 'hazardous' };
+}
+
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&hellip;/g, '...')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractTag(block, tag) {
+  const match = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'));
+  return match ? decodeHtmlEntities(match[1]) : '';
+}
+
+async function fetchWeatherAndAqi() {
+  const url = `https://wttr.in/${encodeURIComponent(DEFAULT_CITY)}?format=j1`;
+  const res = await httpsGet(url);
+  const json = JSON.parse(res.body);
+  const cur = json.current_condition && json.current_condition[0];
+  const area = json.nearest_area && json.nearest_area[0];
+  const today = json.weather && json.weather[0];
+  const astro = today && today.astronomy && today.astronomy[0];
+  if (!cur) throw new Error('Invalid weather response');
+
+  const areaName = area && area.areaName && area.areaName[0] ? area.areaName[0].value : DEFAULT_CITY;
+  const lat = area && area.latitude ? area.latitude : null;
+  const lon = area && area.longitude ? area.longitude : null;
+
+  let rainChance = 0;
+  if (today && Array.isArray(today.hourly)) {
+    for (const h of today.hourly) {
+      const ch = Number(h.chanceofrain || 0);
+      if (ch > rainChance) rainChance = ch;
+    }
+  }
+
+  const result = {
+    city: areaName,
+    tempC: Number(cur.temp_C),
+    tempF: Number(cur.temp_F),
+    feelsLikeC: Number(cur.FeelsLikeC),
+    feelsLikeF: Number(cur.FeelsLikeF),
+    highC: today ? Number(today.maxtempC) : null,
+    lowC: today ? Number(today.mintempC) : null,
+    highF: today ? Number(today.maxtempF) : null,
+    lowF: today ? Number(today.mintempF) : null,
+    humidity: Number(cur.humidity),
+    windKmph: Number(cur.windspeedKmph),
+    windDir: cur.winddir16Point || '',
+    uvIndex: Number(cur.uvIndex || 0),
+    rainChance,
+    condition: cur.weatherDesc && cur.weatherDesc[0] ? cur.weatherDesc[0].value : 'Unknown',
+    sunrise: astro ? astro.sunrise : '--',
+    sunset: astro ? astro.sunset : '--',
+    moonPhase: astro ? astro.moon_phase : '--',
+    aqi: null,
+    aqiLabel: 'Unavailable',
+    aqiLevel: 'unknown',
+    pm25: null,
+    pm10: null
+  };
+
+  if (lat && lon) {
+    try {
+      const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(
+        lat
+      )}&longitude=${encodeURIComponent(lon)}&current=us_aqi,pm2_5,pm10`;
+      const aqiRes = await httpsGet(aqiUrl);
+      const aqiJson = JSON.parse(aqiRes.body);
+      if (aqiJson && aqiJson.current) {
+        const aqiVal =
+          typeof aqiJson.current.us_aqi === 'number' ? Math.round(aqiJson.current.us_aqi) : null;
+        const cat = getAqiCategory(aqiVal);
+        result.aqi = aqiVal;
+        result.aqiLabel = cat.label;
+        result.aqiLevel = cat.level;
+        result.pm25 =
+          typeof aqiJson.current.pm2_5 === 'number' ? Number(aqiJson.current.pm2_5.toFixed(1)) : null;
+        result.pm10 =
+          typeof aqiJson.current.pm10 === 'number' ? Number(aqiJson.current.pm10.toFixed(1)) : null;
+      }
+    } catch (err) {
+      console.warn('AQI fetch failed:', err.message);
+    }
+  }
+
+  return result;
+}
+
+async function fetchTechNews() {
+  const res = await httpsGet('https://feeds.arstechnica.com/arstechnica/index');
+  const itemMatches = res.body.match(/<item>[\s\S]*?<\/item>/gi) || [];
+  const items = [];
+  for (let i = 0; i < itemMatches.length && items.length < 8; i++) {
+    const block = itemMatches[i];
+    const title = extractTag(block, 'title');
+    const url = extractTag(block, 'link');
+    let summary = extractTag(block, 'description');
+    if (summary.length > 260) {
+      summary = summary.slice(0, 257).replace(/\s+\S*$/, '') + '...';
+    }
+    if (title) {
+      items.push({
+        title,
+        summary: summary || 'Tap headline to read full story.',
+        url: url || 'https://arstechnica.com',
+        source: 'Ars Technica'
+      });
+    }
+  }
+  return items;
+}
+
+async function fetchMarkets() {
+  const results = [];
+  for (const entry of MARKET_SYMBOLS) {
+    try {
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
+        entry.symbol
+      )}?interval=1d&range=1d`;
+      const res = await httpsGet(url, { 'User-Agent': 'Mozilla/5.0' });
+      const json = JSON.parse(res.body);
+      const meta = json.chart && json.chart.result && json.chart.result[0] && json.chart.result[0].meta;
+      const price = meta.regularMarketPrice;
+      const prev = typeof meta.chartPreviousClose === 'number' ? meta.chartPreviousClose : price;
+      const change = price - prev;
+      const changePct = prev > 0 ? (change / prev) * 100 : 0;
+      results.push({
+        name: entry.name,
+        symbol: entry.symbol,
+        price: Number(price.toFixed(2)),
+        change: Number(change.toFixed(2)),
+        changePct: Number(changePct.toFixed(2))
+      });
+    } catch (err) {
+      console.warn(`Market fetch failed for ${entry.symbol}:`, err.message);
+      results.push({ name: entry.name, symbol: entry.symbol, price: null, change: 0, changePct: 0 });
+    }
+  }
+  return results;
+}
+
+async function main() {
+  const [weather, news, markets] = await Promise.all([
+    fetchWeatherAndAqi().catch((err) => {
+      console.warn('Weather fetch failed:', err.message);
+      return null;
+    }),
+    fetchTechNews().catch((err) => {
+      console.warn('News fetch failed:', err.message);
+      return [];
+    }),
+    fetchMarkets().catch((err) => {
+      console.warn('Markets fetch failed:', err.message);
+      return [];
+    })
+  ]);
+
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    weather,
+    news,
+    markets
+  };
+
+  fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
+  console.log('Wrote', OUT_FILE, 'at', payload.updatedAt);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

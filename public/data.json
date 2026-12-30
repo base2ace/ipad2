@@ -1,0 +1,101 @@
+{
+  "updatedAt": "2026-12-30T16:00:50.311Z",
+  "weather": {
+    "city": "Pimpri",
+    "tempC": 25,
+    "tempF": 76,
+    "feelsLikeC": 25,
+    "feelsLikeF": 76,
+    "highC": 30,
+    "lowC": 19,
+    "highF": 87,
+    "lowF": 65,
+    "humidity": 46,
+    "windKmph": 4,
+    "windDir": "NNW",
+    "uvIndex": 0,
+    "rainChance": 5,
+    "condition": "Clear ",
+    "sunrise": "07:07 AM",
+    "sunset": "06:08 PM",
+    "moonPhase": "Last Quarter",
+    "aqi": 86,
+    "aqiLabel": "Moderate",
+    "aqiLevel": "moderate",
+    "pm25": 27.8,
+    "pm10": 28.7
+  },
+  "news": [
+    {
+      "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+      "summary": "Op-ed: A fridge should keep food cold, even without the latest software.",
+      "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
+      "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Politics overrules personal experience: partisanship and antidepressants",
+      "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
+      "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+      "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
+      "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
+      "summary": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
+      "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Film Technica: Our top picks for the best films of 2026",
+      "summary": "Comedy, drama, romcom, biopic, documentary, sci-fi, horror... 2026 gave us a little bit of everything.",
+      "url": "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Trump's attempts to prop up coal aren't working",
+      "summary": "Coal is down over 6% from a year ago, with wind and solar still expanding.",
+      "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Scientists turned fish cells into lasers",
+      "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
+      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+      "source": "Ars Technica"
+    }
+  ],
+  "markets": [
+    {
+      "name": "NIFTY 50",
+      "symbol": "^NSEI",
+      "price": 25078.65,
+      "change": -312.05,
+      "changePct": -1.23
+    },
+    {
+      "name": "BANK NIFTY",
+      "symbol": "^NSEBANK",
+      "price": 62653.45,
+      "change": -738.35,
+      "changePct": -1.16
+    },
+    {
+      "name": "BSE SENSEX",
+      "symbol": "^BSESN",
+      "price": 81642.69,
+      "change": -876.41,
+      "changePct": -1.06
+    }
+  ]
+}
