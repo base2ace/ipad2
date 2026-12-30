@@ -1,8 +1,15 @@
 /* Strict ES5 for iPad 2 (iOS 9.3.5 Safari) compatibility */
 (function () {
-  var use24Hour = localStorage.getItem('dash_24h') === '1';
-  var useFahrenheit = localStorage.getItem('dash_unit') === 'F';
-  var savedCity = localStorage.getItem('dash_city') || 'Pimpri Chinchwad, Maharashtra';
+  function safeGetStorage(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSetStorage(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  var use24Hour = safeGetStorage('dash_24h') === '1';
+  var useFahrenheit = safeGetStorage('dash_unit') === 'F';
+  var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
 
   var clockTimeEl = document.getElementById('clock-time');
@@ -56,7 +63,7 @@
   function ajax(method, url, data, cb) {
     var xhr = new XMLHttpRequest();
     xhr.open(method, url, true);
-    xhr.timeout = 9000;
+    try { xhr.timeout = 9000; } catch (e) {}
     if (data !== null) {
       xhr.setRequestHeader('Content-Type', 'application/json');
     }
@@ -103,7 +110,7 @@
   formatBtn.innerHTML = use24Hour ? '24H' : '12H';
   formatBtn.onclick = function () {
     use24Hour = !use24Hour;
-    localStorage.setItem('dash_24h', use24Hour ? '1' : '0');
+    safeSetStorage('dash_24h', use24Hour ? '1' : '0');
     formatBtn.innerHTML = use24Hour ? '24H' : '12H';
     updateClock();
   };
@@ -249,33 +256,59 @@
   }
 
   // --- Static / GitHub Pages Loader ---
+  function getStaticDataUrls() {
+    var p = window.location.pathname.replace(/\/index\.html$/, '');
+    if (p.slice(-1) !== '/') p += '/';
+    var primary = p + 'data.json?t=' + Date.now();
+    var fallback = p.indexOf('/public/') === -1 ? p + 'public/data.json?t=' + Date.now() : null;
+    return fallback ? [primary, fallback] : [primary];
+  }
+
+  function applyStaticData(data) {
+    statusEl.className = 'status-pill online';
+    statusEl.innerHTML = 'GitHub Pages';
+    if (data.updatedAt) {
+      var d = new Date(data.updatedAt);
+      laptopMetaEl.innerHTML = 'Updated ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    } else {
+      laptopMetaEl.innerHTML = 'Cloud Sync';
+    }
+    if (data.weather) {
+      lastWeather = data.weather;
+      renderWeather();
+    }
+    if (data.news && data.news.length > 0) {
+      newsItems = data.news;
+      newsIndex = 0;
+      renderNewsItem();
+    }
+    if (data.markets) {
+      renderMarkets(data.markets);
+    }
+  }
+
   function loadStaticData() {
-    ajax('GET', 'data.json?t=' + Date.now(), null, function (err, data) {
-      if (err || !data) {
-        statusEl.className = 'status-pill offline';
-        statusEl.innerHTML = 'Offline';
+    var urls = getStaticDataUrls();
+    ajax('GET', urls[0], null, function (err, data) {
+      if (!err && data) {
+        applyStaticData(data);
         return;
       }
-      statusEl.className = 'status-pill online';
-      statusEl.innerHTML = 'GitHub Pages';
-      if (data.updatedAt) {
-        var d = new Date(data.updatedAt);
-        laptopMetaEl.innerHTML = 'Updated ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-      } else {
-        laptopMetaEl.innerHTML = 'Cloud Sync';
+      if (urls[1]) {
+        ajax('GET', urls[1], null, function (err2, data2) {
+          if (!err2 && data2) {
+            applyStaticData(data2);
+            return;
+          }
+          statusEl.className = 'status-pill offline';
+          statusEl.innerHTML = 'Offline';
+          weatherCityEl.innerHTML = 'Data unavailable';
+        });
+        return;
       }
-      if (data.weather) {
-        lastWeather = data.weather;
-        renderWeather();
-      }
-      if (data.news && data.news.length > 0) {
-        newsItems = data.news;
-        newsIndex = 0;
-        renderNewsItem();
-      }
-      if (data.markets) {
-        renderMarkets(data.markets);
-      }
+      statusEl.className = 'status-pill offline';
+      statusEl.innerHTML = 'Offline';
+      weatherCityEl.innerHTML = 'Data unavailable';
     });
   }
 
@@ -351,13 +384,13 @@
 
   saveCityBtn.onclick = function () {
     savedCity = cityInput.value.replace(/^\s+|\s+$/g, '');
-    localStorage.setItem('dash_city', savedCity);
+    safeSetStorage('dash_city', savedCity);
     loadWeather();
   };
 
   unitBtn.onclick = function () {
     useFahrenheit = !useFahrenheit;
-    localStorage.setItem('dash_unit', useFahrenheit ? 'F' : 'C');
+    safeSetStorage('dash_unit', useFahrenheit ? 'F' : 'C');
     unitBtn.innerHTML = useFahrenheit ? '&deg;F' : '&deg;C';
     renderWeather();
   };
@@ -374,7 +407,7 @@
   // --- Notes / Tasks ---
   function saveNotes() {
     if (isStaticHost) {
-      localStorage.setItem('dash_notes', JSON.stringify(notes));
+      safeSetStorage('dash_notes', JSON.stringify(notes));
       return;
     }
     ajax('POST', '/api/notes', { notes: notes }, function () {});
@@ -417,7 +450,7 @@
   function loadNotes() {
     if (isStaticHost) {
       try {
-        var raw = localStorage.getItem('dash_notes');
+        var raw = safeGetStorage('dash_notes');
         notes = raw
           ? JSON.parse(raw)
           : [
