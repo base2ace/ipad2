@@ -77,6 +77,7 @@
 
   var lastWeather = null;
   var lastStaticNotes = null;
+  var lastStaticDataTs = 0;
   var ntfySyncOk = false;
   var lastLocalSaveTs = 0;
   var notes = [];
@@ -468,8 +469,8 @@
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
-      var dataTs = data.updatedAt ? Date.parse(data.updatedAt) : 0;
-      if (!ntfySyncOk && (!lastLocalSaveTs || dataTs > lastLocalSaveTs)) {
+      lastStaticDataTs = data.updatedAt ? Date.parse(data.updatedAt) : 0;
+      if (!ntfySyncOk && (!lastLocalSaveTs || lastStaticDataTs > lastLocalSaveTs)) {
         notesSyncLabelEl.innerHTML = fromCache ? 'Cached' : 'Synced via GitHub Pages';
         notes = data.notes;
         safeSetStorage('dash_notes', JSON.stringify(notes));
@@ -773,9 +774,13 @@
         if (err) {
           ntfySyncOk = false;
           if (lastStaticNotes) {
-            notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
-            notes = lastStaticNotes;
-            renderNotes();
+            if (!lastLocalSaveTs || lastStaticDataTs > lastLocalSaveTs) {
+              notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
+              notes = lastStaticNotes;
+              renderNotes();
+            } else {
+              notesSyncLabelEl.innerHTML = 'Saved locally (iPad SSL limit)';
+            }
             return;
           }
           notesSyncLabelEl.innerHTML = err.message === 'HTTP 0' ? 'Syncing via Pages...' : 'ntfy error (' + err.message + ')';
