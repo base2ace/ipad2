@@ -171,7 +171,7 @@
     }
 
     analogFaceEl.innerHTML =
-      '<svg viewBox="0 0 100 100" width="86" height="86">' +
+      '<svg viewBox="0 0 100 100" width="136" height="136">' +
       '<circle cx="50" cy="50" r="46" fill="#0e1924" stroke="#2c4157" stroke-width="2"/>' +
       ticks +
       '<line x1="50" y1="50" x2="50" y2="26" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" transform="rotate(' + hrDeg + ' 50 50)"/>' +

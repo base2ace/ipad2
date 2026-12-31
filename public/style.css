@@ -171,20 +171,20 @@ html, body {
 }
 
 .analog-wrap {
-  margin-top: 2px;
-  height: 92px;
+  margin-top: 10px;
+  height: 144px;
 }
 
 .analog-face {
   float: left;
-  width: 86px;
-  height: 86px;
-  margin-right: 12px;
+  width: 136px;
+  height: 136px;
+  margin-right: 14px;
 }
 
 .analog-meta {
   overflow: hidden;
-  padding-top: 10px;
+  padding-top: 36px;
 }
 
 .analog-date {
