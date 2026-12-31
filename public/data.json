@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:59:05.189Z",
+  "updatedAt": "2026-12-31T12:03:49.731Z",
   "weather": {
     "city": "Pimpri",
     "tempC": 30,
@@ -19,11 +19,11 @@
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 24,
+    "aqi": 25,
     "aqiLabel": "Good",
     "aqiLevel": "good",
-    "pm25": 14.5,
-    "pm10": 15.3
+    "pm25": 15,
+    "pm10": 15.8
   },
   "news": [
     {
@@ -153,9 +153,9 @@
     {
       "name": "BSE SENSEX",
       "symbol": "^BSESN",
-      "price": 82249.19,
-      "change": 67.19,
-      "changePct": 0.08,
+      "price": 82115.24,
+      "change": -66.76,
+      "changePct": -0.08,
       "spark": [
         81789.87,
         81807.97,
@@ -180,7 +180,7 @@
         82087.15,
         82097.18,
         82115.31,
-        82249.19
+        82115.24
       ]
     }
   ],
