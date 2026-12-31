@@ -47,8 +47,9 @@
   var wWindNumEl = document.getElementById('w-wind-num');
   var windBarEl = document.getElementById('wind-bar');
   var wWindDirEl = document.getElementById('w-wind-dir');
-  var wRainEl = document.getElementById('w-rain');
-  var rainBarEl = document.getElementById('rain-bar');
+  var wUvCardEl = document.getElementById('w-uv-card');
+  var uvBarEl = document.getElementById('uv-bar');
+  var moonCardEl = document.getElementById('moon-card');
 
   var briefingPreviewEl = document.getElementById('briefing-preview');
   var briefingFullEl = document.getElementById('briefing-full');
@@ -265,7 +266,8 @@
     weatherIconEl.innerHTML = getWeatherSvg(lastWeather.condition);
     weatherTempEl.innerHTML = temp;
     weatherCondEl.innerHTML = lastWeather.condition;
-    weatherFeelsEl.innerHTML = 'Feels ' + feels + ' &middot; H ' + hi + ' / L ' + lo;
+    weatherFeelsEl.innerHTML =
+      'Feels ' + feels + ' &middot; H ' + hi + ' / L ' + lo + ' &middot; Rain ' + lastWeather.rainChance + '%';
 
     sunriseEl.innerHTML = to24hShort(lastWeather.sunrise);
     sunsetEl.innerHTML = to24hShort(lastWeather.sunset);
@@ -274,7 +276,11 @@
     // Metric Tiles
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
-      aqiSubEl.innerHTML = 'US AQI &middot; ' + lastWeather.aqiLabel;
+      var pmText =
+        lastWeather.pm25 !== null && lastWeather.pm10 !== null
+          ? 'PM2.5 ' + lastWeather.pm25 + ' · PM10 ' + lastWeather.pm10 + ' &mu;g/m&sup3;'
+          : 'US AQI &middot; ' + lastWeather.aqiLabel;
+      aqiSubEl.innerHTML = pmText;
       var aqiPct = Math.min(100, Math.max(8, Math.round((lastWeather.aqi / 300) * 100)));
       aqiBarEl.style.width = aqiPct + '%';
 
@@ -299,8 +305,9 @@
     windBarEl.style.width = Math.min(100, Math.max(8, Math.round((lastWeather.windKmph / 50) * 100))) + '%';
     wWindDirEl.innerHTML = lastWeather.windDir || 'Calm';
 
-    wRainEl.innerHTML = lastWeather.rainChance + '%';
-    rainBarEl.style.width = Math.min(100, Math.max(4, lastWeather.rainChance)) + '%';
+    wUvCardEl.innerHTML = 'UV ' + lastWeather.uvIndex;
+    uvBarEl.style.width = Math.min(100, Math.max(8, Math.round((lastWeather.uvIndex / 11) * 100))) + '%';
+    moonCardEl.innerHTML = lastWeather.moonPhase || '--';
 
     pm25El.innerHTML = lastWeather.pm25 !== null ? lastWeather.pm25 + ' &mu;g/m&sup3;' : '--';
     pm10El.innerHTML = lastWeather.pm10 !== null ? lastWeather.pm10 + ' &mu;g/m&sup3;' : '--';
