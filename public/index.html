@@ -7,208 +7,154 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="DeskDash">
   <title>DeskDash</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <div class="dashboard">
-    <!-- Top Header -->
+    <!-- Top Bar -->
     <div class="top-bar clearfix">
-      <div class="brand">
-        <span class="brand-icon">
-          <svg viewBox="0 0 20 20" width="16" height="16">
-            <polyline points="2,14 7,9 11,12 18,5" fill="none" stroke="#0b151e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">DeskDash</span>
-      </div>
-      <div class="nav-pills" id="nav-pills">
-        <button class="nav-btn active" data-tab="overview" type="button">Overview</button>
-        <button class="nav-btn" data-tab="briefing" type="button">Briefing</button>
-        <button class="nav-btn" data-tab="notes" type="button">Notes</button>
-      </div>
-    </div>
-
-    <!-- TAB 1: OVERVIEW -->
-    <div class="tab-panel" id="tab-overview">
-      <!-- Row 1: Local Time + Weather -->
-      <div class="hero-row clearfix">
-        <div class="hero-left">
-          <div class="card card-hero card-time">
-            <div class="card-head-sm clearfix">
-              <div class="eyebrow" style="float:left;">LOCAL TIME</div>
-              <button class="pill-toggle" id="clock-mode-btn" type="button">Analog</button>
-            </div>
-            <div id="digital-clock-view">
-              <div class="clock-time" id="clock-time">--:--</div>
-              <div class="clock-date" id="clock-date">Loading...</div>
-            </div>
-            <div id="analog-clock-view" class="analog-wrap clearfix hidden">
-              <div class="analog-face" id="analog-face"></div>
-              <div class="analog-meta">
-                <div class="analog-date" id="analog-date">Loading...</div>
-                <div class="analog-sub" id="analog-sub">--:--</div>
-              </div>
-            </div>
-            <div class="daylight-bar clearfix">
-              <span class="dl-time dl-start" id="sunrise-val">--:--</span>
-              <div class="dl-track-wrap">
-                <div class="dl-track">
-                  <div class="dl-fill" id="daylight-fill" style="width: 50%;"></div>
-                  <div class="dl-dot" id="daylight-sun" style="left: 50%;"></div>
-                </div>
-              </div>
-              <span class="dl-time dl-end" id="sunset-val">--:--</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="card card-hero card-weather">
-            <div class="weather-art" id="weather-icon"></div>
-            <div class="eyebrow" id="weather-city-label">WEATHER</div>
-            <div class="weather-temp" id="weather-temp">--&deg;</div>
-            <div class="weather-cond" id="weather-cond">Loading...</div>
-            <div class="weather-feels" id="weather-feels">Feels --&deg; &middot; H --&deg; / L --&deg;</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Row 2: 4 Metric Tiles -->
-      <div class="metrics-row clearfix">
-        <div class="metric-card">
-          <div class="metric-title">Air quality</div>
-          <div class="metric-big metric-green" id="aqi-val">--</div>
-          <div class="mini-track"><div class="mini-fill fill-green" id="aqi-bar" style="width: 20%;"></div></div>
-          <div class="metric-sub" id="aqi-sub">US AQI &middot; --</div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-title">Humidity</div>
-          <div class="metric-big metric-blue" id="w-humidity">--%</div>
-          <div class="mini-track"><div class="mini-fill fill-blue" id="humidity-bar" style="width: 50%;"></div></div>
-          <div class="metric-sub">Relative</div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-title">Wind</div>
-          <div class="metric-big metric-white"><span id="w-wind-num">--</span> <span class="metric-unit">km/h</span></div>
-          <div class="mini-track"><div class="mini-fill fill-purple" id="wind-bar" style="width: 25%;"></div></div>
-          <div class="metric-sub" id="w-wind-dir">--</div>
-        </div>
-
-        <div class="metric-card metric-card-last">
-          <div class="metric-title">UV &amp; Moon</div>
-          <div class="metric-big metric-amber" id="w-uv-card">--</div>
-          <div class="mini-track"><div class="mini-fill fill-amber" id="uv-bar" style="width: 10%;"></div></div>
-          <div class="metric-sub" id="moon-card">--</div>
-        </div>
-      </div>
-
-      <!-- Row 3: Tech Briefing + Indian Markets -->
-      <div class="bottom-row clearfix">
-        <div class="bottom-left">
-          <div class="card card-bottom">
-            <div class="section-title">Tech briefing</div>
-            <div id="briefing-preview">
-              <div class="brief-item">Loading headlines...</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bottom-right">
-          <div class="card card-bottom">
-            <div class="section-title">Indian markets</div>
-            <div id="markets-grid">
-              <div class="mkt-row">Loading markets...</div>
-            </div>
-            <div class="mkt-footnote" id="markets-footnote">Intraday NSE / BSE movement</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: BRIEFING & SETTINGS -->
-    <div class="tab-panel hidden" id="tab-briefing">
-      <div class="briefing-grid clearfix">
-        <div class="briefing-main">
-          <div class="card">
-            <div class="card-head clearfix">
-              <div class="section-title" style="float:left; margin:0;">Full Tech Briefing</div>
-              <button class="btn btn-sm" id="refresh-news-btn" type="button" style="float:right;">Refresh</button>
-            </div>
-            <div id="briefing-full" class="briefing-full-list"></div>
-          </div>
-        </div>
-        <div class="briefing-side">
-          <div class="card" style="margin-bottom: 14px;">
-            <div class="section-title">Environment Details</div>
-            <div class="detail-row"><span>PM2.5</span><strong id="pm25-val">--</strong></div>
-            <div class="detail-row"><span>PM10</span><strong id="pm10-val">--</strong></div>
-            <div class="detail-row"><span>UV Index</span><strong id="w-uv">--</strong></div>
-            <div class="detail-row"><span>Moon Phase</span><strong id="moon-val">--</strong></div>
-          </div>
-          <div class="card">
-            <div class="section-title">Preferences</div>
-            <div class="pref-row">
-              <label class="pref-label">City</label>
-              <div class="clearfix">
-                <input type="text" id="city-input" class="input-field" placeholder="City name">
-                <button class="btn btn-primary btn-sm" id="save-city-btn" type="button" style="float:right; height:34px;">Set</button>
-              </div>
-            </div>
-            <div class="pref-row clearfix" style="margin-top:12px;">
-              <button class="btn btn-sm" id="toggle-unit-btn" type="button" style="width:48%; float:left;">&deg;C</button>
-              <button class="btn btn-sm" id="toggle-format-btn" type="button" style="width:48%; float:right;">24H</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: NOTES -->
-    <div class="tab-panel hidden" id="tab-notes">
-      <div class="card card-notes">
-        <div class="card-head clearfix">
-          <div class="section-title" style="float:left; margin:0;">Quick Notes &amp; Tasks</div>
-          <div style="float:right;">
-            <span class="muted-text" id="notes-sync-label" style="margin-right:10px;">Local</span>
-            <button class="btn btn-sm" id="toggle-sync-btn" type="button">Sync Setup</button>
-          </div>
-        </div>
-
-        <div class="sync-box hidden" id="sync-box">
-          <div class="sync-desc">
-            Sync tasks between your laptop and iPad 2 using a secret <strong>GitHub Gist</strong>.
-          </div>
-          <div class="sync-row clearfix">
-            <input type="text" id="gist-id-input" class="input-field sync-input" placeholder="Gist ID (paste here to read tasks)">
-            <input type="password" id="gist-token-input" class="input-field sync-input" placeholder="GitHub Token (Gist scope, to add/edit)">
-          </div>
-          <div class="sync-actions clearfix">
-            <button class="btn btn-primary btn-sm" id="save-sync-btn" type="button">Save &amp; Sync</button>
-            <button class="btn btn-sm" id="create-gist-btn" type="button">Create New Sync Gist</button>
-            <span class="muted-text" id="sync-share-url" style="margin-left:10px;"></span>
-          </div>
-        </div>
-
-        <form class="note-form clearfix" id="note-form">
-          <input type="text" id="note-input" class="note-input" placeholder="Add a quick note or task..." maxlength="200">
-          <button class="btn btn-primary note-add-btn" type="submit">+ Add</button>
-        </form>
-        <ul class="notes-list" id="notes-list"></ul>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer-bar clearfix">
-      <div class="footer-left">
+      <div class="brand">DeskDash</div>
+      <div class="top-status">
         <span class="status-dot" id="status-dot"></span>
         <span id="connection-status">Connecting...</span>
       </div>
+    </div>
+
+    <!-- Main 2-Column Split -->
+    <div class="main-split clearfix">
+      <!-- LEFT COLUMN: Weather/Time/Metrics + Daily Motivation -->
+      <div class="col-left">
+        <!-- Unified Time, Weather & 6-Tile Metrics Card -->
+        <div class="card card-main">
+          <!-- Top Hero Split -->
+          <div class="hero-split clearfix">
+            <!-- Local Time -->
+            <div class="hero-time">
+              <div class="clearfix" style="margin-bottom: 6px;">
+                <span class="eyebrow" style="float:left;">LOCAL TIME</span>
+                <button class="pill-mini" id="clock-mode-btn" type="button">Analog</button>
+              </div>
+              <div id="digital-clock-view">
+                <div class="clock-time" id="clock-time">--:--</div>
+                <div class="clock-date" id="clock-date">Loading...</div>
+              </div>
+              <div id="analog-clock-view" class="analog-wrap clearfix hidden">
+                <div class="analog-face" id="analog-face"></div>
+                <div class="analog-meta">
+                  <div class="analog-date" id="analog-date">Loading...</div>
+                  <div class="analog-sub" id="analog-sub">--:--</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- City & Weather -->
+            <div class="hero-weather">
+              <div class="eyebrow" id="weather-city-label">WEATHER</div>
+              <div class="weather-row clearfix">
+                <div class="weather-art" id="weather-icon"></div>
+                <div class="weather-num-wrap">
+                  <div class="weather-temp" id="weather-temp">--&deg;</div>
+                  <div class="weather-cond" id="weather-cond">Loading...</div>
+                </div>
+              </div>
+              <div class="weather-hl" id="weather-feels">H --&deg; / L --&deg;</div>
+            </div>
+          </div>
+
+          <div class="hero-divider"></div>
+
+          <!-- 3x2 Metric Tiles -->
+          <div class="grid-row clearfix">
+            <div class="tile">
+              <div class="tile-label">AQI</div>
+              <div class="tile-val metric-green" id="aqi-val">--</div>
+              <div class="tile-sub" id="aqi-sub">US AQI &middot; --</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">PM2.5</div>
+              <div class="tile-val" id="pm25-val">--</div>
+              <div class="tile-sub">&mu;g/m&sup3;</div>
+            </div>
+            <div class="tile tile-last">
+              <div class="tile-label">PM10</div>
+              <div class="tile-val" id="pm10-val">--</div>
+              <div class="tile-sub">&mu;g/m&sup3;</div>
+            </div>
+          </div>
+
+          <div class="grid-row grid-row-last clearfix">
+            <div class="tile">
+              <div class="tile-label">HUMIDITY</div>
+              <div class="tile-val metric-blue" id="w-humidity">--%</div>
+              <div class="mini-track"><div class="mini-fill fill-blue" id="humidity-bar" style="width: 50%;"></div></div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">WIND</div>
+              <div class="tile-val"><span id="w-wind-num">--</span> <span class="tile-unit">km/h</span></div>
+              <div class="tile-sub" id="w-wind-dir">--</div>
+            </div>
+            <div class="tile tile-last">
+              <div class="tile-label">RAIN CHANCE</div>
+              <div class="tile-val metric-blue" id="w-rain">--%</div>
+              <div class="mini-track"><div class="mini-fill fill-blue" id="rain-bar" style="width: 10%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Motivation Card -->
+        <div class="card card-motivation">
+          <div class="clearfix" style="margin-bottom: 10px;">
+            <span class="eyebrow" style="float:left; line-height:24px;">DAILY MOTIVATION</span>
+            <button class="pill-mini" id="next-quote-btn" type="button">Next &rsaquo;</button>
+          </div>
+          <div class="quote-text" id="quote-text">&ldquo;Small steps taken every day lead to remarkable progress.&rdquo;</div>
+          <div class="quote-meta" id="quote-meta">Thought 1 of 6</div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: To-do Card -->
+      <div class="col-right">
+        <div class="card card-todo">
+          <div class="todo-header clearfix">
+            <div class="todo-title">To-do</div>
+            <div class="todo-badges">
+              <button class="pill-mini" id="toggle-sync-btn" type="button" style="margin-right:6px;">Sync</button>
+              <span class="left-badge" id="todo-left-badge">0 left</span>
+            </div>
+          </div>
+
+          <div class="todo-progress-label" id="todo-progress-label">0 of 0 completed</div>
+          <div class="todo-track"><div class="todo-fill" id="todo-fill" style="width: 0%;"></div></div>
+
+          <!-- Collapsible Gist Sync Panel -->
+          <div class="sync-box hidden" id="sync-box">
+            <input type="text" id="gist-id-input" class="sync-input" placeholder="Gist ID">
+            <input type="password" id="gist-token-input" class="sync-input" placeholder="GitHub Token (Gist)">
+            <div class="clearfix" style="margin-top:6px;">
+              <button class="btn-sync btn-sync-primary" id="save-sync-btn" type="button">Save &amp; Sync</button>
+              <button class="btn-sync" id="create-gist-btn" type="button">New Gist</button>
+            </div>
+            <div class="sync-url" id="sync-share-url"></div>
+          </div>
+
+          <ul class="todo-list" id="notes-list"></ul>
+
+          <form class="todo-form clearfix" id="note-form">
+            <input type="text" id="note-input" class="todo-input" placeholder="Add a task" maxlength="200">
+            <button class="todo-add-btn" type="submit">+</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="footer-bar clearfix">
+      <div class="footer-left" id="footer-weather-info">Weather &amp; status</div>
+      <div class="footer-center" id="notes-sync-label">Tasks</div>
       <div class="footer-right" id="laptop-meta">--</div>
     </div>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
