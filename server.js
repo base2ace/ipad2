@@ -195,7 +195,7 @@ const MARKET_SYMBOLS = [
 function fetchMarketQuote(entry, callback) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
     entry.symbol
-  )}?interval=15m&range=1d`;
+  )}?interval=5m&range=1d`;
 
   https
     .get(url, { timeout: 7000, headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {

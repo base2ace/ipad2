@@ -167,7 +167,7 @@ async function fetchMarkets() {
     try {
       const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
         entry.symbol
-      )}?interval=15m&range=1d`;
+      )}?interval=5m&range=1d`;
       const res = await httpsGet(url, { 'User-Agent': 'Mozilla/5.0' });
       const json = JSON.parse(res.body);
       const result = json.chart && json.chart.result && json.chart.result[0];

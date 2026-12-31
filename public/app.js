@@ -243,16 +243,48 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // --- Weather Hero SVG ---
+  // --- Weather Hero SVG (Realistic radial-gradient sun & clouds) ---
   function getWeatherSvg(cond) {
     var c = (cond || '').toLowerCase();
+    var sunDefs =
+      '<defs>' +
+      '<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>' +
+      '<stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>' +
+      '<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="sunCore" cx="35%" cy="35%" r="65%">' +
+      '<stop offset="0%" stop-color="#fffbeb"/>' +
+      '<stop offset="35%" stop-color="#fde047"/>' +
+      '<stop offset="80%" stop-color="#f59e0b"/>' +
+      '<stop offset="100%" stop-color="#d97706"/>' +
+      '</radialGradient>' +
+      '<linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+      '<stop offset="0%" stop-color="#f8fafc"/>' +
+      '<stop offset="100%" stop-color="#94a3b8"/>' +
+      '</linearGradient>' +
+      '</defs>';
+
     if (c.indexOf('rain') !== -1 || c.indexOf('drizzle') !== -1 || c.indexOf('shower') !== -1) {
-      return '<svg viewBox="0 0 120 120" width="118" height="118"><path d="M30 72h58a18 18 0 0 0 2-35.8A25 25 0 0 0 40 38a16 16 0 0 0-10 34z" fill="#cbd5e1" opacity="0.9"/><line x1="40" y1="84" x2="34" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="84" x2="54" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="84" x2="74" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/></svg>';
+      return '<svg viewBox="0 0 132 132" width="132" height="132">' + sunDefs +
+        '<path d="M32 76h66a19 19 0 0 0 2-37.8A27 27 0 0 0 44 40a17 17 0 0 0-12 36z" fill="url(#cloudGrad)" opacity="0.95"/>' +
+        '<line x1="44" y1="86" x2="37" y2="104" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>' +
+        '<line x1="64" y1="86" x2="57" y2="104" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>' +
+        '<line x1="84" y1="86" x2="77" y2="104" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>' +
+        '</svg>';
     }
     if (c.indexOf('cloud') !== -1 || c.indexOf('overcast') !== -1) {
-      return '<svg viewBox="0 0 120 120" width="118" height="118"><circle cx="64" cy="48" r="34" fill="none" stroke="#a68b5b" stroke-width="1.5" opacity="0.6"/><circle cx="64" cy="48" r="21" fill="#f4b860"/><path d="M28 84h58a14 14 0 0 0 2-27.8A20 20 0 0 0 49 52a13 13 0 0 0-21 32z" fill="#d1d5db"/></svg>';
+      return '<svg viewBox="0 0 132 132" width="132" height="132">' + sunDefs +
+        '<circle cx="78" cy="48" r="38" fill="url(#sunGlow)"/>' +
+        '<circle cx="78" cy="48" r="22" fill="url(#sunCore)"/>' +
+        '<path d="M26 92h64a16 16 0 0 0 2-31.8A23 23 0 0 0 49 56a15 15 0 0 0-23 36z" fill="url(#cloudGrad)" opacity="0.96"/>' +
+        '</svg>';
     }
-    return '<svg viewBox="0 0 120 120" width="118" height="118"><circle cx="64" cy="54" r="38" fill="none" stroke="#a68b5b" stroke-width="1.5" opacity="0.55"/><g stroke="#a68b5b" stroke-width="1.5" opacity="0.65"><line x1="64" y1="8" x2="64" y2="20"/><line x1="64" y1="88" x2="64" y2="100"/><line x1="18" y1="54" x2="30" y2="54"/><line x1="98" y1="54" x2="110" y2="54"/><line x1="31" y1="21" x2="40" y2="30"/><line x1="88" y1="78" x2="97" y2="87"/><line x1="31" y1="87" x2="40" y2="78"/><line x1="88" y1="30" x2="97" y2="21"/></g><circle cx="64" cy="54" r="22" fill="#f4b860"/></svg>';
+    return '<svg viewBox="0 0 132 132" width="132" height="132">' + sunDefs +
+      '<circle cx="68" cy="62" r="56" fill="url(#sunGlow)"/>' +
+      '<circle cx="68" cy="62" r="38" fill="#fbbf24" opacity="0.16"/>' +
+      '<circle cx="68" cy="62" r="27" fill="url(#sunCore)"/>' +
+      '</svg>';
   }
 
   function renderWeather() {
@@ -393,10 +425,10 @@
     }
   }
 
-  // --- Indian Markets with Real SVG Sparklines ---
-  function buildSparkSvg(points, color) {
+  // --- Indian Markets with Real SVG Sparklines & Gradient Fill ---
+  function buildSparkSvg(points, color, uid) {
     if (!points || points.length < 2) {
-      return '<svg viewBox="0 0 100 22" width="100%" height="22"><line x1="0" y1="11" x2="100" y2="11" stroke="' + color + '" stroke-width="1.8" opacity="0.5"/></svg>';
+      return '<svg viewBox="0 0 110 28" width="100%" height="28"><line x1="2" y1="14" x2="108" y2="14" stroke="' + color + '" stroke-width="1.8" opacity="0.5"/></svg>';
     }
     var min = points[0];
     var max = points[0];
@@ -406,12 +438,26 @@
     }
     var range = max - min || 1;
     var coords = [];
+    var lastX = 2;
+    var lastY = 14;
     for (var j = 0; j < points.length; j++) {
-      var x = Math.round((j / (points.length - 1)) * 96) + 2;
-      var y = Math.round(19 - ((points[j] - min) / range) * 16);
+      var x = Math.round((j / (points.length - 1)) * 102) + 2;
+      var y = Math.round(24 - ((points[j] - min) / range) * 20);
       coords.push(x + ',' + y);
+      lastX = x;
+      lastY = y;
     }
-    return '<svg viewBox="0 0 100 22" width="100%" height="22"><polyline points="' + coords.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var gradId = 'spk_' + uid;
+    var areaPoints = '2,27 ' + coords.join(' ') + ' ' + lastX + ',27';
+    return '<svg viewBox="0 0 110 28" width="100%" height="28">' +
+      '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+      '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.32"/>' +
+      '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      '<polygon points="' + areaPoints + '" fill="url(#' + gradId + ')"/>' +
+      '<polyline points="' + coords.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + lastX + '" cy="' + lastY + '" r="2.6" fill="' + color + '"/>' +
+      '</svg>';
   }
 
   function renderMarkets(items) {
@@ -432,7 +478,7 @@
 
       var sparkEl = document.createElement('div');
       sparkEl.className = 'mkt-spark';
-      sparkEl.innerHTML = buildSparkSvg(item.spark, color);
+      sparkEl.innerHTML = buildSparkSvg(item.spark, color, m);
 
       var valEl = document.createElement('div');
       valEl.className = 'mkt-val-wrap';

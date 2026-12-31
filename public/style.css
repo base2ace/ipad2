@@ -250,10 +250,10 @@ html, body {
 /* Weather Hero */
 .weather-art {
   position: absolute;
-  right: 18px;
-  top: 24px;
-  width: 118px;
-  height: 118px;
+  right: 12px;
+  top: 14px;
+  width: 132px;
+  height: 132px;
 }
 
 .weather-temp {
@@ -421,7 +421,7 @@ html, body {
 /* Indian Markets */
 .mkt-row {
   overflow: hidden;
-  padding: 7px 0;
+  padding: 6px 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
@@ -431,24 +431,24 @@ html, body {
 
 .mkt-name {
   float: left;
-  width: 34%;
+  width: 32%;
   font-size: 13px;
   font-weight: bold;
   color: #e2e8f0;
-  line-height: 22px;
+  line-height: 28px;
 }
 
 .mkt-spark {
   float: left;
-  width: 36%;
-  height: 22px;
+  width: 40%;
+  height: 28px;
 }
 
 .mkt-val-wrap {
   float: right;
-  width: 30%;
+  width: 28%;
   text-align: right;
-  line-height: 22px;
+  line-height: 28px;
 }
 
 .mkt-pct {
