@@ -707,7 +707,36 @@ html, body {
 .p-down { color: #f87171; }
 .p-flat { color: #94a3b8; }
 
-@media screen and (max-width: 850px) {
+/* iPad Portrait (keep 60/40 split, show extra widgets on left & taller To-do on right) */
+@media screen and (orientation: portrait) and (min-width: 641px), screen and (max-width: 900px) and (min-width: 641px) {
+  .portrait-only-card {
+    display: block;
+  }
+  .card-todo {
+    height: 768px;
+  }
+  .todo-list {
+    max-height: 555px;
+  }
+  .clock-time {
+    font-size: 56px;
+  }
+  .clock-sec {
+    font-size: 24px;
+  }
+  .weather-temp {
+    font-size: 40px;
+  }
+  .pm-val {
+    font-size: 22px;
+  }
+  .p-sun-val, .p-mkt-val {
+    font-size: 14px;
+  }
+}
+
+/* Mobile Phones (< 640px) */
+@media screen and (max-width: 640px) {
   .col-left, .col-right {
     width: 100%;
     padding: 0;
