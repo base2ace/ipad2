@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="DeskDash">
   <title>DeskDash</title>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <div class="dashboard">
@@ -62,17 +62,14 @@
 
           <div class="hero-divider"></div>
 
-          <!-- 1x2 Metric Tiles (AQI+PM and Humidity) -->
+          <!-- Full-width AQI + Particulates Tile -->
           <div class="grid-row grid-row-last clearfix">
-            <div class="tile tile-2">
+            <div class="tile tile-full">
               <div class="tile-label">AQI &middot; PARTICULATES</div>
-              <div class="tile-val metric-green" id="aqi-val">--</div>
-              <div class="tile-sub" id="aqi-sub">--</div>
-            </div>
-            <div class="tile tile-2 tile-last">
-              <div class="tile-label">HUMIDITY</div>
-              <div class="tile-val metric-blue" id="w-humidity">--%</div>
-              <div class="mini-track"><div class="mini-fill fill-blue" id="humidity-bar" style="width: 50%;"></div></div>
+              <div class="aqi-inline clearfix">
+                <div class="tile-val metric-green aqi-inline-val" id="aqi-val">--</div>
+                <div class="tile-sub aqi-inline-sub" id="aqi-sub">--</div>
+              </div>
             </div>
           </div>
         </div>
@@ -127,6 +124,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

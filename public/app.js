@@ -43,8 +43,6 @@
 
   var aqiValEl = document.getElementById('aqi-val');
   var aqiSubEl = document.getElementById('aqi-sub');
-  var wHumidityEl = document.getElementById('w-humidity');
-  var humidityBarEl = document.getElementById('humidity-bar');
 
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
@@ -330,9 +328,6 @@
       aqiValEl.innerHTML = '--';
       aqiSubEl.innerHTML = 'US AQI &middot; --';
     }
-
-    wHumidityEl.innerHTML = lastWeather.humidity + '%';
-    humidityBarEl.style.width = Math.min(100, Math.max(4, lastWeather.humidity)) + '%';
 
     footerWeatherInfoEl.innerHTML =
       'UV ' + lastWeather.uvIndex + ' &middot; ' + (lastWeather.moonPhase || '') + ' &middot; ' + (lastWeather.sunrise || '') + ' – ' + (lastWeather.sunset || '');

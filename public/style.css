@@ -264,6 +264,30 @@ html, body {
   border-radius: 12px;
 }
 
+.tile-full {
+  width: 100%;
+  margin-right: 0;
+  height: 92px;
+  padding: 14px 18px;
+}
+
+.aqi-inline {
+  margin-top: 2px;
+}
+
+.aqi-inline-val {
+  float: left;
+  margin-right: 16px;
+  line-height: 36px;
+}
+
+.aqi-inline-sub {
+  float: left;
+  font-size: 13px;
+  margin-top: 0;
+  line-height: 36px;
+}
+
 .tile-2 {
   width: 49%;
   margin-right: 2%;
