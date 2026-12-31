@@ -101,7 +101,7 @@
   function ajax(method, url, data, cb) {
     var xhr = new XMLHttpRequest();
     xhr.open(method, url, true);
-    try { xhr.timeout = 9000; } catch (e) {}
+    try { xhr.timeout = 15000; } catch (e) {}
     if (data !== null) {
       xhr.setRequestHeader('Content-Type', 'application/json');
     }
@@ -353,9 +353,12 @@
     return fallback ? [primary, fallback] : [primary];
   }
 
-  function applyStaticData(data) {
-    statusDotEl.className = 'status-dot online';
-    statusEl.innerHTML = 'Dashboard online';
+  function applyStaticData(data, fromCache) {
+    if (!fromCache) {
+      safeSetStorage('dash_static_cache', JSON.stringify(data));
+      statusDotEl.className = 'status-dot online';
+      statusEl.innerHTML = 'Dashboard online';
+    }
     if (data.updatedAt) {
       var d = new Date(data.updatedAt);
       laptopMetaEl.innerHTML = 'Updated ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
@@ -369,7 +372,7 @@
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
       if (!gistSyncOk) {
-        notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
+        notesSyncLabelEl.innerHTML = fromCache ? 'Cached' : 'Synced via GitHub Pages';
         notes = data.notes;
         safeSetStorage('dash_notes', JSON.stringify(notes));
         renderNotes();
@@ -377,28 +380,39 @@
     }
   }
 
+  var staticRetryTimer = null;
+  function scheduleStaticRetry() {
+    if (staticRetryTimer) return;
+    staticRetryTimer = setTimeout(function () {
+      staticRetryTimer = null;
+      loadStaticData();
+    }, 5000);
+  }
+
   function loadStaticData() {
     var urls = getStaticDataUrls();
     ajax('GET', urls[0], null, function (err, data) {
       if (!err && data) {
-        applyStaticData(data);
+        applyStaticData(data, false);
         return;
       }
       if (urls[1]) {
         ajax('GET', urls[1], null, function (err2, data2) {
           if (!err2 && data2) {
-            applyStaticData(data2);
+            applyStaticData(data2, false);
             return;
           }
           statusDotEl.className = 'status-dot offline';
-          statusEl.innerHTML = 'Offline';
-          laptopMetaEl.innerHTML = (err2 ? err2.message : 'Error') + ' (' + urls[1] + ')';
+          statusEl.innerHTML = 'Retrying...';
+          laptopMetaEl.innerHTML = (err2 ? err2.message : 'Error');
+          scheduleStaticRetry();
         });
         return;
       }
       statusDotEl.className = 'status-dot offline';
-      statusEl.innerHTML = 'Offline';
-      laptopMetaEl.innerHTML = (err ? err.message : 'Error') + ' (' + urls[0] + ')';
+      statusEl.innerHTML = 'Retrying...';
+      laptopMetaEl.innerHTML = (err ? err.message : 'Error');
+      scheduleStaticRetry();
     });
   }
 
@@ -623,6 +637,9 @@
               return;
             }
             notesSyncLabelEl.innerHTML = 'Syncing via Pages...';
+            if (isStaticHost) {
+              loadStaticData();
+            }
           }
         );
       });
@@ -659,10 +676,19 @@
 
   updateSyncShareUi();
 
-  // --- Boot ---
+  // --- Boot (Hydrate from cache immediately, then fetch live) ---
   if (isStaticHost) {
+    try {
+      var cachedStatic = safeGetStorage('dash_static_cache');
+      if (cachedStatic) {
+        applyStaticData(JSON.parse(cachedStatic), true);
+      }
+    } catch (e) {}
     loadStaticData();
     setInterval(loadStaticData, 5 * 60 * 1000);
+    window.addEventListener('focus', function () {
+      loadStaticData();
+    }, false);
   } else {
     loadStats();
     loadWeather();
