@@ -386,11 +386,13 @@
           }
           statusDotEl.className = 'status-dot offline';
           statusEl.innerHTML = 'Offline';
+          laptopMetaEl.innerHTML = (err2 ? err2.message : 'Error') + ' (' + urls[1] + ')';
         });
         return;
       }
       statusDotEl.className = 'status-dot offline';
       statusEl.innerHTML = 'Offline';
+      laptopMetaEl.innerHTML = (err ? err.message : 'Error') + ' (' + urls[0] + ')';
     });
   }
 
