@@ -14,24 +14,16 @@
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
 
-  // Parse ?gist=ID or ?ntfy=TOPIC from URL (mutually exclusive)
+  // Parse ?ntfy=TOPIC from URL
   (function () {
     var qs = window.location.search || '';
     var nm = qs.match(/[?&]ntfy=([a-zA-Z0-9_-]+)/);
-    var gm = qs.match(/[?&]gist=([a-zA-Z0-9]+)/);
     if (nm && nm[1]) {
       safeSetStorage('dash_ntfy_topic', nm[1]);
-      safeSetStorage('dash_gist_id', '');
-    } else if (gm && gm[1]) {
-      safeSetStorage('dash_gist_id', gm[1]);
-      safeSetStorage('dash_ntfy_topic', '');
     }
   })();
 
   var ntfyTopic = safeGetStorage('dash_ntfy_topic') || '';
-  var gistId = safeGetStorage('dash_gist_id') || '';
-  var gistToken = safeGetStorage('dash_gist_token') || '';
-  var GIST_FILENAME = 'deskdash-tasks.json';
 
   var clockModeBtn = document.getElementById('clock-mode-btn');
   var digitalViewEl = document.getElementById('digital-clock-view');
@@ -69,10 +61,7 @@
   var toggleSyncBtn = document.getElementById('toggle-sync-btn');
   var syncBoxEl = document.getElementById('sync-box');
   var ntfyTopicInput = document.getElementById('ntfy-topic-input');
-  var gistIdInput = document.getElementById('gist-id-input');
-  var gistTokenInput = document.getElementById('gist-token-input');
   var saveSyncBtn = document.getElementById('save-sync-btn');
-  var createGistBtn = document.getElementById('create-gist-btn');
   var syncShareUrlEl = document.getElementById('sync-share-url');
 
   var noteForm = document.getElementById('note-form');
@@ -87,7 +76,6 @@
 
   var lastWeather = null;
   var lastStaticNotes = null;
-  var gistSyncOk = false;
   var ntfySyncOk = false;
   var lastLocalSaveTs = 0;
   var notes = [];
@@ -451,7 +439,7 @@
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
       var dataTs = data.updatedAt ? Date.parse(data.updatedAt) : 0;
-      if (!gistSyncOk && !ntfySyncOk && (!lastLocalSaveTs || dataTs > lastLocalSaveTs)) {
+      if (!ntfySyncOk && (!lastLocalSaveTs || dataTs > lastLocalSaveTs)) {
         notesSyncLabelEl.innerHTML = fromCache ? 'Cached' : 'Synced via GitHub Pages';
         notes = data.notes;
         safeSetStorage('dash_notes', JSON.stringify(notes));
@@ -536,20 +524,12 @@
     });
   }
 
-  // --- To-do & Sync (ntfy + Gist) ---
+  // --- To-do & Sync (ntfy) ---
   function updateSyncShareUi() {
     if (ntfyTopicInput) ntfyTopicInput.value = ntfyTopic;
-    if (gistIdInput) gistIdInput.value = gistId;
-    if (gistTokenInput) gistTokenInput.value = gistToken;
     if (!syncShareUrlEl) return;
     var base = window.location.origin + window.location.pathname;
-    if (ntfyTopic) {
-      syncShareUrlEl.innerHTML = 'iPad: ' + base + '?ntfy=' + ntfyTopic;
-    } else if (gistId) {
-      syncShareUrlEl.innerHTML = 'iPad: ' + base + '?gist=' + gistId;
-    } else {
-      syncShareUrlEl.innerHTML = '';
-    }
+    syncShareUrlEl.innerHTML = ntfyTopic ? 'iPad: ' + base + '?ntfy=' + ntfyTopic : '';
   }
 
   if (toggleSyncBtn) {
@@ -583,44 +563,11 @@
   if (saveSyncBtn) {
     saveSyncBtn.onclick = function () {
       ntfyTopic = ntfyTopicInput ? ntfyTopicInput.value.replace(/^\s+|\s+$/g, '') : '';
-      gistId = gistIdInput ? gistIdInput.value.replace(/^\s+|\s+$/g, '') : '';
-      gistToken = gistTokenInput ? gistTokenInput.value.replace(/^\s+|\s+$/g, '') : '';
       safeSetStorage('dash_ntfy_topic', ntfyTopic);
-      safeSetStorage('dash_gist_id', gistId);
-      safeSetStorage('dash_gist_token', gistToken);
       updateSyncShareUi();
       loadNotes(true);
     };
   }
-
-  createGistBtn.onclick = function () {
-    var tok = gistTokenInput.value.replace(/^\s+|\s+$/g, '');
-    if (!tok) {
-      alert('Paste your GitHub Token (with Gist permission) first.');
-      return;
-    }
-    gistToken = tok;
-    safeSetStorage('dash_gist_token', gistToken);
-    var filesPayload = {};
-    filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
-    notesSyncLabelEl.innerHTML = 'Creating Gist...';
-    gistAjax(
-      'POST',
-      'https://api.github.com/gists',
-      gistToken,
-      { description: 'DeskDash Synced Tasks', public: false, files: filesPayload },
-      function (err, res) {
-        if (err || !res || !res.id) {
-          notesSyncLabelEl.innerHTML = 'Gist creation failed';
-          return;
-        }
-        gistId = res.id;
-        safeSetStorage('dash_gist_id', gistId);
-        updateSyncShareUi();
-        notesSyncLabelEl.innerHTML = 'Synced via Gist';
-      }
-    );
-  };
 
   function ntfyPost(topic, payloadText, cb) {
     var xhr = new XMLHttpRequest();
@@ -694,21 +641,6 @@
       ntfyPost(ntfyTopic, 'SNAP:' + JSON.stringify(notes), function (err) {
         notesSyncLabelEl.innerHTML = err ? 'ntfy error (' + err.message + ')' : 'Synced via ntfy';
       });
-      return;
-    }
-    if (gistId && gistToken) {
-      var filesPayload = {};
-      filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
-      notesSyncLabelEl.innerHTML = 'Syncing...';
-      gistAjax(
-        'PATCH',
-        'https://api.github.com/gists/' + encodeURIComponent(gistId),
-        gistToken,
-        { files: filesPayload },
-        function (err) {
-          notesSyncLabelEl.innerHTML = err ? 'Sync error (' + err.message + ')' : 'Synced via Gist';
-        }
-      );
       return;
     }
     if (!isStaticHost) {
@@ -821,90 +753,12 @@
       return;
     }
     if (!isStaticHost) {
-      var localUrl = '/api/notes' + (gistId ? '?gist=' + encodeURIComponent(gistId) : '');
-      notesSyncLabelEl.innerHTML = gistId ? 'Synced via Laptop + Gist' : 'Synced to laptop';
-      ajax('GET', localUrl, null, function (err, data) {
+      notesSyncLabelEl.innerHTML = 'Synced to laptop';
+      ajax('GET', '/api/notes', null, function (err, data) {
         if (!err && data && data.notes) {
           notes = data.notes;
           renderNotes();
         }
-      });
-      return;
-    }
-    if (gistId) {
-      // If token is present, read api.github.com directly (no CDN cache, 5000 req/hr limit)
-      if (gistToken) {
-        gistAjax(
-          'GET',
-          'https://api.github.com/gists/' + encodeURIComponent(gistId) + '?t=' + Date.now(),
-          gistToken,
-          null,
-          function (apiErr, res) {
-            if (!apiErr && res && res.files && res.files[GIST_FILENAME]) {
-              try {
-                var apiParsed = JSON.parse(res.files[GIST_FILENAME].content);
-                if (Object.prototype.toString.call(apiParsed) === '[object Array]') {
-                  gistSyncOk = true;
-                  notesSyncLabelEl.innerHTML = 'Synced via Gist';
-                  notes = apiParsed;
-                  safeSetStorage('dash_notes', JSON.stringify(notes));
-                  renderNotes();
-                  return;
-                }
-              } catch (e) {}
-            }
-          }
-        );
-        return;
-      }
-      var rawUrl =
-        'https://gist.githubusercontent.com/raw/' +
-        encodeURIComponent(gistId) +
-        '/' +
-        GIST_FILENAME +
-        '?t=' +
-        Date.now();
-      ajax('GET', rawUrl, null, function (err, parsed) {
-        if (!err && parsed && Object.prototype.toString.call(parsed) === '[object Array]') {
-          gistSyncOk = true;
-          notesSyncLabelEl.innerHTML = 'Synced via Gist';
-          notes = parsed;
-          safeSetStorage('dash_notes', JSON.stringify(notes));
-          renderNotes();
-          return;
-        }
-        gistAjax(
-          'GET',
-          'https://api.github.com/gists/' + encodeURIComponent(gistId) + '?t=' + Date.now(),
-          gistToken,
-          null,
-          function (apiErr, res) {
-            if (!apiErr && res && res.files && res.files[GIST_FILENAME]) {
-              try {
-                var apiParsed = JSON.parse(res.files[GIST_FILENAME].content);
-                if (Object.prototype.toString.call(apiParsed) === '[object Array]') {
-                  gistSyncOk = true;
-                  notesSyncLabelEl.innerHTML = 'Synced via Gist';
-                  notes = apiParsed;
-                  safeSetStorage('dash_notes', JSON.stringify(notes));
-                  renderNotes();
-                  return;
-                }
-              } catch (e) {}
-            }
-            gistSyncOk = false;
-            if (lastStaticNotes) {
-              notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
-              notes = lastStaticNotes;
-              renderNotes();
-              return;
-            }
-            notesSyncLabelEl.innerHTML = 'Syncing via Pages...';
-            if (isStaticHost) {
-              loadStaticData();
-            }
-          }
-        );
       });
       return;
     }
@@ -969,8 +823,6 @@
   }, 8000);
   setInterval(function () {
     if (ntfyTopic) {
-      loadNotes();
-    } else if (isStaticHost && gistId) {
       loadNotes();
     }
   }, 10000);
