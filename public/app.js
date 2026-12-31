@@ -719,12 +719,9 @@
     if (!ts || isNaN(ts)) return '';
     var d = new Date(ts);
     if (isNaN(d.getTime())) return '';
-    var now = new Date();
-    var hhmm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-    if (d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
-      return hhmm;
-    }
-    return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + hhmm;
+    var dayName = DAYS[d.getDay()].slice(0, 3);
+    var monName = MONTHS[d.getMonth()].slice(0, 3);
+    return dayName + ' ' + d.getDate() + ' ' + monName + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
   function renderNotes() {
