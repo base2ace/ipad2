@@ -216,7 +216,10 @@
     }
 
     var dateText = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
-    clockTimeEl.innerHTML = hours + ':' + mins;
+    clockTimeEl.innerHTML =
+      hours + ':' + mins +
+      '<span class="clock-sec">:' + secs + '</span>' +
+      (suffix ? '<span class="clock-ampm">' + suffix + '</span>' : '');
     clockDateEl.innerHTML = dateText;
 
     if (clockMode === 'analog') {
