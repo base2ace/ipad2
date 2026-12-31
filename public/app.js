@@ -85,18 +85,18 @@
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   var QUOTES = [
-    'We suffer more often in imagination than in reality. — Seneca',
-    'You have power over your mind—not outside events. Realize this, and you will find strength. — Marcus Aurelius',
-    'Discipline is choosing between what you want now and what you want most.',
-    'Do not pray for an easy life; pray for the strength to endure a difficult one. — Bruce Lee',
-    'The best time to plant a tree was 20 years ago. The second best time is now.',
-    'Hard choices, easy life. Easy choices, hard life. — Jerzy Gregorek',
-    'Amateurs sit and wait for inspiration; the rest of us just get up and go to work. — Stephen King',
-    'He who has a why to live can bear almost any how. — Friedrich Nietzsche',
-    'Your habits are quietly writing your future.',
-    'Action is the foundational key to all success. — Pablo Picasso',
-    'What stands in the way becomes the way. — Marcus Aurelius',
-    'Nobody cares, work harder. Show up when it is inconvenient.'
+    { text: 'We suffer more often in imagination than in reality.', author: 'Seneca' },
+    { text: 'You have power over your mind—not outside events. Realize this, and you will find strength.', author: 'Marcus Aurelius' },
+    { text: 'First say to yourself what you would be; and then do what you have to do.', author: 'Epictetus' },
+    { text: 'Do not pray for an easy life; pray for the strength to endure a difficult one.', author: 'Bruce Lee' },
+    { text: 'The best time to plant a tree was 20 years ago. The second best time is now.', author: 'Chinese Proverb' },
+    { text: 'Hard choices, easy life. Easy choices, hard life.', author: 'Jerzy Gregorek' },
+    { text: 'Amateurs sit and wait for inspiration; the rest of us just get up and go to work.', author: 'Stephen King' },
+    { text: 'He who has a why to live can bear almost any how.', author: 'Friedrich Nietzsche' },
+    { text: 'Every action you take is a vote for the type of person you wish to become.', author: 'James Clear' },
+    { text: 'Action is the foundational key to all success.', author: 'Pablo Picasso' },
+    { text: 'What stands in the way becomes the way.', author: 'Marcus Aurelius' },
+    { text: 'Impatience with actions, patience with results.', author: 'Naval Ravikant' }
   ];
   var quoteIndex = 0;
 
@@ -238,8 +238,9 @@
 
   // --- Daily Motivation ---
   function renderQuote() {
-    quoteTextEl.innerHTML = '&ldquo;' + QUOTES[quoteIndex] + '&rdquo;';
-    quoteMetaEl.innerHTML = 'Thought ' + (quoteIndex + 1) + ' of ' + QUOTES.length;
+    var q = QUOTES[quoteIndex];
+    quoteTextEl.innerHTML = '&ldquo;' + q.text + '&rdquo;';
+    quoteMetaEl.innerHTML = '&mdash; ' + q.author + ' &middot; Thought ' + (quoteIndex + 1) + ' of ' + QUOTES.length;
   }
 
   nextQuoteBtn.onclick = function () {
