@@ -665,6 +665,64 @@ html, body {
   word-break: break-all;
 }
 
+/* Scrolling News Ticker */
+.ticker-bar {
+  height: 38px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+}
+
+.ticker-badge {
+  float: left;
+  margin-top: 8px;
+  margin-right: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: rgba(94, 234, 212, 0.16);
+  color: #5eead4;
+}
+
+.ticker-viewport {
+  overflow: hidden;
+  white-space: nowrap;
+  height: 36px;
+  line-height: 36px;
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  -webkit-animation: tickerScroll 65s linear infinite;
+  animation: tickerScroll 65s linear infinite;
+}
+
+.ticker-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.ticker-sep {
+  color: #5eead4;
+  margin: 0 18px;
+  font-size: 12px;
+}
+
+@-webkit-keyframes tickerScroll {
+  0% { -webkit-transform: translateX(0); }
+  100% { -webkit-transform: translateX(-50%); }
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* Footer */
 .footer-bar {
   font-size: 11px;
@@ -741,18 +799,18 @@ html, body {
     padding: 16px 20px;
   }
   .card-motivation {
-    height: 254px;
-    padding-top: 44px;
+    height: 206px;
+    padding-top: 28px;
   }
   .quote-text {
-    font-size: 23px;
-    max-height: 148px;
+    font-size: 22px;
+    max-height: 128px;
   }
   .card-todo {
-    height: 904px;
+    height: 856px;
   }
   .todo-list {
-    max-height: 690px;
+    max-height: 642px;
   }
   .clock-time {
     font-size: 56px;
@@ -891,6 +949,9 @@ body.theme-light .p-sun-val,
 body.theme-light .p-mkt-val { color: #0f172a; }
 body.theme-light .p-up { color: #15803d; }
 body.theme-light .p-down { color: #b91c1c; }
+body.theme-light .ticker-link { color: #0f172a; }
+body.theme-light .ticker-badge { background-color: rgba(2, 132, 199, 0.12); color: #0284c7; }
+body.theme-light .ticker-sep { color: #0284c7; }
 body.theme-light .btn-sync-primary {
   background-color: #0284c7;
   color: #ffffff;

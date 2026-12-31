@@ -50,6 +50,7 @@
   var pUvEl = document.getElementById('p-uv');
   var pMoonEl = document.getElementById('p-moon');
   var pMarketsGridEl = document.getElementById('p-markets-grid');
+  var tickerTrackEl = document.getElementById('ticker-track');
 
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
@@ -408,6 +409,21 @@
     }
   }
 
+  function renderNewsTicker(items) {
+    if (!tickerTrackEl || !items || !items.length) return;
+    var html = '';
+    for (var pass = 0; pass < 2; pass++) {
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var title = String(it.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var url = String(it.url || '#').replace(/"/g, '&quot;');
+        html += '<a class="ticker-link" href="' + url + '" target="_blank">' + title + '</a>';
+        html += '<span class="ticker-sep">&bull;</span>';
+      }
+    }
+    tickerTrackEl.innerHTML = html;
+  }
+
   // --- Static / GitHub Pages Loader ---
   function getStaticDataUrls() {
     var p = window.location.pathname.replace(/\/index\.html$/, '');
@@ -435,6 +451,9 @@
     }
     if (data.markets) {
       renderPortraitMarkets(data.markets);
+    }
+    if (data.news && data.news.length > 0) {
+      renderNewsTicker(data.news);
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
@@ -503,6 +522,15 @@
     });
   }
 
+  function loadNews() {
+    if (isStaticHost) return;
+    ajax('GET', '/api/news', null, function (err, data) {
+      if (!err && data && data.items) {
+        renderNewsTicker(data.items);
+      }
+    });
+  }
+
   function formatUptime(sec) {
     var h = Math.floor(sec / 3600);
     var m = Math.floor((sec % 3600) / 60);
@@ -552,6 +580,7 @@
         loadStats();
         loadWeather();
         loadMarkets();
+        loadNews();
       }
       loadNotes(true);
       setTimeout(function () {
@@ -810,9 +839,11 @@
     loadStats();
     loadWeather();
     loadMarkets();
+    loadNews();
     setInterval(loadStats, 10000);
     setInterval(loadWeather, 30 * 60 * 1000);
     setInterval(loadMarkets, 60 * 1000);
+    setInterval(loadNews, 15 * 60 * 1000);
   }
 
   loadNotes();
