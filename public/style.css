@@ -696,8 +696,8 @@ html, body {
 .ticker-track {
   display: inline-block;
   white-space: nowrap;
-  -webkit-animation: tickerScroll 85s linear infinite;
-  animation: tickerScroll 85s linear infinite;
+  -webkit-animation: tickerScroll 135s linear infinite;
+  animation: tickerScroll 135s linear infinite;
 }
 
 .ticker-tag {
@@ -721,10 +721,16 @@ html, body {
 }
 
 .ticker-link {
-  color: #e2e8f0;
+  color: #f8fafc;
   text-decoration: none;
   font-size: 13px;
   font-weight: bold;
+}
+
+.ticker-summary {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: normal;
 }
 
 .ticker-sep {
@@ -970,6 +976,7 @@ body.theme-light .p-mkt-val { color: #0f172a; }
 body.theme-light .p-up { color: #15803d; }
 body.theme-light .p-down { color: #b91c1c; }
 body.theme-light .ticker-link { color: #0f172a; }
+body.theme-light .ticker-summary { color: #475569; }
 body.theme-light .ticker-badge { background-color: rgba(2, 132, 199, 0.12); color: #0284c7; }
 body.theme-light .ticker-sep { color: #0284c7; }
 body.theme-light .ticker-tag-india { background-color: rgba(180, 83, 9, 0.12); color: #b45309; }

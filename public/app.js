@@ -416,12 +416,19 @@
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
         var title = String(it.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var rawSum = String(it.summary || '');
+        if (rawSum === 'Tap headline to read full story.') rawSum = '';
+        if (rawSum.length > 140) rawSum = rawSum.slice(0, 137).replace(/\s+\S*$/, '') + '...';
+        var sum = rawSum.replace(/</g, '&lt;').replace(/>/g, '&gt;');
         var url = String(it.url || '#').replace(/"/g, '&quot;');
         var isIndia = String(it.source || '').toLowerCase() === 'india';
         var tagCls = isIndia ? 'ticker-tag ticker-tag-india' : 'ticker-tag ticker-tag-tech';
         var tagTxt = isIndia ? 'INDIA' : 'TECH';
         html += '<span class="' + tagCls + '">' + tagTxt + '</span>';
         html += '<a class="ticker-link" href="' + url + '" target="_blank">' + title + '</a>';
+        if (sum) {
+          html += '<span class="ticker-summary"> &mdash; ' + sum + '</span>';
+        }
         html += '<span class="ticker-sep">&bull;</span>';
       }
     }
