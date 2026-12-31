@@ -147,12 +147,14 @@ async function fetchTechNews() {
     if (summary.length > 260) {
       summary = summary.slice(0, 257).replace(/\s+\S*$/, '') + '...';
     }
+    const pubDate = extractTag(block, 'pubDate');
     if (title) {
       items.push({
         title,
         summary: summary || 'Tap headline to read full story.',
         url: url || 'https://arstechnica.com',
-        source: 'Ars Technica'
+        source: 'Ars Technica',
+        pubDate
       });
     }
   }
@@ -165,20 +167,32 @@ async function fetchMarkets() {
     try {
       const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
         entry.symbol
-      )}?interval=1d&range=1d`;
+      )}?interval=15m&range=1d`;
       const res = await httpsGet(url, { 'User-Agent': 'Mozilla/5.0' });
       const json = JSON.parse(res.body);
-      const meta = json.chart && json.chart.result && json.chart.result[0] && json.chart.result[0].meta;
+      const result = json.chart && json.chart.result && json.chart.result[0];
+      const meta = result && result.meta;
       const price = meta.regularMarketPrice;
       const prev = typeof meta.chartPreviousClose === 'number' ? meta.chartPreviousClose : price;
       const change = price - prev;
       const changePct = prev > 0 ? (change / prev) * 100 : 0;
+      const rawCloses =
+        (result.indicators &&
+          result.indicators.quote &&
+          result.indicators.quote[0] &&
+          result.indicators.quote[0].close) ||
+        [];
+      const spark = rawCloses
+        .filter((v) => typeof v === 'number' && !Number.isNaN(v))
+        .slice(-24)
+        .map((v) => Number(v.toFixed(2)));
       results.push({
         name: entry.name,
         symbol: entry.symbol,
         price: Number(price.toFixed(2)),
         change: Number(change.toFixed(2)),
-        changePct: Number(changePct.toFixed(2))
+        changePct: Number(changePct.toFixed(2)),
+        spark
       });
     } catch (err) {
       console.warn(`Market fetch failed for ${entry.symbol}:`, err.message);

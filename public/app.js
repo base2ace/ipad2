@@ -7,59 +7,73 @@
     try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  var use24Hour = safeGetStorage('dash_24h') === '1';
+  var use24Hour = safeGetStorage('dash_24h') !== '0';
   var useFahrenheit = safeGetStorage('dash_unit') === 'F';
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
 
-  var clockTimeEl = document.getElementById('clock-time');
-  var clockSecEl = document.getElementById('clock-seconds');
-  var clockDateEl = document.getElementById('clock-date');
-  var formatBtn = document.getElementById('toggle-format-btn');
-  var statusEl = document.getElementById('connection-status');
-  var laptopMetaEl = document.getElementById('laptop-meta');
+  var navBtns = document.getElementById('nav-pills').getElementsByTagName('button');
+  var tabPanels = {
+    overview: document.getElementById('tab-overview'),
+    briefing: document.getElementById('tab-briefing'),
+    notes: document.getElementById('tab-notes')
+  };
 
+  var clockTimeEl = document.getElementById('clock-time');
+  var clockDateEl = document.getElementById('clock-date');
   var sunriseEl = document.getElementById('sunrise-val');
   var sunsetEl = document.getElementById('sunset-val');
-  var moonEl = document.getElementById('moon-val');
   var daylightFillEl = document.getElementById('daylight-fill');
   var daylightSunEl = document.getElementById('daylight-sun');
+
+  var weatherCityLabelEl = document.getElementById('weather-city-label');
+  var weatherIconEl = document.getElementById('weather-icon');
+  var weatherTempEl = document.getElementById('weather-temp');
+  var weatherCondEl = document.getElementById('weather-cond');
+  var weatherFeelsEl = document.getElementById('weather-feels');
+
+  var aqiValEl = document.getElementById('aqi-val');
+  var aqiBarEl = document.getElementById('aqi-bar');
+  var aqiSubEl = document.getElementById('aqi-sub');
+  var wHumidityEl = document.getElementById('w-humidity');
+  var humidityBarEl = document.getElementById('humidity-bar');
+  var wWindNumEl = document.getElementById('w-wind-num');
+  var windBarEl = document.getElementById('wind-bar');
+  var wWindDirEl = document.getElementById('w-wind-dir');
+  var wRainEl = document.getElementById('w-rain');
+  var rainBarEl = document.getElementById('rain-bar');
+
+  var briefingPreviewEl = document.getElementById('briefing-preview');
+  var briefingFullEl = document.getElementById('briefing-full');
+  var marketsGridEl = document.getElementById('markets-grid');
+
+  var pm25El = document.getElementById('pm25-val');
+  var pm10El = document.getElementById('pm10-val');
+  var wUvEl = document.getElementById('w-uv');
+  var moonEl = document.getElementById('moon-val');
 
   var cityInput = document.getElementById('city-input');
   var saveCityBtn = document.getElementById('save-city-btn');
   var unitBtn = document.getElementById('toggle-unit-btn');
-  var weatherIconEl = document.getElementById('weather-icon');
-  var weatherTempEl = document.getElementById('weather-temp');
-  var weatherCityEl = document.getElementById('weather-city');
-  var weatherCondEl = document.getElementById('weather-cond');
-  var weatherFeelsEl = document.getElementById('weather-feels');
-  var wHumidityEl = document.getElementById('w-humidity');
-  var wWindEl = document.getElementById('w-wind');
-  var wUvEl = document.getElementById('w-uv');
-  var wRainEl = document.getElementById('w-rain');
-  var lastWeather = null;
-
-  var aqiBadgeEl = document.getElementById('aqi-badge');
-  var aqiValEl = document.getElementById('aqi-val');
-  var aqiMarkerEl = document.getElementById('aqi-marker');
-  var pm25El = document.getElementById('pm25-val');
-  var pm10El = document.getElementById('pm10-val');
-
-  var newsListEl = document.getElementById('news-list');
-  var nextNewsBtn = document.getElementById('next-news-btn');
+  var formatBtn = document.getElementById('toggle-format-btn');
   var refreshNewsBtn = document.getElementById('refresh-news-btn');
-  var marketsGridEl = document.getElementById('markets-grid');
-  var refreshMarketsBtn = document.getElementById('refresh-markets-btn');
+
   var notesSyncLabelEl = document.getElementById('notes-sync-label');
   var noteForm = document.getElementById('note-form');
   var noteInput = document.getElementById('note-input');
   var notesListEl = document.getElementById('notes-list');
 
+  var statusDotEl = document.getElementById('status-dot');
+  var statusEl = document.getElementById('connection-status');
+  var laptopMetaEl = document.getElementById('laptop-meta');
+
+  var lastWeather = null;
   var notes = [];
   var newsItems = [];
-  var newsIndex = 0;
+  var newsOffset = 0;
+
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   function pad2(n) {
     return n < 10 ? '0' + n : '' + n;
@@ -90,7 +104,20 @@
     xhr.send(data !== null ? JSON.stringify(data) : null);
   }
 
-  // --- Daylight Progress ---
+  // --- Tabs ---
+  for (var t = 0; t < navBtns.length; t++) {
+    navBtns[t].onclick = function () {
+      var target = this.getAttribute('data-tab');
+      for (var i = 0; i < navBtns.length; i++) {
+        navBtns[i].className = navBtns[i].getAttribute('data-tab') === target ? 'nav-btn active' : 'nav-btn';
+      }
+      tabPanels.overview.className = target === 'overview' ? 'tab-panel' : 'tab-panel hidden';
+      tabPanels.briefing.className = target === 'briefing' ? 'tab-panel' : 'tab-panel hidden';
+      tabPanels.notes.className = target === 'notes' ? 'tab-panel' : 'tab-panel hidden';
+    };
+  }
+
+  // --- Daylight & Time Formatting ---
   function parseTimeMinutes(str) {
     if (!str) return null;
     var m = str.match(/(\d+):(\d+)\s*(AM|PM)/i);
@@ -101,6 +128,12 @@
     if (ap === 'PM' && h !== 12) h += 12;
     if (ap === 'AM' && h === 12) h = 0;
     return h * 60 + min;
+  }
+
+  function to24hShort(str) {
+    var mins = parseTimeMinutes(str);
+    if (mins === null) return str || '--:--';
+    return pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60);
   }
 
   function updateDaylight(sunriseStr, sunsetStr) {
@@ -116,12 +149,10 @@
     daylightSunEl.style.left = pct + '%';
   }
 
-  // --- Clock ---
   function updateClock() {
     var now = new Date();
     var hours = now.getHours();
     var mins = pad2(now.getMinutes());
-    var secs = pad2(now.getSeconds());
     var suffix = '';
 
     if (!use24Hour) {
@@ -132,10 +163,8 @@
       hours = pad2(hours);
     }
 
-    clockTimeEl.innerHTML = hours + ':' + mins;
-    clockSecEl.innerHTML = ':' + secs + suffix;
-    clockDateEl.innerHTML =
-      DAYS[now.getDay()] + ', ' + MONTHS[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+    clockTimeEl.innerHTML = hours + ':' + mins + (suffix ? '<span style="font-size:20px;color:#94a3b8;font-weight:normal;">' + suffix + '</span>' : '');
+    clockDateEl.innerHTML = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
   }
 
   formatBtn.innerHTML = use24Hour ? '24H' : '12H';
@@ -149,107 +178,169 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // --- Weather SVG Icons ---
+  // --- Weather Hero SVG ---
   function getWeatherSvg(cond) {
     var c = (cond || '').toLowerCase();
     if (c.indexOf('rain') !== -1 || c.indexOf('drizzle') !== -1 || c.indexOf('shower') !== -1) {
-      return '<svg viewBox="0 0 48 48" width="46" height="46"><path d="M14 28h20a8 8 0 0 0 1-15.9A11 11 0 0 0 13.5 14 7 7 0 0 0 14 28z" fill="#94a3b8"/><line x1="17" y1="33" x2="15" y2="40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><line x1="25" y1="33" x2="23" y2="40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><line x1="33" y1="33" x2="31" y2="40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>';
+      return '<svg viewBox="0 0 120 120" width="118" height="118"><path d="M30 72h58a18 18 0 0 0 2-35.8A25 25 0 0 0 40 38a16 16 0 0 0-10 34z" fill="#cbd5e1" opacity="0.9"/><line x1="40" y1="84" x2="34" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="84" x2="54" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="84" x2="74" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/></svg>';
     }
     if (c.indexOf('cloud') !== -1 || c.indexOf('overcast') !== -1) {
-      return '<svg viewBox="0 0 48 48" width="46" height="46"><circle cx="19" cy="18" r="7" fill="#fbbf24"/><path d="M15 34h21a7.5 7.5 0 0 0 1-14.9 10 10 0 0 0-19.3-1.5A6.5 6.5 0 0 0 15 34z" fill="#cbd5e1"/></svg>';
+      return '<svg viewBox="0 0 120 120" width="118" height="118"><circle cx="64" cy="48" r="34" fill="none" stroke="#a68b5b" stroke-width="1.5" opacity="0.6"/><circle cx="64" cy="48" r="21" fill="#f4b860"/><path d="M28 84h58a14 14 0 0 0 2-27.8A20 20 0 0 0 49 52a13 13 0 0 0-21 32z" fill="#d1d5db"/></svg>';
     }
-    if (c.indexOf('clear') !== -1 || c.indexOf('night') !== -1) {
-      return '<svg viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="10" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="43"/><line x1="5" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="14.1" y2="14.1"/><line x1="33.9" y1="33.9" x2="37.4" y2="37.4"/><line x1="10.6" y1="37.4" x2="14.1" y2="33.9"/><line x1="33.9" y1="14.1" x2="37.4" y2="10.6"/></g></svg>';
-    }
-    return '<svg viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="10" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="43"/><line x1="5" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="14.1" y2="14.1"/><line x1="33.9" y1="33.9" x2="37.4" y2="37.4"/><line x1="10.6" y1="37.4" x2="14.1" y2="33.9"/><line x1="33.9" y1="14.1" x2="37.4" y2="10.6"/></g></svg>';
+    return '<svg viewBox="0 0 120 120" width="118" height="118"><circle cx="64" cy="54" r="38" fill="none" stroke="#a68b5b" stroke-width="1.5" opacity="0.55"/><g stroke="#a68b5b" stroke-width="1.5" opacity="0.65"><line x1="64" y1="8" x2="64" y2="20"/><line x1="64" y1="88" x2="64" y2="100"/><line x1="18" y1="54" x2="30" y2="54"/><line x1="98" y1="54" x2="110" y2="54"/><line x1="31" y1="21" x2="40" y2="30"/><line x1="88" y1="78" x2="97" y2="87"/><line x1="31" y1="87" x2="40" y2="78"/><line x1="88" y1="30" x2="97" y2="21"/></g><circle cx="64" cy="54" r="22" fill="#f4b860"/></svg>';
   }
 
   function renderWeather() {
     if (!lastWeather) return;
-    var temp = useFahrenheit ? lastWeather.tempF + '&deg;F' : lastWeather.tempC + '&deg;C';
-    var feels = useFahrenheit ? lastWeather.feelsLikeF + '&deg;F' : lastWeather.feelsLikeC + '&deg;C';
+    var temp = useFahrenheit ? lastWeather.tempF + '&deg;' : lastWeather.tempC + '&deg;';
+    var feels = useFahrenheit ? lastWeather.feelsLikeF + '&deg;' : lastWeather.feelsLikeC + '&deg;';
     var hi = useFahrenheit ? lastWeather.highF + '&deg;' : lastWeather.highC + '&deg;';
     var lo = useFahrenheit ? lastWeather.lowF + '&deg;' : lastWeather.lowC + '&deg;';
 
+    weatherCityLabelEl.innerHTML = (lastWeather.city || 'LOCAL').toUpperCase() + ' &middot; WEATHER';
     weatherIconEl.innerHTML = getWeatherSvg(lastWeather.condition);
     weatherTempEl.innerHTML = temp;
-    weatherCityEl.innerHTML = lastWeather.city;
     weatherCondEl.innerHTML = lastWeather.condition;
-    weatherFeelsEl.innerHTML = 'Feels ' + feels + ' &middot; H: ' + hi + ' / L: ' + lo;
+    weatherFeelsEl.innerHTML = 'Feels ' + feels + ' &middot; H ' + hi + ' / L ' + lo;
 
-    wHumidityEl.innerHTML = lastWeather.humidity + '%';
-    wWindEl.innerHTML = lastWeather.windKmph + ' km/h ' + lastWeather.windDir;
-    wUvEl.innerHTML = lastWeather.uvIndex;
-    wRainEl.innerHTML = lastWeather.rainChance + '%';
-
-    sunriseEl.innerHTML = lastWeather.sunrise || '--';
-    sunsetEl.innerHTML = lastWeather.sunset || '--';
-    moonEl.innerHTML = lastWeather.moonPhase || '--';
+    sunriseEl.innerHTML = to24hShort(lastWeather.sunrise);
+    sunsetEl.innerHTML = to24hShort(lastWeather.sunset);
     updateDaylight(lastWeather.sunrise, lastWeather.sunset);
 
+    // Metric Tiles
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
-      aqiBadgeEl.innerHTML = lastWeather.aqiLabel;
-      aqiBadgeEl.className = 'aqi-badge ' + lastWeather.aqiLevel;
-      var pct = Math.min(96, Math.max(4, Math.round((lastWeather.aqi / 300) * 100)));
-      aqiMarkerEl.style.left = pct + '%';
+      aqiSubEl.innerHTML = 'US AQI &middot; ' + lastWeather.aqiLabel;
+      var aqiPct = Math.min(100, Math.max(8, Math.round((lastWeather.aqi / 300) * 100)));
+      aqiBarEl.style.width = aqiPct + '%';
+
+      var colorCls = 'metric-green';
+      var fillCls = 'fill-green';
+      if (lastWeather.aqiLevel === 'moderate') { colorCls = 'metric-amber'; fillCls = 'fill-amber'; }
+      else if (lastWeather.aqiLevel === 'sensitive') { colorCls = 'metric-orange'; fillCls = 'fill-orange'; }
+      else if (lastWeather.aqiLevel === 'unhealthy' || lastWeather.aqiLevel === 'very-unhealthy' || lastWeather.aqiLevel === 'hazardous') {
+        colorCls = 'metric-red'; fillCls = 'fill-red';
+      }
+      aqiValEl.className = 'metric-big ' + colorCls;
+      aqiBarEl.className = 'mini-fill ' + fillCls;
     } else {
       aqiValEl.innerHTML = '--';
-      aqiBadgeEl.innerHTML = 'Unavailable';
-      aqiBadgeEl.className = 'aqi-badge';
-      aqiMarkerEl.style.left = '4%';
+      aqiSubEl.innerHTML = 'US AQI &middot; Unavailable';
     }
+
+    wHumidityEl.innerHTML = lastWeather.humidity + '%';
+    humidityBarEl.style.width = Math.min(100, Math.max(4, lastWeather.humidity)) + '%';
+
+    wWindNumEl.innerHTML = lastWeather.windKmph;
+    windBarEl.style.width = Math.min(100, Math.max(8, Math.round((lastWeather.windKmph / 50) * 100))) + '%';
+    wWindDirEl.innerHTML = lastWeather.windDir || 'Calm';
+
+    wRainEl.innerHTML = lastWeather.rainChance + '%';
+    rainBarEl.style.width = Math.min(100, Math.max(4, lastWeather.rainChance)) + '%';
 
     pm25El.innerHTML = lastWeather.pm25 !== null ? lastWeather.pm25 + ' &mu;g/m&sup3;' : '--';
     pm10El.innerHTML = lastWeather.pm10 !== null ? lastWeather.pm10 + ' &mu;g/m&sup3;' : '--';
+    wUvEl.innerHTML = lastWeather.uvIndex;
+    moonEl.innerHTML = lastWeather.moonPhase || '--';
   }
 
-  // --- Tech News (1 item, rotates every 10s) ---
-  function renderNewsItem() {
+  // --- Tech Briefing ---
+  function timeAgo(dateStr) {
+    if (!dateStr) return 'Recent';
+    var ts = Date.parse(dateStr);
+    if (isNaN(ts)) return 'Recent';
+    var diffMin = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+    if (diffMin < 60) return diffMin + ' min ago';
+    var diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return diffHr + ' hr ago';
+    return Math.floor(diffHr / 24) + 'd ago';
+  }
+
+  function renderBriefingPreview() {
     if (!newsItems || newsItems.length === 0) {
-      newsListEl.innerHTML = '<li class="news-loading">Tech news unavailable</li>';
+      briefingPreviewEl.innerHTML = '<div class="brief-item">Tech briefing unavailable</div>';
       return;
     }
-    var item = newsItems[newsIndex];
-    newsListEl.innerHTML = '';
+    briefingPreviewEl.innerHTML = '';
+    var count = Math.min(2, newsItems.length);
+    for (var i = 0; i < count; i++) {
+      var idx = (newsOffset + i) % newsItems.length;
+      var item = newsItems[idx];
 
-    var li = document.createElement('li');
-    li.className = 'news-item';
+      var row = document.createElement('div');
+      row.className = 'brief-item clearfix';
 
-    var a = document.createElement('a');
-    a.className = 'news-link';
-    a.href = item.url;
-    a.target = '_blank';
-    a.appendChild(document.createTextNode(item.title));
+      var num = document.createElement('div');
+      num.className = 'brief-num';
+      num.appendChild(document.createTextNode(pad2(idx + 1)));
 
-    var summary = document.createElement('div');
-    summary.className = 'news-summary';
-    summary.appendChild(document.createTextNode(item.summary || ''));
+      var body = document.createElement('div');
+      body.className = 'brief-body';
 
-    var meta = document.createElement('div');
-    meta.className = 'news-meta clearfix';
+      var a = document.createElement('a');
+      a.className = 'brief-link';
+      a.href = item.url;
+      a.target = '_blank';
+      a.appendChild(document.createTextNode(item.title));
 
-    var info = document.createElement('span');
-    info.className = 'news-source-pill';
-    info.appendChild(document.createTextNode((item.source || 'TECH NEWS').toUpperCase()));
+      var meta = document.createElement('div');
+      meta.className = 'brief-meta';
+      meta.appendChild(document.createTextNode((item.source || 'Ars Technica') + ' · ' + timeAgo(item.pubDate)));
 
-    var counter = document.createElement('span');
-    counter.className = 'news-counter';
-    counter.appendChild(document.createTextNode((newsIndex + 1) + ' / ' + newsItems.length));
-
-    meta.appendChild(info);
-    meta.appendChild(counter);
-    li.appendChild(a);
-    li.appendChild(summary);
-    li.appendChild(meta);
-    newsListEl.appendChild(li);
+      body.appendChild(a);
+      body.appendChild(meta);
+      row.appendChild(num);
+      row.appendChild(body);
+      briefingPreviewEl.appendChild(row);
+    }
   }
 
-  // --- Indian Markets ---
-  function formatNumber(n) {
-    var parts = n.toFixed(2).split('.');
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return parts.join('.');
+  function renderBriefingFull() {
+    if (!newsItems || newsItems.length === 0) {
+      briefingFullEl.innerHTML = '<div class="briefing-full-item">No stories available</div>';
+      return;
+    }
+    briefingFullEl.innerHTML = '';
+    for (var i = 0; i < newsItems.length; i++) {
+      var item = newsItems[i];
+      var wrap = document.createElement('div');
+      wrap.className = 'briefing-full-item';
+
+      var a = document.createElement('a');
+      a.className = 'briefing-full-title';
+      a.href = item.url;
+      a.target = '_blank';
+      a.appendChild(document.createTextNode(pad2(i + 1) + '  ' + item.title));
+
+      var sum = document.createElement('div');
+      sum.className = 'briefing-full-sum';
+      sum.appendChild(document.createTextNode(item.summary || ''));
+
+      wrap.appendChild(a);
+      wrap.appendChild(sum);
+      briefingFullEl.appendChild(wrap);
+    }
+  }
+
+  // --- Indian Markets with Real SVG Sparklines ---
+  function buildSparkSvg(points, color) {
+    if (!points || points.length < 2) {
+      return '<svg viewBox="0 0 100 22" width="100%" height="22"><line x1="0" y1="11" x2="100" y2="11" stroke="' + color + '" stroke-width="1.8" opacity="0.5"/></svg>';
+    }
+    var min = points[0];
+    var max = points[0];
+    for (var i = 1; i < points.length; i++) {
+      if (points[i] < min) min = points[i];
+      if (points[i] > max) max = points[i];
+    }
+    var range = max - min || 1;
+    var coords = [];
+    for (var j = 0; j < points.length; j++) {
+      var x = Math.round((j / (points.length - 1)) * 96) + 2;
+      var y = Math.round(19 - ((points[j] - min) / range) * 16);
+      coords.push(x + ',' + y);
+    }
+    return '<svg viewBox="0 0 100 22" width="100%" height="22"><polyline points="' + coords.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
   function renderMarkets(items) {
@@ -259,42 +350,36 @@
       var item = items[m];
       var isUp = item.price !== null && item.change > 0;
       var isDown = item.price !== null && item.change < 0;
-      var tile = document.createElement('div');
-      var cls = 'market-tile';
-      if (isUp) cls += ' market-tile-up';
-      else if (isDown) cls += ' market-tile-down';
-      if (m === items.length - 1) cls += ' market-last';
-      tile.className = cls;
+      var color = isUp ? '#4ade80' : isDown ? '#f87171' : '#94a3b8';
+
+      var row = document.createElement('div');
+      row.className = 'mkt-row clearfix';
 
       var nameEl = document.createElement('div');
-      nameEl.className = 'market-name';
+      nameEl.className = 'mkt-name';
       nameEl.appendChild(document.createTextNode(item.name));
 
-      var priceEl = document.createElement('div');
-      priceEl.className = 'market-price';
-      priceEl.appendChild(
-        document.createTextNode(item.price !== null ? formatNumber(item.price) : '--')
-      );
+      var sparkEl = document.createElement('div');
+      sparkEl.className = 'mkt-spark';
+      sparkEl.innerHTML = buildSparkSvg(item.spark, color);
 
-      var chEl = document.createElement('div');
+      var valEl = document.createElement('div');
+      valEl.className = 'mkt-val-wrap';
+
+      var pctEl = document.createElement('span');
+      pctEl.className = 'mkt-pct ' + (isUp ? 'mkt-up' : isDown ? 'mkt-down' : 'mkt-flat');
       if (item.price === null) {
-        chEl.className = 'market-change market-flat';
-        chEl.appendChild(document.createTextNode('Unavailable'));
+        pctEl.appendChild(document.createTextNode('--'));
       } else {
-        chEl.className = 'market-change ' + (isUp ? 'market-up' : isDown ? 'market-down' : 'market-flat');
         var sign = isUp ? '+' : '';
-        var arrow = isUp ? '▲ ' : isDown ? '▼ ' : '';
-        chEl.appendChild(
-          document.createTextNode(
-            arrow + sign + item.change.toFixed(2) + ' (' + sign + item.changePct.toFixed(2) + '%)'
-          )
-        );
+        pctEl.appendChild(document.createTextNode(sign + item.changePct.toFixed(2) + '%'));
       }
 
-      tile.appendChild(nameEl);
-      tile.appendChild(priceEl);
-      tile.appendChild(chEl);
-      marketsGridEl.appendChild(tile);
+      valEl.appendChild(pctEl);
+      row.appendChild(nameEl);
+      row.appendChild(sparkEl);
+      row.appendChild(valEl);
+      marketsGridEl.appendChild(row);
     }
   }
 
@@ -308,13 +393,13 @@
   }
 
   function applyStaticData(data) {
-    statusEl.className = 'status-pill online';
+    statusDotEl.className = 'status-dot online';
     statusEl.innerHTML = 'GitHub Pages';
     if (data.updatedAt) {
       var d = new Date(data.updatedAt);
       laptopMetaEl.innerHTML = 'Updated ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
     } else {
-      laptopMetaEl.innerHTML = 'Cloud Sync';
+      laptopMetaEl.innerHTML = 'Cloud sync';
     }
     if (data.weather) {
       lastWeather = data.weather;
@@ -322,8 +407,9 @@
     }
     if (data.news && data.news.length > 0) {
       newsItems = data.news;
-      newsIndex = 0;
-      renderNewsItem();
+      newsOffset = 0;
+      renderBriefingPreview();
+      renderBriefingFull();
     }
     if (data.markets) {
       renderMarkets(data.markets);
@@ -343,15 +429,13 @@
             applyStaticData(data2);
             return;
           }
-          statusEl.className = 'status-pill offline';
+          statusDotEl.className = 'status-dot offline';
           statusEl.innerHTML = 'Offline';
-          weatherCityEl.innerHTML = 'Data unavailable';
         });
         return;
       }
-      statusEl.className = 'status-pill offline';
+      statusDotEl.className = 'status-dot offline';
       statusEl.innerHTML = 'Offline';
-      weatherCityEl.innerHTML = 'Data unavailable';
     });
   }
 
@@ -360,11 +444,7 @@
     if (isStaticHost) return loadStaticData();
     var q = savedCity ? '?city=' + encodeURIComponent(savedCity) : '';
     ajax('GET', '/api/weather' + q, null, function (err, data) {
-      if (err) {
-        weatherCityEl.innerHTML = 'Weather unavailable';
-        weatherCondEl.innerHTML = 'Check laptop internet';
-        return;
-      }
+      if (err) return;
       lastWeather = data;
       renderWeather();
     });
@@ -374,15 +454,11 @@
     if (isStaticHost) return loadStaticData();
     var q = force ? '?refresh=1' : '';
     ajax('GET', '/api/news' + q, null, function (err, data) {
-      if (err || !data || !data.items || data.items.length === 0) {
-        if (newsItems.length === 0) {
-          newsListEl.innerHTML = '<li class="news-loading">Tech news unavailable</li>';
-        }
-        return;
-      }
+      if (err || !data || !data.items) return;
       newsItems = data.items;
-      newsIndex = 0;
-      renderNewsItem();
+      newsOffset = 0;
+      renderBriefingPreview();
+      renderBriefingFull();
     });
   }
 
@@ -405,19 +481,14 @@
     if (isStaticHost) return;
     ajax('GET', '/api/stats', null, function (err, data) {
       if (err) {
-        statusEl.className = 'status-pill offline';
+        statusDotEl.className = 'status-dot offline';
         statusEl.innerHTML = 'Laptop Offline';
         return;
       }
-      statusEl.className = 'status-pill online';
-      statusEl.innerHTML = 'Connected';
-
-      var batText = 'AC';
-      if (data.battery && data.battery.percent !== null) {
-        batText = 'Bat ' + data.battery.percent + '%' + (data.battery.charging ? ' (AC)' : '');
-      }
-      laptopMetaEl.innerHTML =
-        (data.hostname || 'Laptop') + ' &middot; ' + batText + ' &middot; Up ' + formatUptime(data.uptimeSeconds || 0);
+      statusDotEl.className = 'status-dot online';
+      statusEl.innerHTML = 'Connected · ' + (data.hostname || 'Laptop');
+      var batText = data.battery && data.battery.percent !== null ? 'Bat ' + data.battery.percent + '%' : 'AC';
+      laptopMetaEl.innerHTML = batText + ' · Up ' + formatUptime(data.uptimeSeconds || 0);
     });
   }
 
@@ -438,20 +509,8 @@
     renderWeather();
   };
 
-  nextNewsBtn.onclick = function () {
-    if (newsItems.length > 1) {
-      newsIndex = (newsIndex + 1) % newsItems.length;
-      renderNewsItem();
-    }
-  };
-
   refreshNewsBtn.onclick = function () {
-    newsListEl.innerHTML = '<li class="news-loading">Refreshing...</li>';
     loadNews(true);
-  };
-
-  refreshMarketsBtn.onclick = function () {
-    loadMarkets(true);
   };
 
   // --- Notes / Tasks ---
@@ -534,7 +593,7 @@
     return false;
   };
 
-  // --- Initial Boot ---
+  // --- Boot ---
   if (isStaticHost) {
     loadStaticData();
     setInterval(loadStaticData, 5 * 60 * 1000);
@@ -555,9 +614,9 @@
 
   loadNotes();
   setInterval(function () {
-    if (newsItems.length > 1) {
-      newsIndex = (newsIndex + 1) % newsItems.length;
-      renderNewsItem();
+    if (newsItems.length > 2) {
+      newsOffset = (newsOffset + 2) % newsItems.length;
+      renderBriefingPreview();
     }
   }, 10000);
 })();

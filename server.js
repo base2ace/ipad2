@@ -195,7 +195,7 @@ const MARKET_SYMBOLS = [
 function fetchMarketQuote(entry, callback) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
     entry.symbol
-  )}?interval=1d&range=1d`;
+  )}?interval=15m&range=1d`;
 
   https
     .get(url, { timeout: 7000, headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
@@ -206,7 +206,8 @@ function fetchMarketQuote(entry, callback) {
       res.on('end', () => {
         try {
           const json = JSON.parse(body);
-          const meta = json.chart && json.chart.result && json.chart.result[0] && json.chart.result[0].meta;
+          const result = json.chart && json.chart.result && json.chart.result[0];
+          const meta = result && result.meta;
           if (!meta || typeof meta.regularMarketPrice !== 'number') {
             return callback(new Error('Invalid market data'));
           }
@@ -214,13 +215,24 @@ function fetchMarketQuote(entry, callback) {
           const prev = typeof meta.chartPreviousClose === 'number' ? meta.chartPreviousClose : price;
           const change = price - prev;
           const changePct = prev > 0 ? (change / prev) * 100 : 0;
+          const rawCloses =
+            (result.indicators &&
+              result.indicators.quote &&
+              result.indicators.quote[0] &&
+              result.indicators.quote[0].close) ||
+            [];
+          const spark = rawCloses
+            .filter((v) => typeof v === 'number' && !Number.isNaN(v))
+            .slice(-24)
+            .map((v) => Number(v.toFixed(2)));
 
           callback(null, {
             name: entry.name,
             symbol: entry.symbol,
             price: Number(price.toFixed(2)),
             change: Number(change.toFixed(2)),
-            changePct: Number(changePct.toFixed(2))
+            changePct: Number(changePct.toFixed(2)),
+            spark
           });
         } catch (err) {
           callback(err);
@@ -326,12 +338,14 @@ function fetchTechNews(forceRefresh, callback) {
               if (summary.length > 260) {
                 summary = summary.slice(0, 257).replace(/\s+\S*$/, '') + '...';
               }
+              const pubDate = extractTag(block, 'pubDate');
               if (title) {
                 items.push({
                   title,
                   summary: summary || 'Tap headline to read full story.',
                   url: url || 'https://arstechnica.com',
-                  source: 'Ars Technica'
+                  source: 'Ars Technica',
+                  pubDate
                 });
               }
             }

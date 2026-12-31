@@ -1,101 +1,187 @@
 {
-  "updatedAt": "2026-12-30T16:00:50.311Z",
+  "updatedAt": "2026-12-31T03:42:14.086Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 25,
-    "tempF": 76,
-    "feelsLikeC": 25,
-    "feelsLikeF": 76,
+    "tempC": 20,
+    "tempF": 67,
+    "feelsLikeC": 20,
+    "feelsLikeF": 67,
     "highC": 30,
     "lowC": 19,
     "highF": 87,
     "lowF": 65,
-    "humidity": 46,
+    "humidity": 68,
     "windKmph": 4,
-    "windDir": "NNW",
+    "windDir": "ENE",
     "uvIndex": 0,
-    "rainChance": 5,
-    "condition": "Clear ",
+    "rainChance": 6,
+    "condition": "Sunny",
     "sunrise": "07:07 AM",
-    "sunset": "06:08 PM",
-    "moonPhase": "Last Quarter",
-    "aqi": 86,
+    "sunset": "06:09 PM",
+    "moonPhase": "Waning Crescent",
+    "aqi": 97,
     "aqiLabel": "Moderate",
     "aqiLevel": "moderate",
-    "pm25": 27.8,
-    "pm10": 28.7
+    "pm25": 30.9,
+    "pm10": 32.1
   },
   "news": [
+    {
+      "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
+      "summary": "\"Dozens of people spontaneously combust each year; it's just not widely reported.\"",
+      "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
+      "source": "Ars Technica",
+      "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
+    },
+    {
+      "title": "The Trump Administration doesn't have a science policy; it has four",
+      "summary": "The administration's approach to science is even more confused than it needs to be.",
+      "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
+      "source": "Ars Technica",
+      "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
+    },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
       "summary": "Op-ed: A fridge should keep food cold, even without the latest software.",
       "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
-      "source": "Ars Technica"
+      "source": "Ars Technica",
+      "pubDate": "Wed, 30 Dec 2026 13:00:27 +0000"
     },
     {
       "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
       "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
       "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
-      "source": "Ars Technica"
+      "source": "Ars Technica",
+      "pubDate": "Wed, 30 Dec 2026 12:00:04 +0000"
     },
     {
       "title": "Politics overrules personal experience: partisanship and antidepressants",
       "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
       "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-      "source": "Ars Technica"
+      "source": "Ars Technica",
+      "pubDate": "Tue, 29 Dec 2026 20:41:40 +0000"
     },
     {
       "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
       "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
       "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-      "source": "Ars Technica"
+      "source": "Ars Technica",
+      "pubDate": "Tue, 29 Dec 2026 18:10:01 +0000"
     },
     {
       "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
       "summary": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
       "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
-      "source": "Ars Technica"
+      "source": "Ars Technica",
+      "pubDate": "Tue, 29 Dec 2026 13:00:18 +0000"
     },
     {
       "title": "Film Technica: Our top picks for the best films of 2026",
       "summary": "Comedy, drama, romcom, biopic, documentary, sci-fi, horror... 2026 gave us a little bit of everything.",
       "url": "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
-      "source": "Ars Technica"
-    },
-    {
-      "title": "Trump's attempts to prop up coal aren't working",
-      "summary": "Coal is down over 6% from a year ago, with wind and solar still expanding.",
-      "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
-      "source": "Ars Technica"
-    },
-    {
-      "title": "Scientists turned fish cells into lasers",
-      "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
-      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
-      "source": "Ars Technica"
+      "source": "Ars Technica",
+      "pubDate": "Tue, 29 Dec 2026 12:00:15 +0000"
     }
   ],
   "markets": [
     {
       "name": "NIFTY 50",
       "symbol": "^NSEI",
-      "price": 25078.65,
-      "change": -312.05,
-      "changePct": -1.23
+      "price": 25113.45,
+      "change": -277.25,
+      "changePct": -1.09,
+      "spark": [
+        25446.3,
+        25427.25,
+        25408.85,
+        25368.2,
+        25342.85,
+        25269,
+        25252.9,
+        25280.75,
+        25256.6,
+        25225.2,
+        25195.85,
+        25149.7,
+        25149.6,
+        25117.25,
+        25076.5,
+        25070.6,
+        25085.2,
+        25107.3,
+        25110.6,
+        25106.65,
+        25074.1,
+        25060.65,
+        25149.35,
+        25113.45
+      ]
     },
     {
       "name": "BANK NIFTY",
       "symbol": "^NSEBANK",
-      "price": 62653.45,
-      "change": -738.35,
-      "changePct": -1.16
+      "price": 62587.75,
+      "change": -804.05,
+      "changePct": -1.27,
+      "spark": [
+        63178.1,
+        63230.7,
+        63215.5,
+        63130.3,
+        63038.95,
+        62863.9,
+        62858.4,
+        62913.65,
+        62896.65,
+        62774.75,
+        62660.5,
+        62515.1,
+        62556.75,
+        62499.5,
+        62418.85,
+        62444.35,
+        62476.3,
+        62625.2,
+        62653.3,
+        62637.45,
+        62563.6,
+        62506.1,
+        62719.8,
+        62587.75
+      ]
     },
     {
       "name": "BSE SENSEX",
       "symbol": "^BSESN",
       "price": 81642.69,
       "change": -876.41,
-      "changePct": -1.06
+      "changePct": -1.06,
+      "spark": [
+        82790.82,
+        82743.57,
+        82687.51,
+        82565.94,
+        82477.66,
+        82245.91,
+        82177.5,
+        82280.92,
+        82204.7,
+        82112.35,
+        82031.58,
+        81882.75,
+        81899.96,
+        81783.62,
+        81644.62,
+        81612.25,
+        81671.94,
+        81761.15,
+        81734.8,
+        81737.32,
+        81624.05,
+        81613.27,
+        81642.69,
+        81642.69
+      ]
     }
   ]
 }
