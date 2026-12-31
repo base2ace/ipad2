@@ -95,6 +95,7 @@
   var laptopMetaEl = document.getElementById('laptop-meta');
 
   var lastWeather = null;
+  var lastStaticNotes = null;
   var notes = [];
   var newsItems = [];
   var newsOffset = 0;
@@ -550,6 +551,13 @@
     if (data.markets) {
       renderMarkets(data.markets);
     }
+    if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
+      lastStaticNotes = data.notes;
+      if (notes.length === 0) {
+        notes = data.notes;
+        renderNotes();
+      }
+    }
   }
 
   function loadStaticData() {
@@ -796,7 +804,6 @@
 
   function loadNotes() {
     if (gistId) {
-      notesSyncLabelEl.innerHTML = 'Synced via Gist';
       var rawUrl =
         'https://gist.githubusercontent.com/raw/' +
         encodeURIComponent(gistId) +
@@ -806,12 +813,41 @@
         Date.now();
       ajax('GET', rawUrl, null, function (err, parsed) {
         if (!err && parsed && Object.prototype.toString.call(parsed) === '[object Array]') {
+          notesSyncLabelEl.innerHTML = 'Synced via Gist';
           notes = parsed;
           safeSetStorage('dash_notes', JSON.stringify(notes));
           renderNotes();
           return;
         }
-        notesSyncLabelEl.innerHTML = 'Gist sync error (' + (err ? err.message : 'parse') + ')';
+        // Fallback 1: Try api.github.com/gists (for iOS 9 TLS compatibility)
+        gistAjax(
+          'GET',
+          'https://api.github.com/gists/' + encodeURIComponent(gistId) + '?t=' + Date.now(),
+          gistToken,
+          null,
+          function (apiErr, res) {
+            if (!apiErr && res && res.files && res.files[GIST_FILENAME]) {
+              try {
+                var apiParsed = JSON.parse(res.files[GIST_FILENAME].content);
+                if (Object.prototype.toString.call(apiParsed) === '[object Array]') {
+                  notesSyncLabelEl.innerHTML = 'Synced via Gist';
+                  notes = apiParsed;
+                  safeSetStorage('dash_notes', JSON.stringify(notes));
+                  renderNotes();
+                  return;
+                }
+              } catch (e) {}
+            }
+            // Fallback 2: Use notes bundled in same-origin data.json
+            if (lastStaticNotes) {
+              notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
+              notes = lastStaticNotes;
+              renderNotes();
+              return;
+            }
+            notesSyncLabelEl.innerHTML = 'Gist sync error (' + (err ? err.message : 'parse') + ')';
+          }
+        );
       });
       return;
     }

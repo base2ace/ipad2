@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_CITY = 'Pimpri Chinchwad, Maharashtra';
+const DEFAULT_GIST_ID = process.env.GIST_ID || 'f032fd77eba44146c86065518d9b5eda';
 const OUT_FILE = path.join(__dirname, '..', 'public', 'data.json');
 
 const MARKET_SYMBOLS = [
@@ -202,8 +203,16 @@ async function fetchMarkets() {
   return results;
 }
 
+async function fetchGistNotes() {
+  if (!DEFAULT_GIST_ID) return null;
+  const url = `https://gist.githubusercontent.com/raw/${encodeURIComponent(DEFAULT_GIST_ID)}/deskdash-tasks.json?t=${Date.now()}`;
+  const res = await httpsGet(url);
+  const parsed = JSON.parse(res.body);
+  return Array.isArray(parsed) ? parsed : null;
+}
+
 async function main() {
-  const [weather, news, markets] = await Promise.all([
+  const [weather, news, markets, notes] = await Promise.all([
     fetchWeatherAndAqi().catch((err) => {
       console.warn('Weather fetch failed:', err.message);
       return null;
@@ -215,6 +224,10 @@ async function main() {
     fetchMarkets().catch((err) => {
       console.warn('Markets fetch failed:', err.message);
       return [];
+    }),
+    fetchGistNotes().catch((err) => {
+      console.warn('Gist notes fetch failed:', err.message);
+      return null;
     })
   ]);
 
@@ -222,7 +235,8 @@ async function main() {
     updatedAt: new Date().toISOString(),
     weather,
     news,
-    markets
+    markets,
+    notes
   };
 
   fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
