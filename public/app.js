@@ -73,6 +73,7 @@
 
   var lastWeather = null;
   var lastStaticNotes = null;
+  var gistSyncOk = false;
   var notes = [];
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -368,6 +369,12 @@
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
+      if (!gistSyncOk) {
+        notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
+        notes = data.notes;
+        safeSetStorage('dash_notes', JSON.stringify(notes));
+        renderNotes();
+      }
     }
   }
 
@@ -585,6 +592,7 @@
         Date.now();
       ajax('GET', rawUrl, null, function (err, parsed) {
         if (!err && parsed && Object.prototype.toString.call(parsed) === '[object Array]') {
+          gistSyncOk = true;
           notesSyncLabelEl.innerHTML = 'Synced via Gist';
           notes = parsed;
           safeSetStorage('dash_notes', JSON.stringify(notes));
@@ -601,6 +609,7 @@
               try {
                 var apiParsed = JSON.parse(res.files[GIST_FILENAME].content);
                 if (Object.prototype.toString.call(apiParsed) === '[object Array]') {
+                  gistSyncOk = true;
                   notesSyncLabelEl.innerHTML = 'Synced via Gist';
                   notes = apiParsed;
                   safeSetStorage('dash_notes', JSON.stringify(notes));
@@ -609,13 +618,14 @@
                 }
               } catch (e) {}
             }
+            gistSyncOk = false;
             if (lastStaticNotes) {
               notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
               notes = lastStaticNotes;
               renderNotes();
               return;
             }
-            notesSyncLabelEl.innerHTML = 'Gist sync error';
+            notesSyncLabelEl.innerHTML = 'Syncing via Pages...';
           }
         );
       });
@@ -665,8 +675,13 @@
 
   loadNotes();
   setInterval(function () {
-    if (!isStaticHost || gistId) {
+    if (!isStaticHost) {
       loadNotes();
     }
   }, 8000);
+  setInterval(function () {
+    if (isStaticHost && gistId) {
+      loadNotes();
+    }
+  }, 60000);
 })();
