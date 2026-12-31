@@ -85,12 +85,18 @@
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   var QUOTES = [
-    'Small steps taken every day lead to remarkable progress.',
-    'Focus on being productive instead of busy.',
-    'Simplicity is about subtracting the obvious and adding the meaningful.',
-    'Do the hard things first; everything else becomes easier.',
-    'Consistency compounds faster than intensity.',
-    'Clarity precedes mastery. Write down what matters today.'
+    'We suffer more often in imagination than in reality. — Seneca',
+    'You have power over your mind—not outside events. Realize this, and you will find strength. — Marcus Aurelius',
+    'Discipline is choosing between what you want now and what you want most.',
+    'Do not pray for an easy life; pray for the strength to endure a difficult one. — Bruce Lee',
+    'The best time to plant a tree was 20 years ago. The second best time is now.',
+    'Hard choices, easy life. Easy choices, hard life. — Jerzy Gregorek',
+    'Amateurs sit and wait for inspiration; the rest of us just get up and go to work. — Stephen King',
+    'He who has a why to live can bear almost any how. — Friedrich Nietzsche',
+    'Your habits are quietly writing your future.',
+    'Action is the foundational key to all success. — Pablo Picasso',
+    'What stands in the way becomes the way. — Marcus Aurelius',
+    'Nobody cares, work harder. Show up when it is inconvenient.'
   ];
   var quoteIndex = 0;
 
@@ -245,7 +251,7 @@
   setInterval(function () {
     quoteIndex = (quoteIndex + 1) % QUOTES.length;
     renderQuote();
-  }, 30000);
+  }, 5 * 60 * 1000);
 
   // --- Weather SVG (Realistic glow) ---
   function getWeatherSvg(cond) {
