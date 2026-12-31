@@ -22,10 +22,13 @@
   var sunriseEl = document.getElementById('sunrise-val');
   var sunsetEl = document.getElementById('sunset-val');
   var moonEl = document.getElementById('moon-val');
+  var daylightFillEl = document.getElementById('daylight-fill');
+  var daylightSunEl = document.getElementById('daylight-sun');
 
   var cityInput = document.getElementById('city-input');
   var saveCityBtn = document.getElementById('save-city-btn');
   var unitBtn = document.getElementById('toggle-unit-btn');
+  var weatherIconEl = document.getElementById('weather-icon');
   var weatherTempEl = document.getElementById('weather-temp');
   var weatherCityEl = document.getElementById('weather-city');
   var weatherCondEl = document.getElementById('weather-cond');
@@ -38,14 +41,16 @@
 
   var aqiBadgeEl = document.getElementById('aqi-badge');
   var aqiValEl = document.getElementById('aqi-val');
-  var aqiBarEl = document.getElementById('aqi-bar');
+  var aqiMarkerEl = document.getElementById('aqi-marker');
   var pm25El = document.getElementById('pm25-val');
   var pm10El = document.getElementById('pm10-val');
 
   var newsListEl = document.getElementById('news-list');
+  var nextNewsBtn = document.getElementById('next-news-btn');
   var refreshNewsBtn = document.getElementById('refresh-news-btn');
   var marketsGridEl = document.getElementById('markets-grid');
   var refreshMarketsBtn = document.getElementById('refresh-markets-btn');
+  var notesSyncLabelEl = document.getElementById('notes-sync-label');
   var noteForm = document.getElementById('note-form');
   var noteInput = document.getElementById('note-input');
   var notesListEl = document.getElementById('notes-list');
@@ -85,6 +90,32 @@
     xhr.send(data !== null ? JSON.stringify(data) : null);
   }
 
+  // --- Daylight Progress ---
+  function parseTimeMinutes(str) {
+    if (!str) return null;
+    var m = str.match(/(\d+):(\d+)\s*(AM|PM)/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10);
+    var min = parseInt(m[2], 10);
+    var ap = m[3].toUpperCase();
+    if (ap === 'PM' && h !== 12) h += 12;
+    if (ap === 'AM' && h === 12) h = 0;
+    return h * 60 + min;
+  }
+
+  function updateDaylight(sunriseStr, sunsetStr) {
+    var sr = parseTimeMinutes(sunriseStr);
+    var ss = parseTimeMinutes(sunsetStr);
+    if (sr === null || ss === null || ss <= sr) return;
+    var now = new Date();
+    var cur = now.getHours() * 60 + now.getMinutes();
+    var pct = Math.round(((cur - sr) / (ss - sr)) * 100);
+    if (pct < 2) pct = 2;
+    if (pct > 98) pct = 98;
+    daylightFillEl.style.width = pct + '%';
+    daylightSunEl.style.left = pct + '%';
+  }
+
   // --- Clock ---
   function updateClock() {
     var now = new Date();
@@ -118,13 +149,19 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // --- Weather & AQI ---
-  function getAqiBarClass(level) {
-    if (level === 'good') return 'bar-fill bar-green';
-    if (level === 'moderate') return 'bar-fill bar-amber';
-    if (level === 'sensitive') return 'bar-fill bar-orange';
-    if (level === 'unhealthy') return 'bar-fill bar-red';
-    return 'bar-fill bar-purple';
+  // --- Weather SVG Icons ---
+  function getWeatherSvg(cond) {
+    var c = (cond || '').toLowerCase();
+    if (c.indexOf('rain') !== -1 || c.indexOf('drizzle') !== -1 || c.indexOf('shower') !== -1) {
+      return '<svg viewBox="0 0 48 48" width="46" height="46"><path d="M14 28h20a8 8 0 0 0 1-15.9A11 11 0 0 0 13.5 14 7 7 0 0 0 14 28z" fill="#94a3b8"/><line x1="17" y1="33" x2="15" y2="40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><line x1="25" y1="33" x2="23" y2="40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><line x1="33" y1="33" x2="31" y2="40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    }
+    if (c.indexOf('cloud') !== -1 || c.indexOf('overcast') !== -1) {
+      return '<svg viewBox="0 0 48 48" width="46" height="46"><circle cx="19" cy="18" r="7" fill="#fbbf24"/><path d="M15 34h21a7.5 7.5 0 0 0 1-14.9 10 10 0 0 0-19.3-1.5A6.5 6.5 0 0 0 15 34z" fill="#cbd5e1"/></svg>';
+    }
+    if (c.indexOf('clear') !== -1 || c.indexOf('night') !== -1) {
+      return '<svg viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="10" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="43"/><line x1="5" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="14.1" y2="14.1"/><line x1="33.9" y1="33.9" x2="37.4" y2="37.4"/><line x1="10.6" y1="37.4" x2="14.1" y2="33.9"/><line x1="33.9" y1="14.1" x2="37.4" y2="10.6"/></g></svg>';
+    }
+    return '<svg viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="10" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="43"/><line x1="5" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="14.1" y2="14.1"/><line x1="33.9" y1="33.9" x2="37.4" y2="37.4"/><line x1="10.6" y1="37.4" x2="14.1" y2="33.9"/><line x1="33.9" y1="14.1" x2="37.4" y2="10.6"/></g></svg>';
   }
 
   function renderWeather() {
@@ -134,6 +171,7 @@
     var hi = useFahrenheit ? lastWeather.highF + '&deg;' : lastWeather.highC + '&deg;';
     var lo = useFahrenheit ? lastWeather.lowF + '&deg;' : lastWeather.lowC + '&deg;';
 
+    weatherIconEl.innerHTML = getWeatherSvg(lastWeather.condition);
     weatherTempEl.innerHTML = temp;
     weatherCityEl.innerHTML = lastWeather.city;
     weatherCondEl.innerHTML = lastWeather.condition;
@@ -147,19 +185,19 @@
     sunriseEl.innerHTML = lastWeather.sunrise || '--';
     sunsetEl.innerHTML = lastWeather.sunset || '--';
     moonEl.innerHTML = lastWeather.moonPhase || '--';
+    updateDaylight(lastWeather.sunrise, lastWeather.sunset);
 
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
       aqiBadgeEl.innerHTML = lastWeather.aqiLabel;
       aqiBadgeEl.className = 'aqi-badge ' + lastWeather.aqiLevel;
-      var pct = Math.min(100, Math.max(5, Math.round((lastWeather.aqi / 300) * 100)));
-      aqiBarEl.className = getAqiBarClass(lastWeather.aqiLevel);
-      aqiBarEl.style.width = pct + '%';
+      var pct = Math.min(96, Math.max(4, Math.round((lastWeather.aqi / 300) * 100)));
+      aqiMarkerEl.style.left = pct + '%';
     } else {
       aqiValEl.innerHTML = '--';
       aqiBadgeEl.innerHTML = 'Unavailable';
       aqiBadgeEl.className = 'aqi-badge';
-      aqiBarEl.style.width = '0%';
+      aqiMarkerEl.style.left = '4%';
     }
 
     pm25El.innerHTML = lastWeather.pm25 !== null ? lastWeather.pm25 + ' &mu;g/m&sup3;' : '--';
@@ -192,7 +230,8 @@
     meta.className = 'news-meta clearfix';
 
     var info = document.createElement('span');
-    info.appendChild(document.createTextNode(item.source || 'Tech News'));
+    info.className = 'news-source-pill';
+    info.appendChild(document.createTextNode((item.source || 'TECH NEWS').toUpperCase()));
 
     var counter = document.createElement('span');
     counter.className = 'news-counter';
@@ -218,8 +257,14 @@
     marketsGridEl.innerHTML = '';
     for (var m = 0; m < items.length; m++) {
       var item = items[m];
+      var isUp = item.price !== null && item.change > 0;
+      var isDown = item.price !== null && item.change < 0;
       var tile = document.createElement('div');
-      tile.className = 'market-tile' + (m === items.length - 1 ? ' market-last' : '');
+      var cls = 'market-tile';
+      if (isUp) cls += ' market-tile-up';
+      else if (isDown) cls += ' market-tile-down';
+      if (m === items.length - 1) cls += ' market-last';
+      tile.className = cls;
 
       var nameEl = document.createElement('div');
       nameEl.className = 'market-name';
@@ -236,8 +281,6 @@
         chEl.className = 'market-change market-flat';
         chEl.appendChild(document.createTextNode('Unavailable'));
       } else {
-        var isUp = item.change > 0;
-        var isDown = item.change < 0;
         chEl.className = 'market-change ' + (isUp ? 'market-up' : isDown ? 'market-down' : 'market-flat');
         var sign = isUp ? '+' : '';
         var arrow = isUp ? '▲ ' : isDown ? '▼ ' : '';
@@ -395,6 +438,13 @@
     renderWeather();
   };
 
+  nextNewsBtn.onclick = function () {
+    if (newsItems.length > 1) {
+      newsIndex = (newsIndex + 1) % newsItems.length;
+      renderNewsItem();
+    }
+  };
+
   refreshNewsBtn.onclick = function () {
     newsListEl.innerHTML = '<li class="news-loading">Refreshing...</li>';
     loadNews(true);
@@ -449,6 +499,7 @@
 
   function loadNotes() {
     if (isStaticHost) {
+      notesSyncLabelEl.innerHTML = 'Saved on device';
       try {
         var raw = safeGetStorage('dash_notes');
         notes = raw
@@ -463,6 +514,7 @@
       renderNotes();
       return;
     }
+    notesSyncLabelEl.innerHTML = 'Synced to laptop';
     ajax('GET', '/api/notes', null, function (err, data) {
       if (!err && data && data.notes) {
         notes = data.notes;

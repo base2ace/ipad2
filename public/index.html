@@ -12,77 +12,78 @@
 <body>
   <div class="dashboard">
     <div class="top-bar">
-      <div class="brand">DESK DASHBOARD</div>
+      <div class="brand">
+        <span class="brand-dot"></span>DESK DASHBOARD
+      </div>
       <div class="top-right">
-        <span class="laptop-meta" id="laptop-meta">Laptop: --</span>
-        <span class="status-pill" id="connection-status">Connecting...</span>
+        <span class="laptop-meta" id="laptop-meta">Connecting...</span>
+        <span class="status-pill" id="connection-status">Connecting</span>
       </div>
     </div>
 
     <div class="row clearfix">
-      <!-- Clock, Date & Sun -->
+      <!-- Clock, Date & Daylight -->
       <div class="col col-6">
-        <div class="card card-top card-accent-clock">
+        <div class="card card-top card-clock">
           <div class="card-header">
-            <span class="card-title">TIME &amp; SKY</span>
+            <span class="card-title">TIME &amp; DAYLIGHT</span>
             <button class="btn btn-sm header-btn-right" id="toggle-format-btn" type="button">24H</button>
           </div>
-          <div class="clock-time" id="clock-time">--:--</div>
-          <div class="clock-seconds" id="clock-seconds">:00</div>
+          <div class="clock-row">
+            <span class="clock-time" id="clock-time">--:--</span><span class="clock-seconds" id="clock-seconds">:00</span>
+          </div>
           <div class="clock-date" id="clock-date">Loading...</div>
 
-          <div class="sun-strip clearfix">
-            <div class="sun-item">
-              <div class="sun-label">SUNRISE</div>
-              <div class="sun-val" id="sunrise-val">--:--</div>
+          <div class="daylight-wrap">
+            <div class="daylight-labels clearfix">
+              <span class="dl-left">&#9728; <span id="sunrise-val">--:--</span></span>
+              <span class="dl-mid" id="moon-val">--</span>
+              <span class="dl-right"><span id="sunset-val">--:--</span> &#9790;</span>
             </div>
-            <div class="sun-item">
-              <div class="sun-label">SUNSET</div>
-              <div class="sun-val" id="sunset-val">--:--</div>
-            </div>
-            <div class="sun-item sun-item-wide">
-              <div class="sun-label">MOON PHASE</div>
-              <div class="sun-val" id="moon-val">--</div>
+            <div class="daylight-track">
+              <div class="daylight-fill" id="daylight-fill" style="width: 50%;"></div>
+              <div class="daylight-sun" id="daylight-sun" style="left: 50%;"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Detailed Weather -->
+      <!-- Weather -->
       <div class="col col-6">
-        <div class="card card-top card-accent-weather">
+        <div class="card card-top card-weather">
           <div class="card-header">
             <span class="card-title">WEATHER</span>
             <div class="weather-controls">
-              <input type="text" id="city-input" class="input-sm" placeholder="City (optional)">
+              <input type="text" id="city-input" class="input-sm" placeholder="City">
               <button class="btn btn-sm" id="save-city-btn" type="button">Set</button>
               <button class="btn btn-sm" id="toggle-unit-btn" type="button">&deg;C</button>
             </div>
           </div>
-          <div class="weather-main">
+          <div class="weather-main clearfix">
+            <div class="weather-icon-box" id="weather-icon"></div>
             <span class="weather-temp" id="weather-temp">--&deg;</span>
             <div class="weather-meta">
               <div class="weather-city" id="weather-city">Loading...</div>
               <div class="weather-cond" id="weather-cond">--</div>
-              <div class="weather-extra" id="weather-feels">Feels like -- &middot; H: -- / L: --</div>
+              <div class="weather-extra" id="weather-feels">Feels -- &middot; H: -- / L: --</div>
             </div>
           </div>
           <div class="weather-grid clearfix">
             <div class="w-cell">
-              <div class="sun-label">HUMIDITY</div>
-              <div class="sun-val" id="w-humidity">--%</div>
+              <div class="metric-label">HUMIDITY</div>
+              <div class="metric-val" id="w-humidity">--%</div>
             </div>
             <div class="w-cell">
-              <div class="sun-label">WIND</div>
-              <div class="sun-val" id="w-wind">--</div>
+              <div class="metric-label">WIND</div>
+              <div class="metric-val" id="w-wind">--</div>
             </div>
             <div class="w-cell">
-              <div class="sun-label">UV INDEX</div>
-              <div class="sun-val" id="w-uv">--</div>
+              <div class="metric-label">UV INDEX</div>
+              <div class="metric-val" id="w-uv">--</div>
             </div>
-            <div class="w-cell">
-              <div class="sun-label">RAIN</div>
-              <div class="sun-val" id="w-rain">--%</div>
+            <div class="w-cell w-cell-last">
+              <div class="metric-label">RAIN</div>
+              <div class="metric-val" id="w-rain">--%</div>
             </div>
           </div>
         </div>
@@ -92,40 +93,43 @@
     <div class="row clearfix">
       <!-- Air Quality (AQI) -->
       <div class="col col-4">
-        <div class="card card-mid card-accent-aqi">
+        <div class="card card-mid card-aqi">
           <div class="card-header">
-            <span class="card-title">AIR QUALITY (US AQI)</span>
+            <span class="card-title">AIR QUALITY</span>
             <span class="aqi-badge" id="aqi-badge">--</span>
           </div>
 
           <div class="aqi-main">
             <span class="aqi-number" id="aqi-val">--</span>
-            <span class="aqi-unit">AQI</span>
+            <span class="aqi-unit">US AQI</span>
           </div>
 
-          <div class="bar-bg aqi-bar-wrap">
-            <div class="bar-fill bar-green" id="aqi-bar"></div>
+          <div class="aqi-spectrum">
+            <div class="aqi-marker" id="aqi-marker" style="left: 10%;"></div>
           </div>
 
           <div class="aqi-details clearfix">
             <div class="aqi-detail-box">
-              <div class="sun-label">PM2.5</div>
-              <div class="sun-val" id="pm25-val">--</div>
+              <div class="metric-label">PM2.5</div>
+              <div class="metric-val" id="pm25-val">--</div>
             </div>
-            <div class="aqi-detail-box">
-              <div class="sun-label">PM10</div>
-              <div class="sun-val" id="pm10-val">--</div>
+            <div class="aqi-detail-box aqi-detail-last">
+              <div class="metric-label">PM10</div>
+              <div class="metric-val" id="pm10-val">--</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Tech News (Larger) -->
+      <!-- Tech News -->
       <div class="col col-8">
-        <div class="card card-mid card-accent-news">
+        <div class="card card-mid card-news">
           <div class="card-header">
             <span class="card-title">TECH NEWS</span>
-            <button class="btn btn-sm header-btn-right" id="refresh-news-btn" type="button">Refresh</button>
+            <div class="news-controls">
+              <button class="btn btn-sm" id="next-news-btn" type="button">Next &rsaquo;</button>
+              <button class="btn btn-sm" id="refresh-news-btn" type="button">Refresh</button>
+            </div>
           </div>
           <ul class="news-list" id="news-list">
             <li class="news-loading">Loading headlines...</li>
@@ -137,7 +141,7 @@
     <!-- Indian Markets -->
     <div class="row clearfix">
       <div class="col col-12">
-        <div class="card card-markets card-accent-markets">
+        <div class="card card-markets">
           <div class="card-header">
             <span class="card-title">INDIAN MARKETS</span>
             <button class="btn btn-sm header-btn-right" id="refresh-markets-btn" type="button">Refresh</button>
@@ -151,13 +155,13 @@
       </div>
     </div>
 
-    <!-- Quick Notes / To-Do -->
+    <!-- Quick Notes & Tasks -->
     <div class="row clearfix">
       <div class="col col-12">
         <div class="card card-notes">
           <div class="card-header">
             <span class="card-title">QUICK NOTES &amp; TASKS</span>
-            <span class="muted">Synced to laptop</span>
+            <span class="muted" id="notes-sync-label">Local</span>
           </div>
           <form class="note-form clearfix" id="note-form">
             <input type="text" id="note-input" class="note-input" placeholder="Add a quick note or task..." maxlength="200">
