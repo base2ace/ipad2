@@ -14,16 +14,17 @@
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
 
-  // Parse ?gist=ID or ?ntfy=TOPIC from URL
+  // Parse ?gist=ID or ?ntfy=TOPIC from URL (mutually exclusive)
   (function () {
     var qs = window.location.search || '';
-    var gm = qs.match(/[?&]gist=([a-zA-Z0-9]+)/);
-    if (gm && gm[1]) {
-      safeSetStorage('dash_gist_id', gm[1]);
-    }
     var nm = qs.match(/[?&]ntfy=([a-zA-Z0-9_-]+)/);
+    var gm = qs.match(/[?&]gist=([a-zA-Z0-9]+)/);
     if (nm && nm[1]) {
       safeSetStorage('dash_ntfy_topic', nm[1]);
+      safeSetStorage('dash_gist_id', '');
+    } else if (gm && gm[1]) {
+      safeSetStorage('dash_gist_id', gm[1]);
+      safeSetStorage('dash_ntfy_topic', '');
     }
   })();
 
