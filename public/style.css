@@ -171,34 +171,35 @@ html, body {
 }
 
 .analog-wrap {
-  margin-top: 10px;
-  height: 144px;
+  margin-top: 0;
+  text-align: center;
 }
 
 .analog-face {
-  float: left;
-  width: 136px;
-  height: 136px;
-  margin-right: 14px;
+  width: 144px;
+  height: 144px;
+  margin: 0 auto;
 }
 
 .analog-meta {
-  overflow: hidden;
-  padding-top: 36px;
+  margin-top: 4px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .analog-date {
-  font-size: 14px;
+  display: inline;
+  font-size: 13px;
   font-weight: bold;
   color: #cbd5e1;
 }
 
 .analog-sub {
-  font-size: 26px;
+  display: inline;
+  font-size: 13px;
   font-weight: bold;
   color: #ffffff;
-  margin-top: 6px;
-  letter-spacing: -0.5px;
+  margin-left: 8px;
 }
 
 .weather-row {
