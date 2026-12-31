@@ -479,16 +479,20 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/notes' && req.method === 'GET') {
     const gistParam = urlObj.searchParams.get('gist');
     if (gistParam) {
-      const rawUrl = `https://gist.githubusercontent.com/raw/${encodeURIComponent(gistParam)}/deskdash-tasks.json?t=${Date.now()}`;
+      const apiUrl = `https://api.github.com/gists/${encodeURIComponent(gistParam)}?t=${Date.now()}`;
       return https
-        .get(rawUrl, { timeout: 7000, headers: { 'User-Agent': 'deskdash/1.0' } }, (gRes) => {
+        .get(apiUrl, { timeout: 7000, headers: { 'User-Agent': 'corehud/1.0', Accept: 'application/vnd.github.v3+json' } }, (gRes) => {
           let body = '';
           gRes.on('data', (c) => (body += c));
           gRes.on('end', () => {
             try {
-              const parsed = JSON.parse(body);
-              if (Array.isArray(parsed)) {
-                return sendJson(res, 200, { notes: parsed });
+              const json = JSON.parse(body);
+              const file = json.files && json.files['deskdash-tasks.json'];
+              if (file && file.content) {
+                const parsed = JSON.parse(file.content);
+                if (Array.isArray(parsed)) {
+                  return sendJson(res, 200, { notes: parsed });
+                }
               }
             } catch (_) {}
             sendJson(res, 200, { notes: readNotes() });

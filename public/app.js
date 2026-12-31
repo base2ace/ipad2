@@ -81,6 +81,7 @@
   var lastWeather = null;
   var lastStaticNotes = null;
   var gistSyncOk = false;
+  var lastLocalSaveTs = 0;
   var notes = [];
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -441,7 +442,8 @@
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
-      if (!gistSyncOk) {
+      var dataTs = data.updatedAt ? Date.parse(data.updatedAt) : 0;
+      if (!gistSyncOk && (!lastLocalSaveTs || dataTs > lastLocalSaveTs)) {
         notesSyncLabelEl.innerHTML = fromCache ? 'Cached' : 'Synced via GitHub Pages';
         notes = data.notes;
         safeSetStorage('dash_notes', JSON.stringify(notes));
@@ -604,6 +606,7 @@
   };
 
   function saveNotes() {
+    lastLocalSaveTs = Date.now();
     safeSetStorage('dash_notes', JSON.stringify(notes));
     if (gistId && gistToken) {
       var filesPayload = {};
@@ -680,6 +683,9 @@
   }
 
   function loadNotes() {
+    if (Date.now() - lastLocalSaveTs < 15000) {
+      return;
+    }
     if (!isStaticHost) {
       var localUrl = '/api/notes' + (gistId ? '?gist=' + encodeURIComponent(gistId) : '');
       notesSyncLabelEl.innerHTML = gistId ? 'Synced via Laptop + Gist' : 'Synced to laptop';
@@ -692,6 +698,31 @@
       return;
     }
     if (gistId) {
+      // If token is present, read api.github.com directly (no CDN cache, 5000 req/hr limit)
+      if (gistToken) {
+        gistAjax(
+          'GET',
+          'https://api.github.com/gists/' + encodeURIComponent(gistId) + '?t=' + Date.now(),
+          gistToken,
+          null,
+          function (apiErr, res) {
+            if (!apiErr && res && res.files && res.files[GIST_FILENAME]) {
+              try {
+                var apiParsed = JSON.parse(res.files[GIST_FILENAME].content);
+                if (Object.prototype.toString.call(apiParsed) === '[object Array]') {
+                  gistSyncOk = true;
+                  notesSyncLabelEl.innerHTML = 'Synced via Gist';
+                  notes = apiParsed;
+                  safeSetStorage('dash_notes', JSON.stringify(notes));
+                  renderNotes();
+                  return;
+                }
+              } catch (e) {}
+            }
+          }
+        );
+        return;
+      }
       var rawUrl =
         'https://gist.githubusercontent.com/raw/' +
         encodeURIComponent(gistId) +
