@@ -92,15 +92,15 @@ html, body {
 }
 
 .card-main {
-  height: 334px;
+  height: 380px;
   margin-bottom: 14px;
 }
 
 /* Daily Motivation */
 .card-motivation {
-  height: 228px;
+  height: 182px;
   background-color: rgba(45, 48, 71, 0.65);
-  padding-top: 30px;
+  padding-top: 22px;
   text-align: center;
 }
 
@@ -132,7 +132,7 @@ html, body {
 
 /* Hero Split inside Left Card */
 .hero-split {
-  height: 164px;
+  height: 188px;
 }
 
 .hero-time {
@@ -140,7 +140,7 @@ html, body {
   width: 52%;
   padding-right: 14px;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  height: 160px;
+  height: 184px;
 }
 
 .hero-weather {
@@ -267,8 +267,8 @@ html, body {
 .tile-full {
   width: 100%;
   margin-right: 0;
-  height: 94px;
-  padding: 12px 18px;
+  height: 114px;
+  padding: 18px 20px;
 }
 
 .aqi-cols {
@@ -418,17 +418,17 @@ html, body {
 /* Daily Motivation */
 .quote-text {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 25px;
-  line-height: 1.38;
+  font-size: 21px;
+  line-height: 1.36;
   color: #f8fafc;
-  max-height: 145px;
+  max-height: 112px;
   overflow: hidden;
 }
 
 .quote-meta {
-  font-size: 15px;
+  font-size: 14px;
   color: #cbd5e1;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 /* To-do Sidebar */
