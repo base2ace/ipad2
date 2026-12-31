@@ -54,7 +54,6 @@
 
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
-  var nextQuoteBtn = document.getElementById('next-quote-btn');
 
   var todoLeftBadgeEl = document.getElementById('todo-left-badge');
   var todoProgressLabelEl = document.getElementById('todo-progress-label');
@@ -236,19 +235,27 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // --- Daily Motivation ---
+  // --- Daily Motivation (500+ quotes, rotates every 5 mins) ---
   function renderQuote() {
     var q = QUOTES[quoteIndex];
     quoteTextEl.innerHTML = '&ldquo;' + q.text + '&rdquo;';
-    quoteMetaEl.innerHTML = '&mdash; ' + q.author + ' &middot; Thought ' + (quoteIndex + 1) + ' of ' + QUOTES.length;
+    quoteMetaEl.innerHTML = '&mdash; ' + q.author;
   }
 
-  nextQuoteBtn.onclick = function () {
-    quoteIndex = (quoteIndex + 1) % QUOTES.length;
-    renderQuote();
-  };
+  function loadQuotes() {
+    var p = window.location.pathname.replace(/\/index\.html$/, '');
+    if (p.slice(-1) !== '/') p += '/';
+    ajax('GET', p + 'quotes.json', null, function (err, list) {
+      if (!err && list && Object.prototype.toString.call(list) === '[object Array]' && list.length > 0) {
+        QUOTES = QUOTES.concat(list);
+        quoteIndex = Math.floor(Math.random() * QUOTES.length);
+        renderQuote();
+      }
+    });
+  }
 
   renderQuote();
+  loadQuotes();
   setInterval(function () {
     quoteIndex = (quoteIndex + 1) % QUOTES.length;
     renderQuote();

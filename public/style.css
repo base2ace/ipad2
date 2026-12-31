@@ -304,19 +304,25 @@ html, body {
 .fill-blue { background-color: #7dd3fc; }
 
 /* Daily Motivation */
+.card-motivation {
+  height: 150px;
+  background-color: rgba(45, 48, 71, 0.65);
+  padding-top: 20px;
+}
+
 .quote-text {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  line-height: 1.35;
+  font-size: 22px;
+  line-height: 1.32;
   color: #f8fafc;
-  max-height: 68px;
+  max-height: 88px;
   overflow: hidden;
 }
 
 .quote-meta {
-  font-size: 12px;
-  color: #94a3b8;
-  margin-top: 8px;
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-top: 10px;
 }
 
 /* To-do Sidebar */
