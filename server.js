@@ -81,14 +81,47 @@ function httpsGetJson(url, callback) {
     });
 }
 
+function calcSubIndex(val, bps) {
+  if (val === null || val === undefined || Number.isNaN(val) || val < 0) return null;
+  for (const [cLow, cHigh, iLow, iHigh] of bps) {
+    if (val <= cHigh) {
+      return Math.round(((iHigh - iLow) / (cHigh - cLow)) * (val - cLow) + iLow);
+    }
+  }
+  return 500;
+}
+
+function calcIndiaAqi(pm25, pm10) {
+  const pm25Bps = [
+    [0, 30, 0, 50],
+    [30, 60, 51, 100],
+    [60, 90, 101, 200],
+    [90, 120, 201, 300],
+    [120, 250, 301, 400],
+    [250, 500, 401, 500]
+  ];
+  const pm10Bps = [
+    [0, 50, 0, 50],
+    [50, 100, 51, 100],
+    [100, 250, 101, 200],
+    [250, 350, 201, 300],
+    [350, 430, 301, 400],
+    [430, 600, 401, 500]
+  ];
+  const s25 = calcSubIndex(pm25, pm25Bps);
+  const s10 = calcSubIndex(pm10, pm10Bps);
+  if (s25 === null && s10 === null) return null;
+  return Math.max(s25 || 0, s10 || 0);
+}
+
 function getAqiCategory(aqi) {
   if (aqi === null || aqi === undefined || Number.isNaN(aqi)) return { label: 'Unavailable', level: 'unknown' };
   if (aqi <= 50) return { label: 'Good', level: 'good' };
-  if (aqi <= 100) return { label: 'Moderate', level: 'moderate' };
-  if (aqi <= 150) return { label: 'Unhealthy (Sensitive)', level: 'sensitive' };
-  if (aqi <= 200) return { label: 'Unhealthy', level: 'unhealthy' };
-  if (aqi <= 300) return { label: 'Very Unhealthy', level: 'very-unhealthy' };
-  return { label: 'Hazardous', level: 'hazardous' };
+  if (aqi <= 100) return { label: 'Satisfactory', level: 'moderate' };
+  if (aqi <= 200) return { label: 'Moderate', level: 'sensitive' };
+  if (aqi <= 300) return { label: 'Poor', level: 'unhealthy' };
+  if (aqi <= 400) return { label: 'Very Poor', level: 'very-unhealthy' };
+  return { label: 'Severe', level: 'hazardous' };
 }
 
 function fetchWeather(city, callback) {
@@ -162,20 +195,21 @@ function fetchWeather(city, callback) {
 
       httpsGetJson(aqiUrl, (aqiErr, aqiJson) => {
         if (!aqiErr && aqiJson && aqiJson.current) {
-          const aqiVal =
-            typeof aqiJson.current.us_aqi === 'number' ? Math.round(aqiJson.current.us_aqi) : null;
+          const pm25Val =
+            typeof aqiJson.current.pm2_5 === 'number'
+              ? Number(aqiJson.current.pm2_5.toFixed(1))
+              : null;
+          const pm10Val =
+            typeof aqiJson.current.pm10 === 'number'
+              ? Number(aqiJson.current.pm10.toFixed(1))
+              : null;
+          const aqiVal = calcIndiaAqi(pm25Val, pm10Val);
           const cat = getAqiCategory(aqiVal);
           result.aqi = aqiVal;
           result.aqiLabel = cat.label;
           result.aqiLevel = cat.level;
-          result.pm25 =
-            typeof aqiJson.current.pm2_5 === 'number'
-              ? Number(aqiJson.current.pm2_5.toFixed(1))
-              : null;
-          result.pm10 =
-            typeof aqiJson.current.pm10 === 'number'
-              ? Number(aqiJson.current.pm10.toFixed(1))
-              : null;
+          result.pm25 = pm25Val;
+          result.pm10 = pm10Val;
         }
         weatherCache.set(key, { ts: Date.now(), data: result });
         callback(null, result);

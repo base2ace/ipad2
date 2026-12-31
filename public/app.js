@@ -343,7 +343,7 @@
       aqiValEl.innerHTML = lastWeather.aqi;
       aqiBadgeEl.innerHTML = lastWeather.aqiLabel;
       aqiBadgeEl.className = 'aqi-pill ' + lastWeather.aqiLevel;
-      var pct = Math.min(96, Math.max(4, Math.round((lastWeather.aqi / 300) * 100)));
+      var pct = Math.min(96, Math.max(4, Math.round((lastWeather.aqi / 500) * 100)));
       aqiMarkerEl.style.left = pct + '%';
 
       var cls = 'metric-green';
