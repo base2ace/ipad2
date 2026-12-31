@@ -87,6 +87,7 @@
   var lastWeather = null;
   var lastStaticNotes = null;
   var gistSyncOk = false;
+  var ntfySyncOk = false;
   var lastLocalSaveTs = 0;
   var notes = [];
 
@@ -449,7 +450,7 @@
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
       var dataTs = data.updatedAt ? Date.parse(data.updatedAt) : 0;
-      if (!gistSyncOk && (!lastLocalSaveTs || dataTs > lastLocalSaveTs)) {
+      if (!gistSyncOk && !ntfySyncOk && (!lastLocalSaveTs || dataTs > lastLocalSaveTs)) {
         notesSyncLabelEl.innerHTML = fromCache ? 'Cached' : 'Synced via GitHub Pages';
         notes = data.notes;
         safeSetStorage('dash_notes', JSON.stringify(notes));
@@ -714,6 +715,18 @@
     }
   }
 
+  function formatTaskTime(ts) {
+    if (!ts || isNaN(ts)) return '';
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    var now = new Date();
+    var hhmm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    if (d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
+      return hhmm;
+    }
+    return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + hhmm;
+  }
+
   function renderNotes() {
     var total = notes.length;
     var doneCount = 0;
@@ -760,9 +773,17 @@
           saveNotes();
         };
 
+        var timeStr = formatTaskTime(note.id);
+        var timeEl = document.createElement('span');
+        timeEl.className = 'todo-time';
+        if (timeStr) {
+          timeEl.appendChild(document.createTextNode(timeStr));
+        }
+
         li.appendChild(check);
         li.appendChild(span);
         li.appendChild(delBtn);
+        if (timeStr) li.appendChild(timeEl);
         notesListEl.appendChild(li);
       })(k);
     }
@@ -775,9 +796,18 @@
     if (ntfyTopic) {
       ntfyFetch(ntfyTopic, function (err, list, hasData) {
         if (err) {
-          notesSyncLabelEl.innerHTML = err.message === 'HTTP 0' ? 'ntfy SSL blocked' : 'ntfy error (' + err.message + ')';
+          ntfySyncOk = false;
+          if (lastStaticNotes) {
+            notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
+            notes = lastStaticNotes;
+            renderNotes();
+            return;
+          }
+          notesSyncLabelEl.innerHTML = err.message === 'HTTP 0' ? 'Syncing via Pages...' : 'ntfy error (' + err.message + ')';
+          if (isStaticHost) loadStaticData();
           return;
         }
+        ntfySyncOk = true;
         notesSyncLabelEl.innerHTML = 'Synced via ntfy';
         if (hasData) {
           notes = list;

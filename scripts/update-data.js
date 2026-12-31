@@ -4,6 +4,7 @@ const path = require('path');
 
 const DEFAULT_CITY = 'Pimpri Chinchwad, Maharashtra';
 const DEFAULT_GIST_ID = process.env.GIST_ID || 'f032fd77eba44146c86065518d9b5eda';
+const DEFAULT_NTFY_TOPIC = process.env.NTFY_TOPIC || 'ipad2-dashboard';
 const OUT_FILE = path.join(__dirname, '..', 'public', 'data.json');
 
 const MARKET_SYMBOLS = [
@@ -237,7 +238,50 @@ async function fetchMarkets() {
   return results;
 }
 
+async function fetchNtfyNotes() {
+  if (!DEFAULT_NTFY_TOPIC) return null;
+  const url = `https://ntfy.sh/${encodeURIComponent(DEFAULT_NTFY_TOPIC)}/json?poll=1&since=all`;
+  const res = await httpsGet(url);
+  const lines = (res.body || '').split('\n');
+  let latestSnap = null;
+  let latestSnapTime = 0;
+  const extraMsgs = [];
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    try {
+      const ev = JSON.parse(line);
+      if (ev.event !== 'message' || !ev.message) continue;
+      const msg = ev.message;
+      let snap = null;
+      if (msg.startsWith('SNAP:')) {
+        try { snap = JSON.parse(msg.slice(5)); } catch (_) {}
+      }
+      if (Array.isArray(snap)) {
+        latestSnap = snap;
+        latestSnapTime = ev.time || 0;
+      } else {
+        extraMsgs.push({ time: ev.time || 0, text: msg });
+      }
+    } catch (_) {}
+  }
+  if (latestSnap === null && extraMsgs.length === 0) return null;
+  const merged = latestSnap ? latestSnap.slice() : [];
+  for (let j = 0; j < extraMsgs.length; j++) {
+    const em = extraMsgs[j];
+    if (em.time > latestSnapTime) {
+      const cleanText = em.text.replace(/^\+\s*/, '');
+      if (cleanText && !merged.some((n) => n.text === cleanText)) {
+        merged.unshift({ id: em.time * 1000 + j, text: cleanText, done: false });
+      }
+    }
+  }
+  return merged;
+}
+
 async function fetchGistNotes() {
+  const ntfyNotes = await fetchNtfyNotes().catch(() => null);
+  if (ntfyNotes && ntfyNotes.length > 0) return ntfyNotes;
   if (!DEFAULT_GIST_ID) return null;
   const url = `https://gist.githubusercontent.com/raw/${encodeURIComponent(DEFAULT_GIST_ID)}/deskdash-tasks.json?t=${Date.now()}`;
   const res = await httpsGet(url);

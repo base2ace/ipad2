@@ -551,7 +551,7 @@ html, body {
 
 .todo-text {
   float: left;
-  width: 74%;
+  width: 60%;
   font-size: 14px;
   line-height: 22px;
   color: #f1f5f9;
@@ -559,6 +559,15 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.todo-time {
+  float: right;
+  font-size: 11px;
+  font-weight: bold;
+  color: #5eead4;
+  line-height: 22px;
+  margin-right: 8px;
 }
 
 .todo-item.done .todo-text {
@@ -815,6 +824,7 @@ body.theme-light .todo-progress-label { color: #475569; }
 body.theme-light .todo-track { background-color: rgba(15, 23, 42, 0.1); }
 body.theme-light .todo-item { border-bottom-color: rgba(15, 23, 42, 0.1); }
 body.theme-light .todo-text { color: #0f172a; }
+body.theme-light .todo-time { color: #0284c7; }
 body.theme-light .todo-item.done .todo-text { color: #94a3b8; }
 body.theme-light .todo-input {
   background-color: rgba(255, 255, 255, 0.9);

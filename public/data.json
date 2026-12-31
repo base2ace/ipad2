@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:50:52.845Z",
+  "updatedAt": "2026-12-31T13:19:52.440Z",
   "weather": {
     "city": "Pimpri",
     "tempC": 30,
@@ -19,13 +19,20 @@
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 25,
+    "aqi": 33,
     "aqiLabel": "Good",
     "aqiLevel": "good",
-    "pm25": 15,
-    "pm10": 15.8
+    "pm25": 19.7,
+    "pm10": 20.5
   },
   "news": [
+    {
+      "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
+      "summary": "Misidentified as fungus, humans apparently prepared them and stored them in the soil.",
+      "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
+      "source": "Ars Technica",
+      "pubDate": "Thu, 31 Dec 2026 13:00:55 +0000"
+    },
     {
       "title": "The best cars Ars Technica drove in 2026",
       "summary": "Here are the vehicles that pushed our buttons this year—in a good way.",
@@ -74,13 +81,6 @@
       "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
       "source": "Ars Technica",
       "pubDate": "Tue, 29 Dec 2026 18:10:01 +0000"
-    },
-    {
-      "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
-      "summary": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
-      "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
-      "source": "Ars Technica",
-      "pubDate": "Tue, 29 Dec 2026 13:00:18 +0000"
     }
   ],
   "markets": [
@@ -91,14 +91,14 @@
       "change": 35.1,
       "changePct": 0.14,
       "spark": [
-        25147.2,
+        25146.55,
         25146,
         25145.7,
         25157.95,
         25158.1,
         25149.05,
         25148.15,
-        25175.5,
+        25174.5,
         25197.25,
         25204.3,
         25184.9,
@@ -107,7 +107,7 @@
         25194.2,
         25186.4,
         25206,
-        25188.3,
+        25188.2,
         25222.8,
         25225.55,
         25243,
@@ -130,7 +130,7 @@
         62608.5,
         62615.5,
         62590.45,
-        62563.85,
+        62559.05,
         62601.75,
         62702.8,
         62723.4,
@@ -143,7 +143,7 @@
         62691.65,
         62780.8,
         62796.5,
-        62826.5,
+        62828.2,
         62850.55,
         62845.2,
         62836.6,
@@ -186,23 +186,38 @@
   ],
   "notes": [
     {
-      "id": 1798706285803,
-      "text": "kk",
+      "id": 1798722622006,
+      "text": "Testing",
       "done": false
     },
     {
-      "id": 1798699242393,
-      "text": "test",
+      "id": 1798721673005,
+      "text": "Ok",
       "done": false
     },
     {
-      "id": 1798691892854,
-      "text": "test2",
+      "id": 1798721583004,
+      "text": "triggered",
       "done": false
     },
     {
-      "id": 1798691745180,
-      "text": "gk",
+      "id": 1798721581003,
+      "text": "Tow",
+      "done": false
+    },
+    {
+      "id": 1798720970002,
+      "text": "New",
+      "done": false
+    },
+    {
+      "id": 1798720517001,
+      "text": "Hi",
+      "done": false
+    },
+    {
+      "id": 1798720462000,
+      "text": "Hello",
       "done": false
     }
   ]
