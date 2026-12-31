@@ -14,15 +14,20 @@
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
 
-  // Parse ?gist=ID from URL
+  // Parse ?gist=ID or ?ntfy=TOPIC from URL
   (function () {
     var qs = window.location.search || '';
-    var m = qs.match(/[?&]gist=([a-zA-Z0-9]+)/);
-    if (m && m[1]) {
-      safeSetStorage('dash_gist_id', m[1]);
+    var gm = qs.match(/[?&]gist=([a-zA-Z0-9]+)/);
+    if (gm && gm[1]) {
+      safeSetStorage('dash_gist_id', gm[1]);
+    }
+    var nm = qs.match(/[?&]ntfy=([a-zA-Z0-9_-]+)/);
+    if (nm && nm[1]) {
+      safeSetStorage('dash_ntfy_topic', nm[1]);
     }
   })();
 
+  var ntfyTopic = safeGetStorage('dash_ntfy_topic') || '';
   var gistId = safeGetStorage('dash_gist_id') || '';
   var gistToken = safeGetStorage('dash_gist_token') || '';
   var GIST_FILENAME = 'deskdash-tasks.json';
@@ -62,6 +67,7 @@
   var refreshAllBtn = document.getElementById('refresh-all-btn');
   var toggleSyncBtn = document.getElementById('toggle-sync-btn');
   var syncBoxEl = document.getElementById('sync-box');
+  var ntfyTopicInput = document.getElementById('ntfy-topic-input');
   var gistIdInput = document.getElementById('gist-id-input');
   var gistTokenInput = document.getElementById('gist-token-input');
   var saveSyncBtn = document.getElementById('save-sync-btn');
@@ -528,12 +534,16 @@
     });
   }
 
-  // --- To-do & Sync ---
+  // --- To-do & Sync (ntfy + Gist) ---
   function updateSyncShareUi() {
-    gistIdInput.value = gistId;
-    gistTokenInput.value = gistToken;
-    if (gistId) {
-      var base = window.location.origin + window.location.pathname;
+    if (ntfyTopicInput) ntfyTopicInput.value = ntfyTopic;
+    if (gistIdInput) gistIdInput.value = gistId;
+    if (gistTokenInput) gistTokenInput.value = gistToken;
+    if (!syncShareUrlEl) return;
+    var base = window.location.origin + window.location.pathname;
+    if (ntfyTopic) {
+      syncShareUrlEl.innerHTML = 'iPad: ' + base + '?ntfy=' + ntfyTopic;
+    } else if (gistId) {
       syncShareUrlEl.innerHTML = 'iPad: ' + base + '?gist=' + gistId;
     } else {
       syncShareUrlEl.innerHTML = '';
@@ -567,14 +577,19 @@
     };
   }
 
-  saveSyncBtn.onclick = function () {
-    gistId = gistIdInput.value.replace(/^\s+|\s+$/g, '');
-    gistToken = gistTokenInput.value.replace(/^\s+|\s+$/g, '');
-    safeSetStorage('dash_gist_id', gistId);
-    safeSetStorage('dash_gist_token', gistToken);
-    updateSyncShareUi();
-    loadNotes();
-  };
+  if (saveSyncBtn) {
+    saveSyncBtn.onclick = function () {
+      ntfyTopic = ntfyTopicInput ? ntfyTopicInput.value.replace(/^\s+|\s+$/g, '') : '';
+      gistId = gistIdInput ? gistIdInput.value.replace(/^\s+|\s+$/g, '') : '';
+      gistToken = gistTokenInput ? gistTokenInput.value.replace(/^\s+|\s+$/g, '') : '';
+      safeSetStorage('dash_ntfy_topic', ntfyTopic);
+      safeSetStorage('dash_gist_id', gistId);
+      safeSetStorage('dash_gist_token', gistToken);
+      updateSyncShareUi();
+      if (ntfyTopic) saveNotes();
+      loadNotes();
+    };
+  }
 
   createGistBtn.onclick = function () {
     var tok = gistTokenInput.value.replace(/^\s+|\s+$/g, '');
@@ -605,9 +620,78 @@
     );
   };
 
+  function ntfyPost(topic, payloadText, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'https://ntfy.sh/' + encodeURIComponent(topic), true);
+    try { xhr.timeout = 10000; } catch (e) {}
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      cb(xhr.status >= 200 && xhr.status < 300 ? null : new Error('HTTP ' + xhr.status));
+    };
+    xhr.ontimeout = function () { cb(new Error('Timeout')); };
+    xhr.send(payloadText);
+  }
+
+  function ntfyFetch(topic, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://ntfy.sh/' + encodeURIComponent(topic) + '/json?poll=1&since=all&t=' + Date.now(), true);
+    try { xhr.timeout = 10000; } catch (e) {}
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status < 200 || xhr.status >= 300) {
+        return cb(new Error('HTTP ' + xhr.status));
+      }
+      var lines = (xhr.responseText || '').split('\n');
+      var latestSnap = null;
+      var latestSnapTime = 0;
+      var extraMsgs = [];
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].replace(/^\s+|\s+$/g, '');
+        if (!line) continue;
+        try {
+          var ev = JSON.parse(line);
+          if (ev.event !== 'message' || !ev.message) continue;
+          var msg = ev.message;
+          var snap = null;
+          try { snap = JSON.parse(msg); } catch (e) {}
+          if (snap && snap.type === 'snapshot' && Object.prototype.toString.call(snap.notes) === '[object Array]') {
+            latestSnap = snap.notes;
+            latestSnapTime = ev.time || 0;
+          } else {
+            extraMsgs.push({ id: ev.id, time: ev.time || 0, text: msg });
+          }
+        } catch (e) {}
+      }
+      var merged = latestSnap ? latestSnap.slice() : [];
+      for (var j = 0; j < extraMsgs.length; j++) {
+        var em = extraMsgs[j];
+        if (em.time > latestSnapTime) {
+          var cleanText = em.text.replace(/^\+\s*/, '');
+          var exists = false;
+          for (var k = 0; k < merged.length; k++) {
+            if (merged[k].text === cleanText) { exists = true; break; }
+          }
+          if (!exists && cleanText) {
+            merged.unshift({ id: em.time * 1000 + j, text: cleanText, done: false });
+          }
+        }
+      }
+      cb(null, merged, latestSnap !== null || extraMsgs.length > 0);
+    };
+    xhr.ontimeout = function () { cb(new Error('Timeout')); };
+    xhr.send(null);
+  }
+
   function saveNotes() {
     lastLocalSaveTs = Date.now();
     safeSetStorage('dash_notes', JSON.stringify(notes));
+    if (ntfyTopic) {
+      notesSyncLabelEl.innerHTML = 'Syncing ntfy...';
+      ntfyPost(ntfyTopic, JSON.stringify({ type: 'snapshot', notes: notes }), function (err) {
+        notesSyncLabelEl.innerHTML = err ? 'ntfy error (' + err.message + ')' : 'Synced via ntfy';
+      });
+      return;
+    }
     if (gistId && gistToken) {
       var filesPayload = {};
       filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
@@ -684,6 +768,21 @@
 
   function loadNotes() {
     if (Date.now() - lastLocalSaveTs < 15000) {
+      return;
+    }
+    if (ntfyTopic) {
+      ntfyFetch(ntfyTopic, function (err, list, hasData) {
+        if (err) {
+          notesSyncLabelEl.innerHTML = err.message === 'HTTP 0' ? 'ntfy SSL blocked' : 'ntfy error (' + err.message + ')';
+          return;
+        }
+        notesSyncLabelEl.innerHTML = 'Synced via ntfy';
+        if (hasData) {
+          notes = list;
+          safeSetStorage('dash_notes', JSON.stringify(notes));
+          renderNotes();
+        }
+      });
       return;
     }
     if (!isStaticHost) {
@@ -834,8 +933,10 @@
     }
   }, 8000);
   setInterval(function () {
-    if (isStaticHost && gistId) {
+    if (ntfyTopic) {
+      loadNotes();
+    } else if (isStaticHost && gistId) {
       loadNotes();
     }
-  }, 60000);
+  }, 10000);
 })();
