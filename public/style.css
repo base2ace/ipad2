@@ -92,15 +92,15 @@ html, body {
 }
 
 .card-main {
-  height: 316px;
+  height: 334px;
   margin-bottom: 14px;
 }
 
 /* Daily Motivation */
 .card-motivation {
-  height: 246px;
+  height: 228px;
   background-color: rgba(45, 48, 71, 0.65);
-  padding-top: 38px;
+  padding-top: 30px;
   text-align: center;
 }
 
@@ -132,7 +132,7 @@ html, body {
 
 /* Hero Split inside Left Card */
 .hero-split {
-  height: 146px;
+  height: 164px;
 }
 
 .hero-time {
@@ -140,7 +140,7 @@ html, body {
   width: 52%;
   padding-right: 14px;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  height: 142px;
+  height: 160px;
 }
 
 .hero-weather {
@@ -236,6 +236,7 @@ html, body {
 .w-lo { color: #cbd5e1; }
 .w-wind { color: #c4b5fd; }
 .w-rain { color: #7dd3fc; }
+.w-hum { color: #6ee7b7; }
 
 .hero-divider {
   height: 1px;
