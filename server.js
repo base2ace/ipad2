@@ -31,22 +31,26 @@ function refreshBattery() {
   if (process.platform !== 'win32') return;
   const cmd =
     'powershell -NoProfile -Command "Get-CimInstance Win32_Battery | Select-Object EstimatedChargeRemaining,BatteryStatus | ConvertTo-Json -Compress"';
-  exec(cmd, { timeout: 4000 }, (err, stdout) => {
-    if (err || !stdout || !stdout.trim()) return;
-    try {
-      let data = JSON.parse(stdout.trim());
-      if (Array.isArray(data)) data = data[0];
-      if (data && typeof data.EstimatedChargeRemaining === 'number') {
-        batteryCache = {
-          percent: Math.min(100, Math.max(0, data.EstimatedChargeRemaining)),
-          charging: data.BatteryStatus === 2 || data.BatteryStatus === 6 || data.BatteryStatus === 7,
-          updatedAt: Date.now()
-        };
+  try {
+    exec(cmd, { timeout: 4000 }, (err, stdout) => {
+      if (err || !stdout || !stdout.trim()) return;
+      try {
+        let data = JSON.parse(stdout.trim());
+        if (Array.isArray(data)) data = data[0];
+        if (data && typeof data.EstimatedChargeRemaining === 'number') {
+          batteryCache = {
+            percent: Math.min(100, Math.max(0, data.EstimatedChargeRemaining)),
+            charging: data.BatteryStatus === 2 || data.BatteryStatus === 6 || data.BatteryStatus === 7,
+            updatedAt: Date.now()
+          };
+        }
+      } catch (_) {
+        // Ignore parse errors on desktops without a battery
       }
-    } catch (_) {
-      // Ignore parse errors on desktops without a battery
-    }
-  });
+    });
+  } catch (_) {
+    // Ignore transient Windows spawn errors
+  }
 }
 
 refreshBattery();
