@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:20:53.856Z",
+  "updatedAt": "2026-12-31T18:23:00.990Z",
   "weather": {
     "city": "Pimpri",
     "tempC": 23,
@@ -27,60 +27,74 @@
   },
   "news": [
     {
+      "title": "‘We heard cries for help’: How neighbouring villagers discovered Gurez avalanche tragedy",
+      "summary": "A resident of Hussangam first alerted Bandipora authorities after trekking through snow to reach mobile connectivity on Thursday. The December 27 avalanche buried residents in six houses at Gund Gul Sheikh, killing 31 people and leaving 25 missing....",
+      "url": "https://timesofindia.indiatimes.com/india/we-heard-cries-for-help-how-neighbouring-villagers-discovered-gurez-avalanche-tragedy/articleshow/137207527.cms",
+      "source": "India",
+      "pubDate": "Thu, 31 Dec 2026 23:10:33 +0530"
+    },
+    {
       "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
       "summary": "Misidentified as fungus, humans apparently prepared them and stored them in the soil.",
       "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
-      "source": "Ars Technica",
+      "source": "Tech",
       "pubDate": "Thu, 31 Dec 2026 13:00:55 +0000"
+    },
+    {
+      "title": "Trade deals bring New Year cheer: Chocolates, scotch, cars to get cheaper from Jan 1",
+      "summary": "Indians could see lower import duties on a range of consumer products, cars, whisky, wines, chocolates, biscuits, cosmetics, watches, electronics, household appliances, seafood and certain fruits. The changes cover products ranging from Swiss watches and...",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/trade-deals-bring-new-year-cheer-swiss-chocolates-scotch-whisky-british-cars-wines-more-to-get-cheaper-from-january-1-2027-check-full-list/articleshow/137200279.cms",
+      "source": "India",
+      "pubDate": "Thu, 31 Dec 2026 18:58:12 +0530"
     },
     {
       "title": "The best cars Ars Technica drove in 2026",
       "summary": "Here are the vehicles that pushed our buttons this year—in a good way.",
       "url": "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/",
-      "source": "Ars Technica",
+      "source": "Tech",
       "pubDate": "Thu, 31 Dec 2026 12:00:03 +0000"
+    },
+    {
+      "title": "Buried under snow: Why Gurez avalanche rescue operation is so challenging",
+      "summary": "Over 60 people are feared dead and several remain missing after an avalanche buried homes in Gurez's GG Sheikh village in Jammu and Kashmir. Heavy snowfall, poor visibility, difficult terrain and communication breakdowns have hampered rescue operations by...",
+      "url": "https://timesofindia.indiatimes.com/india/buried-under-snow-why-gurez-avalanche-rescue-operation-is-so-challenging/articleshow/137200185.cms",
+      "source": "India",
+      "pubDate": "Thu, 31 Dec 2026 18:21:10 +0530"
     },
     {
       "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
       "summary": "\"Dozens of people spontaneously combust each year; it's just not widely reported.\"",
       "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
-      "source": "Ars Technica",
+      "source": "Tech",
       "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
+    },
+    {
+      "title": "'Inko kya pata hai?': Akhilesh's cheeky reply as Dimple dodges SP-Cong seat alliance question",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/inko-kya-pata-hai-akhileshs-cheeky-reply-as-dimple-dodges-sp-cong-seat-alliance-question/articleshow/137207193.cms",
+      "source": "India",
+      "pubDate": "Thu, 31 Dec 2026 23:07:58 +0530"
     },
     {
       "title": "The Trump Administration doesn't have a science policy; it has four",
       "summary": "The administration's approach to science is even more confused than it needs to be.",
       "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
-      "source": "Ars Technica",
+      "source": "Tech",
       "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
+    },
+    {
+      "title": "New USCIS rules clarify when US can share citizen and Green Card data locally",
+      "summary": "Effective December 29, USCIS updated guidance on sharing immigration and citizenship information with government agencies. The memo says disclosures must be authorized by law, while Privacy Act protections remain against unauthorized sharing. USCIS may...",
+      "url": "https://timesofindia.indiatimes.com/technology/tech-news/uscis-new-rules-for-green-card-holders-and-us-citizens-go-into-effect-starting-december-29-clarify-that-the-federal-government-can-share-information-about-their-immigration-status-or-citizenship-with-state-and-local-governments-in-situations-where-/articleshow/137189829.cms",
+      "source": "India",
+      "pubDate": "Thu, 31 Dec 2026 11:31:12 +0530"
     },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
       "summary": "Op-ed: A fridge should keep food cold, even without the latest software.",
       "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
-      "source": "Ars Technica",
+      "source": "Tech",
       "pubDate": "Wed, 30 Dec 2026 13:00:27 +0000"
-    },
-    {
-      "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
-      "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
-      "source": "Ars Technica",
-      "pubDate": "Wed, 30 Dec 2026 12:00:04 +0000"
-    },
-    {
-      "title": "Politics overrules personal experience: partisanship and antidepressants",
-      "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
-      "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-      "source": "Ars Technica",
-      "pubDate": "Tue, 29 Dec 2026 20:41:40 +0000"
-    },
-    {
-      "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
-      "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
-      "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-      "source": "Ars Technica",
-      "pubDate": "Tue, 29 Dec 2026 18:10:01 +0000"
     }
   ],
   "markets": [
@@ -91,14 +105,14 @@
       "change": 35.1,
       "changePct": 0.14,
       "spark": [
-        25147.2,
+        25146.55,
         25146,
         25145.7,
         25157.95,
         25158.1,
         25149.05,
         25148.15,
-        25175.5,
+        25174.5,
         25197.25,
         25204.3,
         25184.9,
@@ -107,7 +121,7 @@
         25194.2,
         25186.4,
         25206,
-        25188.3,
+        25188.2,
         25222.8,
         25225.55,
         25243,
@@ -130,7 +144,7 @@
         62608.5,
         62615.5,
         62590.45,
-        62563.85,
+        62559.05,
         62601.75,
         62702.8,
         62723.4,
@@ -143,7 +157,7 @@
         62691.65,
         62780.8,
         62796.5,
-        62826.5,
+        62828.2,
         62850.55,
         62845.2,
         62836.6,

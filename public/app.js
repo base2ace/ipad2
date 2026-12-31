@@ -417,6 +417,10 @@
         var it = items[i];
         var title = String(it.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         var url = String(it.url || '#').replace(/"/g, '&quot;');
+        var isIndia = String(it.source || '').toLowerCase() === 'india';
+        var tagCls = isIndia ? 'ticker-tag ticker-tag-india' : 'ticker-tag ticker-tag-tech';
+        var tagTxt = isIndia ? 'INDIA' : 'TECH';
+        html += '<span class="' + tagCls + '">' + tagTxt + '</span>';
         html += '<a class="ticker-link" href="' + url + '" target="_blank">' + title + '</a>';
         html += '<span class="ticker-sep">&bull;</span>';
       }

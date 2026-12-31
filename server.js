@@ -350,15 +350,11 @@ function extractTag(block, tag) {
   return match ? decodeHtmlEntities(match[1]) : '';
 }
 
-function fetchTechNews(forceRefresh, callback) {
-  if (!forceRefresh && newsCache.items.length > 0 && Date.now() - newsCache.ts < NEWS_TTL_MS) {
-    return callback(null, newsCache.items);
-  }
-
+function fetchRssFeed(feedUrl, sourceName, maxItems, callback) {
   https
     .get(
-      'https://feeds.arstechnica.com/arstechnica/index',
-      { timeout: 7000, headers: { 'User-Agent': 'ipad2-dashboard/1.0' } },
+      feedUrl,
+      { timeout: 7000, headers: { 'User-Agent': 'corehud/1.0' } },
       (res) => {
         let body = '';
         res.on('data', (chunk) => {
@@ -368,7 +364,7 @@ function fetchTechNews(forceRefresh, callback) {
           try {
             const itemMatches = body.match(/<item>[\s\S]*?<\/item>/gi) || [];
             const items = [];
-            for (let i = 0; i < itemMatches.length && items.length < 8; i++) {
+            for (let i = 0; i < itemMatches.length && items.length < maxItems; i++) {
               const block = itemMatches[i];
               const title = extractTag(block, 'title');
               const url = extractTag(block, 'link');
@@ -381,14 +377,11 @@ function fetchTechNews(forceRefresh, callback) {
                 items.push({
                   title,
                   summary: summary || 'Tap headline to read full story.',
-                  url: url || 'https://arstechnica.com',
-                  source: 'Ars Technica',
+                  url: url || '#',
+                  source: sourceName,
                   pubDate
                 });
               }
-            }
-            if (items.length > 0) {
-              newsCache = { ts: Date.now(), items };
             }
             callback(null, items);
           } catch (err) {
@@ -401,6 +394,42 @@ function fetchTechNews(forceRefresh, callback) {
     .on('timeout', function () {
       this.destroy(new Error('News request timed out'));
     });
+}
+
+function fetchTechNews(forceRefresh, callback) {
+  if (!forceRefresh && newsCache.items.length > 0 && Date.now() - newsCache.ts < NEWS_TTL_MS) {
+    return callback(null, newsCache.items);
+  }
+
+  let techItems = [];
+  let indiaItems = [];
+  let done = 0;
+
+  function finish() {
+    done += 1;
+    if (done < 2) return;
+    const combined = [];
+    const maxLen = Math.max(techItems.length, indiaItems.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (indiaItems[i]) combined.push(indiaItems[i]);
+      if (techItems[i]) combined.push(techItems[i]);
+    }
+    if (combined.length > 0) {
+      newsCache = { ts: Date.now(), items: combined };
+      return callback(null, combined);
+    }
+    callback(new Error('News unavailable'));
+  }
+
+  fetchRssFeed('https://feeds.arstechnica.com/arstechnica/index', 'Tech', 5, (err, items) => {
+    if (!err && items) techItems = items;
+    finish();
+  });
+
+  fetchRssFeed('https://timesofindia.indiatimes.com/rssfeedstopstories.cms', 'India', 5, (err, items) => {
+    if (!err && items) indiaItems = items;
+    finish();
+  });
 }
 
 // --- Helpers ---

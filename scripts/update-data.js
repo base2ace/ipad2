@@ -171,14 +171,14 @@ async function fetchWeatherAndAqi() {
   return result;
 }
 
-async function fetchTechNews() {
-  const res = await httpsGet('https://feeds.arstechnica.com/arstechnica/index');
+async function fetchRssFeed(url, sourceName, maxItems) {
+  const res = await httpsGet(url);
   const itemMatches = res.body.match(/<item>[\s\S]*?<\/item>/gi) || [];
   const items = [];
-  for (let i = 0; i < itemMatches.length && items.length < 8; i++) {
+  for (let i = 0; i < itemMatches.length && items.length < maxItems; i++) {
     const block = itemMatches[i];
     const title = extractTag(block, 'title');
-    const url = extractTag(block, 'link');
+    const link = extractTag(block, 'link');
     let summary = extractTag(block, 'description');
     if (summary.length > 260) {
       summary = summary.slice(0, 257).replace(/\s+\S*$/, '') + '...';
@@ -188,13 +188,27 @@ async function fetchTechNews() {
       items.push({
         title,
         summary: summary || 'Tap headline to read full story.',
-        url: url || 'https://arstechnica.com',
-        source: 'Ars Technica',
+        url: link || '#',
+        source: sourceName,
         pubDate
       });
     }
   }
   return items;
+}
+
+async function fetchTechNews() {
+  const [tech, india] = await Promise.all([
+    fetchRssFeed('https://feeds.arstechnica.com/arstechnica/index', 'Tech', 5).catch(() => []),
+    fetchRssFeed('https://timesofindia.indiatimes.com/rssfeedstopstories.cms', 'India', 5).catch(() => [])
+  ]);
+  const combined = [];
+  const maxLen = Math.max(tech.length, india.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (india[i]) combined.push(india[i]);
+    if (tech[i]) combined.push(tech[i]);
+  }
+  return combined;
 }
 
 async function fetchMarkets() {
