@@ -368,10 +368,6 @@
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
-      if (notes.length === 0) {
-        notes = data.notes;
-        renderNotes();
-      }
     }
   }
 
@@ -566,6 +562,17 @@
   }
 
   function loadNotes() {
+    if (!isStaticHost) {
+      var localUrl = '/api/notes' + (gistId ? '?gist=' + encodeURIComponent(gistId) : '');
+      notesSyncLabelEl.innerHTML = gistId ? 'Synced via Laptop + Gist' : 'Synced to laptop';
+      ajax('GET', localUrl, null, function (err, data) {
+        if (!err && data && data.notes) {
+          notes = data.notes;
+          renderNotes();
+        }
+      });
+      return;
+    }
     if (gistId) {
       var rawUrl =
         'https://gist.githubusercontent.com/raw/' +
@@ -628,13 +635,6 @@
       renderNotes();
       return;
     }
-    notesSyncLabelEl.innerHTML = 'Synced to laptop';
-    ajax('GET', '/api/notes', null, function (err, data) {
-      if (!err && data && data.notes) {
-        notes = data.notes;
-        renderNotes();
-      }
-    });
   }
 
   noteForm.onsubmit = function (e) {
