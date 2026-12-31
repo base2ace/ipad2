@@ -159,18 +159,20 @@
   function applyTheme() {
     if (themeMode === 'light') {
       document.body.className = 'theme-light';
-      themeBtn.innerHTML = 'Dark';
+      if (themeBtn) themeBtn.innerHTML = 'Dark';
     } else {
       document.body.className = '';
-      themeBtn.innerHTML = 'Light';
+      if (themeBtn) themeBtn.innerHTML = 'Light';
     }
   }
 
-  themeBtn.onclick = function () {
-    themeMode = themeMode === 'light' ? 'dark' : 'light';
-    safeSetStorage('dash_theme', themeMode);
-    applyTheme();
-  };
+  if (themeBtn) {
+    themeBtn.onclick = function () {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      safeSetStorage('dash_theme', themeMode);
+      applyTheme();
+    };
+  }
   applyTheme();
 
   // --- Clock (Digital / Analog) ---
@@ -480,27 +482,32 @@
     }
   }
 
-  toggleSyncBtn.onclick = function () {
-    if (syncBoxEl.className.indexOf('hidden') !== -1) {
-      syncBoxEl.className = 'sync-box';
-    } else {
-      syncBoxEl.className = 'sync-box hidden';
-    }
-  };
+  if (toggleSyncBtn) {
+    toggleSyncBtn.onclick = function () {
+      if (!syncBoxEl) return;
+      if (syncBoxEl.className.indexOf('hidden') !== -1) {
+        syncBoxEl.className = 'sync-box';
+      } else {
+        syncBoxEl.className = 'sync-box hidden';
+      }
+    };
+  }
 
-  refreshAllBtn.onclick = function () {
-    refreshAllBtn.innerHTML = '...';
-    if (isStaticHost) {
-      loadStaticData();
-    } else {
-      loadStats();
-      loadWeather();
-    }
-    loadNotes();
-    setTimeout(function () {
-      refreshAllBtn.innerHTML = 'Refresh';
-    }, 1000);
-  };
+  if (refreshAllBtn) {
+    refreshAllBtn.onclick = function () {
+      refreshAllBtn.innerHTML = '...';
+      if (isStaticHost) {
+        loadStaticData();
+      } else {
+        loadStats();
+        loadWeather();
+      }
+      loadNotes();
+      setTimeout(function () {
+        refreshAllBtn.innerHTML = 'Refresh';
+      }, 1000);
+    };
+  }
 
   saveSyncBtn.onclick = function () {
     gistId = gistIdInput.value.replace(/^\s+|\s+$/g, '');
