@@ -751,7 +751,10 @@
           saveNotes();
         };
 
-        var span = document.createElement('span');
+        var body = document.createElement('div');
+        body.className = 'todo-body';
+
+        var span = document.createElement('div');
         span.className = 'todo-text';
         span.appendChild(document.createTextNode(note.text));
         span.onclick = function () {
@@ -759,6 +762,16 @@
           renderNotes();
           saveNotes();
         };
+
+        body.appendChild(span);
+
+        var timeStr = formatTaskTime(note.id);
+        if (timeStr) {
+          var timeEl = document.createElement('div');
+          timeEl.className = 'todo-time';
+          timeEl.appendChild(document.createTextNode(timeStr));
+          body.appendChild(timeEl);
+        }
 
         var delBtn = document.createElement('button');
         delBtn.type = 'button';
@@ -770,17 +783,9 @@
           saveNotes();
         };
 
-        var timeStr = formatTaskTime(note.id);
-        var timeEl = document.createElement('span');
-        timeEl.className = 'todo-time';
-        if (timeStr) {
-          timeEl.appendChild(document.createTextNode(timeStr));
-        }
-
         li.appendChild(check);
-        li.appendChild(span);
+        li.appendChild(body);
         li.appendChild(delBtn);
-        if (timeStr) li.appendChild(timeEl);
         notesListEl.appendChild(li);
       })(k);
     }
