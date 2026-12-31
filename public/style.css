@@ -721,16 +721,38 @@ html, body {
 .p-down { color: #f87171; }
 .p-flat { color: #94a3b8; }
 
-/* iPad Portrait (keep 60/40 split, show extra widgets on left & taller To-do on right) */
+/* iPad Portrait (768x1024: fill ~904px height on both 60/40 columns) */
 @media screen and (orientation: portrait) and (min-width: 641px), screen and (max-width: 900px) and (min-width: 641px) {
   .portrait-only-card {
     display: block;
+    padding: 18px 20px;
+  }
+  .card-main {
+    height: 406px;
+  }
+  .hero-split {
+    height: 214px;
+  }
+  .hero-time {
+    height: 210px;
+  }
+  .tile-full {
+    height: 114px;
+    padding: 16px 20px;
+  }
+  .card-motivation {
+    height: 254px;
+    padding-top: 44px;
+  }
+  .quote-text {
+    font-size: 23px;
+    max-height: 148px;
   }
   .card-todo {
-    height: 768px;
+    height: 904px;
   }
   .todo-list {
-    max-height: 555px;
+    max-height: 690px;
   }
   .clock-time {
     font-size: 56px;
@@ -745,7 +767,7 @@ html, body {
     font-size: 22px;
   }
   .p-sun-val, .p-mkt-val {
-    font-size: 14px;
+    font-size: 15px;
   }
   .todo-body {
     width: 68%;
