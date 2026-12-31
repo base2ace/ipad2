@@ -551,7 +551,7 @@ html, body {
 
 .todo-body {
   float: left;
-  width: 78%;
+  width: 74%;
 }
 
 .todo-text {
@@ -746,6 +746,20 @@ html, body {
   }
   .p-sun-val, .p-mkt-val {
     font-size: 14px;
+  }
+  .todo-body {
+    width: 68%;
+  }
+  .todo-text {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .todo-time {
+    font-size: 10px;
+    line-height: 14px;
+  }
+  .todo-item {
+    padding: 8px 2px;
   }
 }
 
