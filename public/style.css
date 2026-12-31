@@ -150,6 +150,11 @@ html, body {
   padding-left: 16px;
 }
 
+.weather-city-right {
+  text-align: right;
+  margin-bottom: 2px;
+}
+
 .clock-time {
   font-size: 70px;
   font-weight: normal;
