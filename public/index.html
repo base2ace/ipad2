@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="DeskDash">
   <title>DeskDash</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div class="dashboard">
@@ -170,8 +170,27 @@
       <div class="card card-notes">
         <div class="card-head clearfix">
           <div class="section-title" style="float:left; margin:0;">Quick Notes &amp; Tasks</div>
-          <span class="muted-text" id="notes-sync-label" style="float:right;">Local</span>
+          <div style="float:right;">
+            <span class="muted-text" id="notes-sync-label" style="margin-right:10px;">Local</span>
+            <button class="btn btn-sm" id="toggle-sync-btn" type="button">Sync Setup</button>
+          </div>
         </div>
+
+        <div class="sync-box hidden" id="sync-box">
+          <div class="sync-desc">
+            Sync tasks between your laptop and iPad 2 using a secret <strong>GitHub Gist</strong>.
+          </div>
+          <div class="sync-row clearfix">
+            <input type="text" id="gist-id-input" class="input-field sync-input" placeholder="Gist ID (paste here to read tasks)">
+            <input type="password" id="gist-token-input" class="input-field sync-input" placeholder="GitHub Token (Gist scope, to add/edit)">
+          </div>
+          <div class="sync-actions clearfix">
+            <button class="btn btn-primary btn-sm" id="save-sync-btn" type="button">Save &amp; Sync</button>
+            <button class="btn btn-sm" id="create-gist-btn" type="button">Create New Sync Gist</button>
+            <span class="muted-text" id="sync-share-url" style="margin-left:10px;"></span>
+          </div>
+        </div>
+
         <form class="note-form clearfix" id="note-form">
           <input type="text" id="note-input" class="note-input" placeholder="Add a quick note or task..." maxlength="200">
           <button class="btn btn-primary note-add-btn" type="submit">+ Add</button>
@@ -190,6 +209,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

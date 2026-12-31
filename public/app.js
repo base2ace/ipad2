@@ -67,9 +67,28 @@
   var refreshNewsBtn = document.getElementById('refresh-news-btn');
 
   var notesSyncLabelEl = document.getElementById('notes-sync-label');
+  var toggleSyncBtn = document.getElementById('toggle-sync-btn');
+  var syncBoxEl = document.getElementById('sync-box');
+  var gistIdInput = document.getElementById('gist-id-input');
+  var gistTokenInput = document.getElementById('gist-token-input');
+  var saveSyncBtn = document.getElementById('save-sync-btn');
+  var createGistBtn = document.getElementById('create-gist-btn');
+  var syncShareUrlEl = document.getElementById('sync-share-url');
   var noteForm = document.getElementById('note-form');
   var noteInput = document.getElementById('note-input');
   var notesListEl = document.getElementById('notes-list');
+
+  // Parse ?gist=ID from URL for 1-tap iPad sync setup
+  (function () {
+    var qs = window.location.search || '';
+    var m = qs.match(/[?&]gist=([a-zA-Z0-9]+)/);
+    if (m && m[1]) {
+      safeSetStorage('dash_gist_id', m[1]);
+    }
+  })();
+
+  var gistId = safeGetStorage('dash_gist_id') || '';
+  var gistToken = safeGetStorage('dash_gist_token') || '';
 
   var statusDotEl = document.getElementById('status-dot');
   var statusEl = document.getElementById('connection-status');
@@ -630,10 +649,112 @@
     loadNews(true);
   };
 
-  // --- Notes / Tasks ---
+  // --- Notes / Tasks (Local Server + GitHub Gist Cross-Device Sync) ---
+  var GIST_FILENAME = 'deskdash-tasks.json';
+
+  function gistAjax(method, url, token, data, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open(method, url, true);
+    try { xhr.timeout = 9000; } catch (e) {}
+    xhr.setRequestHeader('Accept', 'application/vnd.github.v3+json');
+    if (token) {
+      xhr.setRequestHeader('Authorization', 'token ' + token);
+    }
+    if (data !== null) {
+      xhr.setRequestHeader('Content-Type', 'application/json');
+    }
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          cb(null, JSON.parse(xhr.responseText));
+        } catch (e) {
+          cb(e);
+        }
+      } else {
+        cb(new Error('HTTP ' + xhr.status));
+      }
+    };
+    xhr.ontimeout = function () {
+      cb(new Error('Timeout'));
+    };
+    xhr.send(data !== null ? JSON.stringify(data) : null);
+  }
+
+  function updateSyncShareUi() {
+    gistIdInput.value = gistId;
+    gistTokenInput.value = gistToken;
+    if (gistId) {
+      var base = window.location.origin + window.location.pathname;
+      syncShareUrlEl.innerHTML = 'iPad link: ' + base + '?gist=' + gistId;
+    } else {
+      syncShareUrlEl.innerHTML = '';
+    }
+  }
+
+  toggleSyncBtn.onclick = function () {
+    if (syncBoxEl.className.indexOf('hidden') !== -1) {
+      syncBoxEl.className = 'sync-box';
+    } else {
+      syncBoxEl.className = 'sync-box hidden';
+    }
+  };
+
+  saveSyncBtn.onclick = function () {
+    gistId = gistIdInput.value.replace(/^\s+|\s+$/g, '');
+    gistToken = gistTokenInput.value.replace(/^\s+|\s+$/g, '');
+    safeSetStorage('dash_gist_id', gistId);
+    safeSetStorage('dash_gist_token', gistToken);
+    updateSyncShareUi();
+    loadNotes();
+  };
+
+  createGistBtn.onclick = function () {
+    var tok = gistTokenInput.value.replace(/^\s+|\s+$/g, '');
+    if (!tok) {
+      alert('Paste your GitHub Token (with Gist permission) first.');
+      return;
+    }
+    gistToken = tok;
+    safeSetStorage('dash_gist_token', gistToken);
+    var filesPayload = {};
+    filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
+    notesSyncLabelEl.innerHTML = 'Creating Gist...';
+    gistAjax(
+      'POST',
+      'https://api.github.com/gists',
+      gistToken,
+      { description: 'DeskDash Synced Tasks', public: false, files: filesPayload },
+      function (err, res) {
+        if (err || !res || !res.id) {
+          notesSyncLabelEl.innerHTML = 'Gist creation failed';
+          return;
+        }
+        gistId = res.id;
+        safeSetStorage('dash_gist_id', gistId);
+        updateSyncShareUi();
+        notesSyncLabelEl.innerHTML = 'Synced via Gist';
+      }
+    );
+  };
+
   function saveNotes() {
     if (isStaticHost) {
       safeSetStorage('dash_notes', JSON.stringify(notes));
+      if (gistId && gistToken) {
+        var filesPayload = {};
+        filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
+        notesSyncLabelEl.innerHTML = 'Syncing...';
+        gistAjax(
+          'PATCH',
+          'https://api.github.com/gists/' + encodeURIComponent(gistId),
+          gistToken,
+          { files: filesPayload },
+          function (err) {
+            notesSyncLabelEl.innerHTML = err ? 'Sync error (check token)' : 'Synced via Gist';
+          }
+        );
+      }
       return;
     }
     ajax('POST', '/api/notes', { notes: notes }, function () {});
@@ -675,6 +796,30 @@
 
   function loadNotes() {
     if (isStaticHost) {
+      if (gistId) {
+        notesSyncLabelEl.innerHTML = 'Synced via Gist';
+        gistAjax(
+          'GET',
+          'https://api.github.com/gists/' + encodeURIComponent(gistId) + '?t=' + Date.now(),
+          gistToken,
+          null,
+          function (err, res) {
+            if (!err && res && res.files && res.files[GIST_FILENAME]) {
+              try {
+                var parsed = JSON.parse(res.files[GIST_FILENAME].content);
+                if (Object.prototype.toString.call(parsed) === '[object Array]') {
+                  notes = parsed;
+                  safeSetStorage('dash_notes', JSON.stringify(notes));
+                  renderNotes();
+                  return;
+                }
+              } catch (e) {}
+            }
+            notesSyncLabelEl.innerHTML = 'Gist sync error';
+          }
+        );
+        return;
+      }
       notesSyncLabelEl.innerHTML = 'Saved on device';
       try {
         var raw = safeGetStorage('dash_notes');
@@ -682,7 +827,7 @@
           ? JSON.parse(raw)
           : [
               { id: 1, text: 'Tap "+ Add" or type a note below', done: false },
-              { id: 2, text: 'Add to Home Screen for full-screen mode', done: false }
+              { id: 2, text: 'Use Sync Setup to sync tasks from your laptop', done: false }
             ];
       } catch (e) {
         notes = [];
@@ -698,6 +843,8 @@
       }
     });
   }
+
+  updateSyncShareUi();
 
   noteForm.onsubmit = function (e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -730,6 +877,11 @@
   }
 
   loadNotes();
+  setInterval(function () {
+    if (!isStaticHost || gistId) {
+      loadNotes();
+    }
+  }, 8000);
   setInterval(function () {
     if (newsItems.length > 2) {
       newsOffset = (newsOffset + 2) % newsItems.length;
