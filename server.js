@@ -58,7 +58,7 @@ setInterval(refreshBattery, 15000);
 
 // --- Weather & AQI Proxy & Cache ---
 const weatherCache = new Map();
-const WEATHER_TTL_MS = 10 * 60 * 1000;
+const WEATHER_TTL_MS = 30 * 60 * 1000;
 
 function httpsGetJson(url, callback) {
   https

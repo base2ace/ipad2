@@ -445,7 +445,7 @@ html, body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 21px;
   line-height: 1.36;
-  color: #f8fafc;
+  color: #fde68a;
   max-height: 112px;
   overflow: hidden;
 }
@@ -456,7 +456,7 @@ html, body {
   bottom: 16px;
   text-align: right;
   font-size: 14px;
-  color: #cbd5e1;
+  color: #5eead4;
   margin-top: 0;
 }
 
@@ -674,4 +674,87 @@ html, body {
   .card-todo {
     padding-bottom: 74px;
   }
+}
+
+/* Light Mode Theme */
+body.theme-light {
+  background-color: #e2e8f0;
+  background-image: -webkit-linear-gradient(135deg, #dbeafe 0%, #f1f5f9 55%, #fde8d7 100%);
+  background-image: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 55%, #fde8d7 100%);
+  color: #0f172a;
+}
+
+body.theme-light .brand { color: #0f172a; }
+body.theme-light .top-status { color: #334155; }
+body.theme-light .card {
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+body.theme-light .card-motivation {
+  background-color: rgba(255, 247, 237, 0.88);
+}
+body.theme-light .hero-time { border-right-color: rgba(15, 23, 42, 0.12); }
+body.theme-light .hero-divider { background-color: rgba(15, 23, 42, 0.12); }
+body.theme-light .tile {
+  background-color: rgba(241, 245, 249, 0.85);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+body.theme-light .aqi-col-main,
+body.theme-light .aqi-col-pm { border-right-color: rgba(15, 23, 42, 0.12); }
+body.theme-light .eyebrow,
+body.theme-light .tile-label,
+body.theme-light .footer-bar { color: #475569; }
+body.theme-light .pill-mini {
+  background-color: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #1e293b;
+}
+body.theme-light .clock-time { color: #0284c7; }
+body.theme-light .clock-sec { color: #0369a1; }
+body.theme-light .clock-date,
+body.theme-light .analog-date { color: #334155; }
+body.theme-light .analog-sub { color: #0284c7; }
+body.theme-light .weather-temp,
+body.theme-light .pm-val,
+body.theme-light .todo-title { color: #0f172a; }
+body.theme-light .weather-cond { color: #334155; }
+body.theme-light .w-hi { color: #b45309; }
+body.theme-light .w-lo { color: #475569; }
+body.theme-light .w-wind { color: #6d28d9; }
+body.theme-light .w-rain { color: #0284c7; }
+body.theme-light .w-hum { color: #047857; }
+body.theme-light .quote-text { color: #9a3412; }
+body.theme-light .quote-meta { color: #0f766e; }
+body.theme-light .todo-progress-label { color: #475569; }
+body.theme-light .todo-track { background-color: rgba(15, 23, 42, 0.1); }
+body.theme-light .todo-item { border-bottom-color: rgba(15, 23, 42, 0.1); }
+body.theme-light .todo-text { color: #0f172a; }
+body.theme-light .todo-item.done .todo-text { color: #94a3b8; }
+body.theme-light .todo-input {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+body.theme-light .todo-add-btn {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+body.theme-light .sync-box {
+  background-color: rgba(241, 245, 249, 0.95);
+  border-color: rgba(15, 23, 42, 0.15);
+}
+body.theme-light .sync-input {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+body.theme-light .btn-sync {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.theme-light .btn-sync-primary {
+  background-color: #0284c7;
+  color: #ffffff;
 }

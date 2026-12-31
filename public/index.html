@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="DeskDash">
-  <title>DeskDash</title>
-  <link rel="stylesheet" href="style.css?v=39">
+  <meta name="apple-mobile-web-app-title" content="CoreHUD">
+  <title>CoreHUD</title>
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
   <div class="dashboard">
     <!-- Top Bar -->
     <div class="top-bar clearfix">
-      <div class="brand">DeskDash</div>
+      <div class="brand">CoreHUD</div>
       <div class="top-status">
+        <button class="pill-mini" id="theme-btn" type="button" style="margin-left:10px;">Light</button>
         <span class="status-dot" id="status-dot"></span>
         <span id="connection-status">Connecting...</span>
       </div>
@@ -99,6 +100,7 @@
           <div class="todo-header clearfix">
             <div class="todo-title">To-do</div>
             <div class="todo-badges">
+              <button class="pill-mini" id="refresh-all-btn" type="button" style="margin-left:6px;">Refresh</button>
               <button class="pill-mini" id="toggle-sync-btn" type="button">Sync</button>
             </div>
           </div>
@@ -135,6 +137,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=39"></script></script></script></script></script></script></script></script></script>
+  <script src="app.js?v=40"></script></script></script></script></script></script></script></script></script>
 </body>
 </html>

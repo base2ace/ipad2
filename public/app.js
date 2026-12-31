@@ -9,6 +9,7 @@
 
   var use24Hour = safeGetStorage('dash_24h') !== '0';
   var clockMode = safeGetStorage('dash_clock_mode') === 'analog' ? 'analog' : 'digital';
+  var themeMode = safeGetStorage('dash_theme') === 'light' ? 'light' : 'dark';
   var useFahrenheit = safeGetStorage('dash_unit') === 'F';
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
@@ -52,6 +53,8 @@
 
   var todoProgressLabelEl = document.getElementById('todo-progress-label');
   var todoFillEl = document.getElementById('todo-fill');
+  var themeBtn = document.getElementById('theme-btn');
+  var refreshAllBtn = document.getElementById('refresh-all-btn');
   var toggleSyncBtn = document.getElementById('toggle-sync-btn');
   var syncBoxEl = document.getElementById('sync-box');
   var gistIdInput = document.getElementById('gist-id-input');
@@ -151,6 +154,24 @@
     };
     xhr.send(data !== null ? JSON.stringify(data) : null);
   }
+
+  // --- Theme (Dark / Light) ---
+  function applyTheme() {
+    if (themeMode === 'light') {
+      document.body.className = 'theme-light';
+      themeBtn.innerHTML = 'Dark';
+    } else {
+      document.body.className = '';
+      themeBtn.innerHTML = 'Light';
+    }
+  }
+
+  themeBtn.onclick = function () {
+    themeMode = themeMode === 'light' ? 'dark' : 'light';
+    safeSetStorage('dash_theme', themeMode);
+    applyTheme();
+  };
+  applyTheme();
 
   // --- Clock (Digital / Analog) ---
   function renderAnalogClock(now) {
@@ -467,6 +488,20 @@
     }
   };
 
+  refreshAllBtn.onclick = function () {
+    refreshAllBtn.innerHTML = '...';
+    if (isStaticHost) {
+      loadStaticData();
+    } else {
+      loadStats();
+      loadWeather();
+    }
+    loadNotes();
+    setTimeout(function () {
+      refreshAllBtn.innerHTML = 'Refresh';
+    }, 1000);
+  };
+
   saveSyncBtn.onclick = function () {
     gistId = gistIdInput.value.replace(/^\s+|\s+$/g, '');
     gistToken = gistTokenInput.value.replace(/^\s+|\s+$/g, '');
@@ -685,7 +720,7 @@
       }
     } catch (e) {}
     loadStaticData();
-    setInterval(loadStaticData, 5 * 60 * 1000);
+    setInterval(loadStaticData, 30 * 60 * 1000);
     window.addEventListener('focus', function () {
       loadStaticData();
     }, false);
@@ -693,7 +728,7 @@
     loadStats();
     loadWeather();
     setInterval(loadStats, 10000);
-    setInterval(loadWeather, 15 * 60 * 1000);
+    setInterval(loadWeather, 30 * 60 * 1000);
   }
 
   loadNotes();
