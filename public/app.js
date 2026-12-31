@@ -47,6 +47,11 @@
   var aqiMarkerEl = document.getElementById('aqi-marker');
   var pm25El = document.getElementById('pm25-val');
   var pm10El = document.getElementById('pm10-val');
+  var pSunriseEl = document.getElementById('p-sunrise');
+  var pSunsetEl = document.getElementById('p-sunset');
+  var pUvEl = document.getElementById('p-uv');
+  var pMoonEl = document.getElementById('p-moon');
+  var pMarketsGridEl = document.getElementById('p-markets-grid');
 
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
@@ -365,6 +370,45 @@
 
     footerWeatherInfoEl.innerHTML =
       'UV ' + lastWeather.uvIndex + ' &middot; ' + (lastWeather.moonPhase || '') + ' &middot; ' + (lastWeather.sunrise || '') + ' – ' + (lastWeather.sunset || '');
+
+    if (pSunriseEl) pSunriseEl.innerHTML = lastWeather.sunrise || '--:--';
+    if (pSunsetEl) pSunsetEl.innerHTML = lastWeather.sunset || '--:--';
+    if (pUvEl) pUvEl.innerHTML = lastWeather.uvIndex;
+    if (pMoonEl) pMoonEl.innerHTML = lastWeather.moonPhase || '--';
+  }
+
+  function renderPortraitMarkets(items) {
+    if (!pMarketsGridEl || !items || !items.length) return;
+    pMarketsGridEl.innerHTML = '';
+    for (var m = 0; m < items.length; m++) {
+      var item = items[m];
+      var isUp = item.price !== null && item.change > 0;
+      var isDown = item.price !== null && item.change < 0;
+      var col = document.createElement('div');
+      col.className = 'p-mkt-col' + (m === items.length - 1 ? ' p-col-last' : '');
+
+      var lbl = document.createElement('div');
+      lbl.className = 'tile-label';
+      lbl.appendChild(document.createTextNode(item.name));
+
+      var val = document.createElement('div');
+      val.className = 'p-mkt-val';
+      val.appendChild(document.createTextNode(item.price !== null ? item.price.toLocaleString ? item.price.toLocaleString('en-IN') : item.price : '--'));
+
+      var chg = document.createElement('div');
+      chg.className = 'p-mkt-chg ' + (isUp ? 'p-up' : isDown ? 'p-down' : 'p-flat');
+      if (item.price !== null) {
+        var sign = isUp ? '+' : '';
+        chg.appendChild(document.createTextNode(sign + item.changePct.toFixed(2) + '%'));
+      } else {
+        chg.appendChild(document.createTextNode('--'));
+      }
+
+      col.appendChild(lbl);
+      col.appendChild(val);
+      col.appendChild(chg);
+      pMarketsGridEl.appendChild(col);
+    }
   }
 
   // --- Static / GitHub Pages Loader ---
@@ -391,6 +435,9 @@
     if (data.weather) {
       lastWeather = data.weather;
       renderWeather();
+    }
+    if (data.markets) {
+      renderPortraitMarkets(data.markets);
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
@@ -446,6 +493,15 @@
       if (err) return;
       lastWeather = data;
       renderWeather();
+    });
+  }
+
+  function loadMarkets() {
+    if (isStaticHost) return;
+    ajax('GET', '/api/markets', null, function (err, data) {
+      if (!err && data && data.items) {
+        renderPortraitMarkets(data.items);
+      }
     });
   }
 
@@ -734,8 +790,10 @@
   } else {
     loadStats();
     loadWeather();
+    loadMarkets();
     setInterval(loadStats, 10000);
     setInterval(loadWeather, 30 * 60 * 1000);
+    setInterval(loadMarkets, 60 * 1000);
   }
 
   loadNotes();

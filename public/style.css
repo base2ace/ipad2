@@ -662,17 +662,70 @@ html, body {
 .footer-center { float: left; width: 32%; text-align: center; }
 .footer-right { float: right; width: 30%; text-align: right; }
 
-@media screen and (max-width: 767px) {
+/* Portrait-only widgets (hidden in landscape) */
+.portrait-only-card {
+  display: none;
+  margin-bottom: 14px;
+  padding: 14px 18px;
+}
+
+.p-sun-col {
+  float: left;
+  width: 25%;
+  padding-right: 10px;
+}
+
+.p-sun-val {
+  font-size: 16px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.p-mkt-col {
+  float: left;
+  width: 33.3333%;
+  padding-right: 10px;
+}
+
+.p-col-last {
+  padding-right: 0;
+}
+
+.p-mkt-val {
+  font-size: 16px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.p-mkt-chg {
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.p-up { color: #4ade80; }
+.p-down { color: #f87171; }
+.p-flat { color: #94a3b8; }
+
+@media screen and (max-width: 850px) {
   .col-left, .col-right {
     width: 100%;
     padding: 0;
     margin-bottom: 14px;
   }
-  .card-main, .card-motivation, .card-todo {
+  .portrait-only-card {
+    display: block;
+  }
+  .card-main, .card-motivation {
     height: auto;
   }
   .card-todo {
-    padding-bottom: 74px;
+    height: auto;
+    min-height: 360px;
+    padding-bottom: 76px;
+  }
+  .todo-list {
+    max-height: 340px;
   }
 }
 
@@ -754,6 +807,10 @@ body.theme-light .btn-sync {
   color: #0f172a;
   border-color: #cbd5e1;
 }
+body.theme-light .p-sun-val,
+body.theme-light .p-mkt-val { color: #0f172a; }
+body.theme-light .p-up { color: #15803d; }
+body.theme-light .p-down { color: #b91c1c; }
 body.theme-light .btn-sync-primary {
   background-color: #0284c7;
   color: #ffffff;
