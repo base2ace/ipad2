@@ -45,10 +45,6 @@
   var aqiSubEl = document.getElementById('aqi-sub');
   var wHumidityEl = document.getElementById('w-humidity');
   var humidityBarEl = document.getElementById('humidity-bar');
-  var wWindNumEl = document.getElementById('w-wind-num');
-  var wWindDirEl = document.getElementById('w-wind-dir');
-  var wRainEl = document.getElementById('w-rain');
-  var rainBarEl = document.getElementById('rain-bar');
 
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
@@ -312,13 +308,14 @@
     weatherIconEl.innerHTML = getWeatherSvg(lastWeather.condition);
     weatherTempEl.innerHTML = temp;
     weatherCondEl.innerHTML = lastWeather.condition;
-    weatherFeelsEl.innerHTML = 'H ' + hi + ' / L ' + lo;
+    weatherFeelsEl.innerHTML =
+      'H ' + hi + ' / L ' + lo + ' &middot; Wind ' + lastWeather.windKmph + ' km/h ' + (lastWeather.windDir || '') + ' &middot; Rain ' + lastWeather.rainChance + '%';
 
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
       var pmStr =
         lastWeather.pm25 !== null && lastWeather.pm10 !== null
-          ? 'PM ' + lastWeather.pm25 + ' / ' + lastWeather.pm10
+          ? lastWeather.aqiLabel + ' &middot; PM2.5 ' + lastWeather.pm25 + ' &middot; PM10 ' + lastWeather.pm10 + ' &mu;g/m&sup3;'
           : 'US AQI &middot; ' + lastWeather.aqiLabel;
       aqiSubEl.innerHTML = pmStr;
       var cls = 'metric-green';
@@ -333,12 +330,6 @@
 
     wHumidityEl.innerHTML = lastWeather.humidity + '%';
     humidityBarEl.style.width = Math.min(100, Math.max(4, lastWeather.humidity)) + '%';
-
-    wWindNumEl.innerHTML = lastWeather.windKmph;
-    wWindDirEl.innerHTML = lastWeather.windDir || 'Calm';
-
-    wRainEl.innerHTML = lastWeather.rainChance + '%';
-    rainBarEl.style.width = Math.min(100, Math.max(4, lastWeather.rainChance)) + '%';
 
     footerWeatherInfoEl.innerHTML =
       'UV ' + lastWeather.uvIndex + ' &middot; ' + (lastWeather.moonPhase || '') + ' &middot; ' + (lastWeather.sunrise || '') + ' – ' + (lastWeather.sunset || '');

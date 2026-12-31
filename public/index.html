@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="DeskDash">
   <title>DeskDash</title>
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <div class="dashboard">
@@ -62,27 +62,17 @@
 
           <div class="hero-divider"></div>
 
-          <!-- 1x4 Metric Tiles -->
+          <!-- 1x2 Metric Tiles (AQI+PM and Humidity) -->
           <div class="grid-row grid-row-last clearfix">
-            <div class="tile tile-4">
-              <div class="tile-label">AQI</div>
+            <div class="tile tile-2">
+              <div class="tile-label">AQI &middot; PARTICULATES</div>
               <div class="tile-val metric-green" id="aqi-val">--</div>
               <div class="tile-sub" id="aqi-sub">--</div>
             </div>
-            <div class="tile tile-4">
+            <div class="tile tile-2 tile-last">
               <div class="tile-label">HUMIDITY</div>
               <div class="tile-val metric-blue" id="w-humidity">--%</div>
               <div class="mini-track"><div class="mini-fill fill-blue" id="humidity-bar" style="width: 50%;"></div></div>
-            </div>
-            <div class="tile tile-4">
-              <div class="tile-label">WIND</div>
-              <div class="tile-val"><span id="w-wind-num">--</span> <span class="tile-unit">km/h</span></div>
-              <div class="tile-sub" id="w-wind-dir">--</div>
-            </div>
-            <div class="tile tile-4 tile-last">
-              <div class="tile-label">RAIN</div>
-              <div class="tile-val metric-blue" id="w-rain">--%</div>
-              <div class="mini-track"><div class="mini-fill fill-blue" id="rain-bar" style="width: 10%;"></div></div>
             </div>
           </div>
         </div>
@@ -137,6 +127,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
