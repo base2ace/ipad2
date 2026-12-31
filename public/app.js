@@ -842,7 +842,7 @@
       }
     } catch (e) {}
     loadStaticData();
-    setInterval(loadStaticData, 30 * 60 * 1000);
+    setInterval(loadStaticData, 2 * 60 * 1000);
     window.addEventListener('focus', function () {
       loadStaticData();
     }, false);
