@@ -569,8 +569,9 @@
       } else {
         loadStats();
         loadWeather();
+        loadMarkets();
       }
-      loadNotes();
+      loadNotes(true);
       setTimeout(function () {
         refreshAllBtn.innerHTML = 'Refresh';
       }, 1000);
@@ -586,8 +587,7 @@
       safeSetStorage('dash_gist_id', gistId);
       safeSetStorage('dash_gist_token', gistToken);
       updateSyncShareUi();
-      if (ntfyTopic) saveNotes();
-      loadNotes();
+      loadNotes(true);
     };
   }
 
@@ -653,9 +653,11 @@
           if (ev.event !== 'message' || !ev.message) continue;
           var msg = ev.message;
           var snap = null;
-          try { snap = JSON.parse(msg); } catch (e) {}
-          if (snap && snap.type === 'snapshot' && Object.prototype.toString.call(snap.notes) === '[object Array]') {
-            latestSnap = snap.notes;
+          if (msg.indexOf('SNAP:') === 0) {
+            try { snap = JSON.parse(msg.slice(5)); } catch (e) {}
+          }
+          if (snap && Object.prototype.toString.call(snap) === '[object Array]') {
+            latestSnap = snap;
             latestSnapTime = ev.time || 0;
           } else {
             extraMsgs.push({ id: ev.id, time: ev.time || 0, text: msg });
@@ -687,7 +689,7 @@
     safeSetStorage('dash_notes', JSON.stringify(notes));
     if (ntfyTopic) {
       notesSyncLabelEl.innerHTML = 'Syncing ntfy...';
-      ntfyPost(ntfyTopic, JSON.stringify({ type: 'snapshot', notes: notes }), function (err) {
+      ntfyPost(ntfyTopic, 'SNAP:' + JSON.stringify(notes), function (err) {
         notesSyncLabelEl.innerHTML = err ? 'ntfy error (' + err.message + ')' : 'Synced via ntfy';
       });
       return;
@@ -766,8 +768,8 @@
     }
   }
 
-  function loadNotes() {
-    if (Date.now() - lastLocalSaveTs < 15000) {
+  function loadNotes(force) {
+    if (!force && Date.now() - lastLocalSaveTs < 15000) {
       return;
     }
     if (ntfyTopic) {
