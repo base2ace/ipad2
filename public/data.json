@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:42:14.505Z",
+  "updatedAt": "2026-12-31T18:18:22.745Z",
   "weather": {
     "city": "Pimpri",
     "tempC": 23,
@@ -19,11 +19,11 @@
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 50,
-    "aqiLabel": "Good",
-    "aqiLevel": "good",
-    "pm25": 29.7,
-    "pm10": 30.5
+    "aqi": 54,
+    "aqiLabel": "Satisfactory",
+    "aqiLevel": "moderate",
+    "pm25": 31.7,
+    "pm10": 32.5
   },
   "news": [
     {
