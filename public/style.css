@@ -92,13 +92,14 @@ html, body {
 }
 
 .card-main {
-  height: 412px;
+  height: 298px;
   margin-bottom: 14px;
 }
 
 .card-motivation {
-  height: 150px;
+  height: 264px;
   background-color: rgba(45, 48, 71, 0.65);
+  padding-top: 44px;
 }
 
 .card-todo {
@@ -250,6 +251,12 @@ html, body {
   border-radius: 12px;
 }
 
+.tile-4 {
+  width: 23.5%;
+  margin-right: 2%;
+  padding: 12px 11px;
+}
+
 .tile-last {
   margin-right: 0;
 }
@@ -304,25 +311,19 @@ html, body {
 .fill-blue { background-color: #7dd3fc; }
 
 /* Daily Motivation */
-.card-motivation {
-  height: 150px;
-  background-color: rgba(45, 48, 71, 0.65);
-  padding-top: 20px;
-}
-
 .quote-text {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  line-height: 1.32;
+  font-size: 25px;
+  line-height: 1.38;
   color: #f8fafc;
-  max-height: 88px;
+  max-height: 145px;
   overflow: hidden;
 }
 
 .quote-meta {
-  font-size: 14px;
+  font-size: 15px;
   color: #cbd5e1;
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 /* To-do Sidebar */

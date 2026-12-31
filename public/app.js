@@ -43,8 +43,6 @@
 
   var aqiValEl = document.getElementById('aqi-val');
   var aqiSubEl = document.getElementById('aqi-sub');
-  var pm25El = document.getElementById('pm25-val');
-  var pm10El = document.getElementById('pm10-val');
   var wHumidityEl = document.getElementById('w-humidity');
   var humidityBarEl = document.getElementById('humidity-bar');
   var wWindNumEl = document.getElementById('w-wind-num');
@@ -318,7 +316,11 @@
 
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
-      aqiSubEl.innerHTML = 'US AQI &middot; ' + lastWeather.aqiLabel;
+      var pmStr =
+        lastWeather.pm25 !== null && lastWeather.pm10 !== null
+          ? 'PM ' + lastWeather.pm25 + ' / ' + lastWeather.pm10
+          : 'US AQI &middot; ' + lastWeather.aqiLabel;
+      aqiSubEl.innerHTML = pmStr;
       var cls = 'metric-green';
       if (lastWeather.aqiLevel === 'moderate') cls = 'metric-amber';
       else if (lastWeather.aqiLevel === 'sensitive') cls = 'metric-orange';
@@ -328,9 +330,6 @@
       aqiValEl.innerHTML = '--';
       aqiSubEl.innerHTML = 'US AQI &middot; --';
     }
-
-    pm25El.innerHTML = lastWeather.pm25 !== null ? lastWeather.pm25 : '--';
-    pm10El.innerHTML = lastWeather.pm10 !== null ? lastWeather.pm10 : '--';
 
     wHumidityEl.innerHTML = lastWeather.humidity + '%';
     humidityBarEl.style.width = Math.min(100, Math.max(4, lastWeather.humidity)) + '%';
