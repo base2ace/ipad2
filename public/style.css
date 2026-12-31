@@ -133,7 +133,7 @@ html, body {
 
 /* Hero Split inside Left Card */
 .hero-split {
-  height: 192px;
+  height: 200px;
 }
 
 .hero-time {
@@ -141,7 +141,7 @@ html, body {
   width: 52%;
   padding-right: 14px;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  height: 188px;
+  height: 196px;
 }
 
 .hero-weather {
@@ -230,7 +230,7 @@ html, body {
 .weather-hl {
   font-size: 13px;
   line-height: 1.45;
-  margin-top: 14px;
+  margin-top: 22px;
 }
 
 .w-line {
@@ -273,8 +273,8 @@ html, body {
 .tile-full {
   width: 100%;
   margin-right: 0;
-  height: 110px;
-  padding: 16px 20px;
+  height: 102px;
+  padding: 13px 20px;
 }
 
 .aqi-cols {
