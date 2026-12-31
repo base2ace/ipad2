@@ -309,7 +309,9 @@
     weatherTempEl.innerHTML = temp;
     weatherCondEl.innerHTML = lastWeather.condition;
     weatherFeelsEl.innerHTML =
-      'H ' + hi + ' / L ' + lo + ' &middot; Wind ' + lastWeather.windKmph + ' km/h ' + (lastWeather.windDir || '') + ' &middot; Rain ' + lastWeather.rainChance + '%';
+      '<div class="w-line w-hl"><span class="w-hi">H ' + hi + '</span> <span class="w-sep">/</span> <span class="w-lo">L ' + lo + '</span></div>' +
+      '<div class="w-line w-wind">Wind ' + lastWeather.windKmph + ' km/h ' + (lastWeather.windDir || '') + '</div>' +
+      '<div class="w-line w-rain">Rain ' + lastWeather.rainChance + '%</div>';
 
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
