@@ -42,7 +42,10 @@
   var weatherFeelsEl = document.getElementById('weather-feels');
 
   var aqiValEl = document.getElementById('aqi-val');
-  var aqiSubEl = document.getElementById('aqi-sub');
+  var aqiBadgeEl = document.getElementById('aqi-badge');
+  var aqiMarkerEl = document.getElementById('aqi-marker');
+  var pm25El = document.getElementById('pm25-val');
+  var pm10El = document.getElementById('pm10-val');
 
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
@@ -314,11 +317,11 @@
 
     if (lastWeather.aqi !== null && lastWeather.aqi !== undefined) {
       aqiValEl.innerHTML = lastWeather.aqi;
-      var pmStr =
-        lastWeather.pm25 !== null && lastWeather.pm10 !== null
-          ? lastWeather.aqiLabel + ' &middot; PM2.5 ' + lastWeather.pm25 + ' &middot; PM10 ' + lastWeather.pm10 + ' &mu;g/m&sup3;'
-          : 'US AQI &middot; ' + lastWeather.aqiLabel;
-      aqiSubEl.innerHTML = pmStr;
+      aqiBadgeEl.innerHTML = lastWeather.aqiLabel;
+      aqiBadgeEl.className = 'aqi-pill ' + lastWeather.aqiLevel;
+      var pct = Math.min(96, Math.max(4, Math.round((lastWeather.aqi / 300) * 100)));
+      aqiMarkerEl.style.left = pct + '%';
+
       var cls = 'metric-green';
       if (lastWeather.aqiLevel === 'moderate') cls = 'metric-amber';
       else if (lastWeather.aqiLevel === 'sensitive') cls = 'metric-orange';
@@ -326,8 +329,13 @@
       aqiValEl.className = 'tile-val ' + cls;
     } else {
       aqiValEl.innerHTML = '--';
-      aqiSubEl.innerHTML = 'US AQI &middot; --';
+      aqiBadgeEl.innerHTML = '--';
+      aqiBadgeEl.className = 'aqi-pill';
+      aqiMarkerEl.style.left = '4%';
     }
+
+    pm25El.innerHTML = lastWeather.pm25 !== null ? lastWeather.pm25 : '--';
+    pm10El.innerHTML = lastWeather.pm10 !== null ? lastWeather.pm10 : '--';
 
     footerWeatherInfoEl.innerHTML =
       'UV ' + lastWeather.uvIndex + ' &middot; ' + (lastWeather.moonPhase || '') + ' &middot; ' + (lastWeather.sunrise || '') + ' – ' + (lastWeather.sunset || '');

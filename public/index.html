@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="DeskDash">
   <title>DeskDash</title>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <div class="dashboard">
@@ -65,10 +65,22 @@
           <!-- Full-width AQI + Particulates Tile -->
           <div class="grid-row grid-row-last clearfix">
             <div class="tile tile-full">
-              <div class="tile-label">AQI &middot; PARTICULATES</div>
-              <div class="aqi-inline clearfix">
-                <div class="tile-val metric-green aqi-inline-val" id="aqi-val">--</div>
-                <div class="tile-sub aqi-inline-sub" id="aqi-sub">--</div>
+              <div class="aqi-cols clearfix">
+                <div class="aqi-col aqi-col-main">
+                  <div class="tile-label">US AQI <span class="aqi-pill" id="aqi-badge">--</span></div>
+                  <div class="tile-val metric-green" id="aqi-val">--</div>
+                </div>
+                <div class="aqi-col aqi-col-pm">
+                  <div class="tile-label">PM2.5</div>
+                  <div class="pm-val"><span id="pm25-val">--</span> <span class="pm-unit">&mu;g/m&sup3;</span></div>
+                </div>
+                <div class="aqi-col aqi-col-pm aqi-col-last">
+                  <div class="tile-label">PM10</div>
+                  <div class="pm-val"><span id="pm10-val">--</span> <span class="pm-unit">&mu;g/m&sup3;</span></div>
+                </div>
+              </div>
+              <div class="aqi-spectrum">
+                <div class="aqi-marker" id="aqi-marker" style="left: 10%;"></div>
               </div>
             </div>
           </div>
@@ -124,6 +136,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
