@@ -50,7 +50,6 @@
   var quoteTextEl = document.getElementById('quote-text');
   var quoteMetaEl = document.getElementById('quote-meta');
 
-  var todoLeftBadgeEl = document.getElementById('todo-left-badge');
   var todoProgressLabelEl = document.getElementById('todo-progress-label');
   var todoFillEl = document.getElementById('todo-fill');
   var toggleSyncBtn = document.getElementById('toggle-sync-btn');
@@ -520,10 +519,8 @@
     for (var c = 0; c < total; c++) {
       if (notes[c].done) doneCount += 1;
     }
-    var leftCount = total - doneCount;
     var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
 
-    todoLeftBadgeEl.innerHTML = leftCount + ' left';
     todoProgressLabelEl.innerHTML = doneCount + ' of ' + total + ' completed';
     todoFillEl.style.width = pct + '%';
 
