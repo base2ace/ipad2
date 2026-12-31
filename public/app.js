@@ -739,25 +739,25 @@
   };
 
   function saveNotes() {
-    if (isStaticHost) {
-      safeSetStorage('dash_notes', JSON.stringify(notes));
-      if (gistId && gistToken) {
-        var filesPayload = {};
-        filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
-        notesSyncLabelEl.innerHTML = 'Syncing...';
-        gistAjax(
-          'PATCH',
-          'https://api.github.com/gists/' + encodeURIComponent(gistId),
-          gistToken,
-          { files: filesPayload },
-          function (err) {
-            notesSyncLabelEl.innerHTML = err ? 'Sync error (check token)' : 'Synced via Gist';
-          }
-        );
-      }
+    safeSetStorage('dash_notes', JSON.stringify(notes));
+    if (gistId && gistToken) {
+      var filesPayload = {};
+      filesPayload[GIST_FILENAME] = { content: JSON.stringify(notes, null, 2) };
+      notesSyncLabelEl.innerHTML = 'Syncing...';
+      gistAjax(
+        'PATCH',
+        'https://api.github.com/gists/' + encodeURIComponent(gistId),
+        gistToken,
+        { files: filesPayload },
+        function (err) {
+          notesSyncLabelEl.innerHTML = err ? 'Sync error (' + err.message + ')' : 'Synced via Gist';
+        }
+      );
       return;
     }
-    ajax('POST', '/api/notes', { notes: notes }, function () {});
+    if (!isStaticHost) {
+      ajax('POST', '/api/notes', { notes: notes }, function () {});
+    }
   }
 
   function renderNotes() {
@@ -795,31 +795,27 @@
   }
 
   function loadNotes() {
+    if (gistId) {
+      notesSyncLabelEl.innerHTML = 'Synced via Gist';
+      var rawUrl =
+        'https://gist.githubusercontent.com/raw/' +
+        encodeURIComponent(gistId) +
+        '/' +
+        GIST_FILENAME +
+        '?t=' +
+        Date.now();
+      ajax('GET', rawUrl, null, function (err, parsed) {
+        if (!err && parsed && Object.prototype.toString.call(parsed) === '[object Array]') {
+          notes = parsed;
+          safeSetStorage('dash_notes', JSON.stringify(notes));
+          renderNotes();
+          return;
+        }
+        notesSyncLabelEl.innerHTML = 'Gist sync error (' + (err ? err.message : 'parse') + ')';
+      });
+      return;
+    }
     if (isStaticHost) {
-      if (gistId) {
-        notesSyncLabelEl.innerHTML = 'Synced via Gist';
-        gistAjax(
-          'GET',
-          'https://api.github.com/gists/' + encodeURIComponent(gistId) + '?t=' + Date.now(),
-          gistToken,
-          null,
-          function (err, res) {
-            if (!err && res && res.files && res.files[GIST_FILENAME]) {
-              try {
-                var parsed = JSON.parse(res.files[GIST_FILENAME].content);
-                if (Object.prototype.toString.call(parsed) === '[object Array]') {
-                  notes = parsed;
-                  safeSetStorage('dash_notes', JSON.stringify(notes));
-                  renderNotes();
-                  return;
-                }
-              } catch (e) {}
-            }
-            notesSyncLabelEl.innerHTML = 'Gist sync error';
-          }
-        );
-        return;
-      }
       notesSyncLabelEl.innerHTML = 'Saved on device';
       try {
         var raw = safeGetStorage('dash_notes');
