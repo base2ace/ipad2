@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2026-12-31T18:59:48.231Z",
+  "updatedAt": "2026-12-31T22:52:02.390Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 20,
-    "tempF": 68,
-    "feelsLikeC": 21,
-    "feelsLikeF": 69,
-    "highC": 31,
+    "tempC": 19,
+    "tempF": 67,
+    "feelsLikeC": 20,
+    "feelsLikeF": 67,
+    "highC": 30,
     "lowC": 19,
     "highF": 87,
     "lowF": 66,
-    "humidity": 65,
+    "humidity": 69,
     "windKmph": 4,
-    "windDir": "NNE",
+    "windDir": "ENE",
     "uvIndex": 0,
-    "rainChance": 7,
+    "rainChance": 6,
     "condition": "Clear ",
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 54,
+    "aqi": 80,
     "aqiLabel": "Satisfactory",
     "aqiLevel": "moderate",
-    "pm25": 31.7,
-    "pm10": 32.5
+    "pm25": 47.5,
+    "pm10": 48.9
   },
   "news": [
     {
-      "title": "‘We heard cries for help’: How neighbouring villagers discovered Gurez avalanche tragedy",
-      "summary": "A resident of Hussangam first alerted Bandipora authorities after trekking through snow to reach mobile connectivity on Thursday. The December 27 avalanche buried residents in six houses at Gund Gul Sheikh, killing 31 people and leaving 25 missing....",
-      "url": "https://timesofindia.indiatimes.com/india/we-heard-cries-for-help-how-neighbouring-villagers-discovered-gurez-avalanche-tragedy/articleshow/137207527.cms",
+      "title": "IAF evacuates 36 people from avalanche-hit Gurez, airlifts total 67 civilians",
+      "summary": "Every possible help being provided to people affected by avalanche: Rajnath",
+      "url": "https://timesofindia.indiatimes.com/india/iaf-evacuates-36-people-from-avalanche-hit-gurez-airlifts-total-67-civilians/articleshow/137207377.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 23:10:33 +0530"
+      "pubDate": "Thu, 31 Dec 2026 23:04:16 +0530"
     },
     {
       "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
@@ -41,11 +41,11 @@
       "pubDate": "Thu, 31 Dec 2026 13:00:55 +0000"
     },
     {
-      "title": "Trade deals bring New Year cheer: Chocolates, scotch, cars to get cheaper from Jan 1",
-      "summary": "Indians could see lower import duties on a range of consumer products, cars, whisky, wines, chocolates, biscuits, cosmetics, watches, electronics, household appliances, seafood and certain fruits. The changes cover products ranging from Swiss watches and...",
-      "url": "https://timesofindia.indiatimes.com/business/india-business/trade-deals-bring-new-year-cheer-swiss-chocolates-scotch-whisky-british-cars-wines-more-to-get-cheaper-from-january-1-2027-check-full-list/articleshow/137200279.cms",
+      "title": "'Focus on price stability, impact of rate hike on growth low, economy robust': RBI chief",
+      "summary": "RBI Governor Sanjay Malhotra expects India's economy to grow around 7.5% in FY27, while prioritising price stability, financial inclusion and cyber security. He said rate cuts were off the table under the calibrated tightening stance, but the impact on...",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/focus-on-price-stability-impact-of-rate-hike-on-growth-low-economy-robust-rbi-governor-sanjay-malhotra/articleshow/137212621.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 18:58:12 +0530"
+      "pubDate": "Fri, 01 Jan 2027 04:11:49 +0530"
     },
     {
       "title": "The best cars Ars Technica drove in 2026",
@@ -55,11 +55,11 @@
       "pubDate": "Thu, 31 Dec 2026 12:00:03 +0000"
     },
     {
-      "title": "Buried under snow: Why Gurez avalanche rescue operation is so challenging",
-      "summary": "Over 60 people are feared dead and several remain missing after an avalanche buried homes in Gurez's GG Sheikh village in Jammu and Kashmir. Heavy snowfall, poor visibility, difficult terrain and communication breakdowns have hampered rescue operations by...",
-      "url": "https://timesofindia.indiatimes.com/india/buried-under-snow-why-gurez-avalanche-rescue-operation-is-so-challenging/articleshow/137200185.cms",
+      "title": "Leaked video, apology, billions lost: How Gucci's 'milk them like cows' row unfolded",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/business/international-business/leaked-video-ceos-apology-and-billions-in-market-value-lost-how-guccis-milk-them-like-cows-controversy-unfolded/articleshow/137193581.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 18:21:10 +0530"
+      "pubDate": "Thu, 31 Dec 2026 14:10:54 +0530"
     },
     {
       "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
@@ -69,11 +69,11 @@
       "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
     },
     {
-      "title": "'Inko kya pata hai?': Akhilesh's cheeky reply as Dimple dodges SP-Cong seat alliance question",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/inko-kya-pata-hai-akhileshs-cheeky-reply-as-dimple-dodges-sp-cong-seat-alliance-question/articleshow/137207193.cms",
+      "title": "Oppn raises Justice Sharma's SC orders as he assumes charge of delimit panel",
+      "summary": "Stayed HC order, P 17",
+      "url": "https://timesofindia.indiatimes.com/india/oppn-raises-justice-sharmas-sc-orders-as-he-assumes-charge-of-delimit-panel/articleshow/137210913.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 23:07:58 +0530"
+      "pubDate": "Fri, 01 Jan 2027 03:29:07 +0530"
     },
     {
       "title": "The Trump Administration doesn't have a science policy; it has four",
@@ -83,11 +83,11 @@
       "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
     },
     {
-      "title": "New USCIS rules clarify when US can share citizen and Green Card data locally",
-      "summary": "Effective December 29, USCIS updated guidance on sharing immigration and citizenship information with government agencies. The memo says disclosures must be authorized by law, while Privacy Act protections remain against unauthorized sharing. USCIS may...",
-      "url": "https://timesofindia.indiatimes.com/technology/tech-news/uscis-new-rules-for-green-card-holders-and-us-citizens-go-into-effect-starting-december-29-clarify-that-the-federal-government-can-share-information-about-their-immigration-status-or-citizenship-with-state-and-local-governments-in-situations-where-/articleshow/137189829.cms",
+      "title": "After deadly Gurez avalanche, 24 hours red alert issued for J&K, Ladakh",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/after-deadly-gurez-avalanche-24-hours-red-alert-issued-for-jk-ladakh-warnings-across-himachal-uttarakhand/articleshow/137200159.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 11:31:12 +0530"
+      "pubDate": "Thu, 31 Dec 2026 18:43:07 +0530"
     },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
