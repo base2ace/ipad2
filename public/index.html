@@ -34,9 +34,21 @@
       <div class="hero-row clearfix">
         <div class="hero-left">
           <div class="card card-hero card-time">
-            <div class="eyebrow">LOCAL TIME</div>
-            <div class="clock-time" id="clock-time">--:--</div>
-            <div class="clock-date" id="clock-date">Loading...</div>
+            <div class="card-head-sm clearfix">
+              <div class="eyebrow" style="float:left;">LOCAL TIME</div>
+              <button class="pill-toggle" id="clock-mode-btn" type="button">Analog</button>
+            </div>
+            <div id="digital-clock-view">
+              <div class="clock-time" id="clock-time">--:--</div>
+              <div class="clock-date" id="clock-date">Loading...</div>
+            </div>
+            <div id="analog-clock-view" class="analog-wrap clearfix hidden">
+              <div class="analog-face" id="analog-face"></div>
+              <div class="analog-meta">
+                <div class="analog-date" id="analog-date">Loading...</div>
+                <div class="analog-sub" id="analog-sub">--:--</div>
+              </div>
+            </div>
             <div class="daylight-bar clearfix">
               <span class="dl-time dl-start" id="sunrise-val">--:--</span>
               <div class="dl-track-wrap">

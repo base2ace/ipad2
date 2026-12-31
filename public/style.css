@@ -140,6 +140,51 @@ html, body {
   background-image: linear-gradient(135deg, #433a2c 0%, #1b242d 70%);
 }
 
+.card-head-sm {
+  overflow: hidden;
+}
+
+.pill-toggle {
+  float: right;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.analog-wrap {
+  margin-top: 6px;
+  height: 100px;
+}
+
+.analog-face {
+  float: left;
+  width: 98px;
+  height: 98px;
+  margin-right: 18px;
+}
+
+.analog-meta {
+  overflow: hidden;
+  padding-top: 22px;
+}
+
+.analog-date {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.analog-sub {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
 .clock-time {
   font-size: 62px;
   font-weight: bold;

@@ -8,6 +8,7 @@
   }
 
   var use24Hour = safeGetStorage('dash_24h') !== '0';
+  var clockMode = safeGetStorage('dash_clock_mode') === 'analog' ? 'analog' : 'digital';
   var useFahrenheit = safeGetStorage('dash_unit') === 'F';
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
@@ -19,6 +20,12 @@
     notes: document.getElementById('tab-notes')
   };
 
+  var clockModeBtn = document.getElementById('clock-mode-btn');
+  var digitalViewEl = document.getElementById('digital-clock-view');
+  var analogViewEl = document.getElementById('analog-clock-view');
+  var analogFaceEl = document.getElementById('analog-face');
+  var analogDateEl = document.getElementById('analog-date');
+  var analogSubEl = document.getElementById('analog-sub');
   var clockTimeEl = document.getElementById('clock-time');
   var clockDateEl = document.getElementById('clock-date');
   var sunriseEl = document.getElementById('sunrise-val');
@@ -149,10 +156,58 @@
     daylightSunEl.style.left = pct + '%';
   }
 
+  function renderAnalogClock(now) {
+    var sec = now.getSeconds();
+    var min = now.getMinutes() + sec / 60;
+    var hr = (now.getHours() % 12) + min / 60;
+    var secDeg = sec * 6;
+    var minDeg = min * 6;
+    var hrDeg = hr * 30;
+
+    var ticks = '';
+    for (var i = 0; i < 12; i++) {
+      var angle = i * 30;
+      var y1 = i % 3 === 0 ? 7 : 9;
+      var sw = i % 3 === 0 ? 2 : 1.2;
+      var col = i % 3 === 0 ? '#cbd5e1' : '#64748b';
+      ticks += '<line x1="50" y1="' + y1 + '" x2="50" y2="13" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round" transform="rotate(' + angle + ' 50 50)"/>';
+    }
+
+    analogFaceEl.innerHTML =
+      '<svg viewBox="0 0 100 100" width="98" height="98">' +
+      '<circle cx="50" cy="50" r="46" fill="#0e1924" stroke="#2c4157" stroke-width="2"/>' +
+      ticks +
+      '<line x1="50" y1="50" x2="50" y2="26" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" transform="rotate(' + hrDeg + ' 50 50)"/>' +
+      '<line x1="50" y1="50" x2="50" y2="17" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" transform="rotate(' + minDeg + ' 50 50)"/>' +
+      '<line x1="50" y1="56" x2="50" y2="14" stroke="#f4b860" stroke-width="1.3" stroke-linecap="round" transform="rotate(' + secDeg + ' 50 50)"/>' +
+      '<circle cx="50" cy="50" r="3.2" fill="#f4b860"/>' +
+      '</svg>';
+  }
+
+  function applyClockMode() {
+    if (clockMode === 'analog') {
+      digitalViewEl.className = 'hidden';
+      analogViewEl.className = 'analog-wrap clearfix';
+      clockModeBtn.innerHTML = 'Digital';
+    } else {
+      digitalViewEl.className = '';
+      analogViewEl.className = 'analog-wrap clearfix hidden';
+      clockModeBtn.innerHTML = 'Analog';
+    }
+  }
+
+  clockModeBtn.onclick = function () {
+    clockMode = clockMode === 'analog' ? 'digital' : 'analog';
+    safeSetStorage('dash_clock_mode', clockMode);
+    applyClockMode();
+    updateClock();
+  };
+
   function updateClock() {
     var now = new Date();
     var hours = now.getHours();
     var mins = pad2(now.getMinutes());
+    var secs = pad2(now.getSeconds());
     var suffix = '';
 
     if (!use24Hour) {
@@ -163,9 +218,18 @@
       hours = pad2(hours);
     }
 
+    var dateText = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
     clockTimeEl.innerHTML = hours + ':' + mins + (suffix ? '<span style="font-size:20px;color:#94a3b8;font-weight:normal;">' + suffix + '</span>' : '');
-    clockDateEl.innerHTML = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
+    clockDateEl.innerHTML = dateText;
+
+    if (clockMode === 'analog') {
+      analogDateEl.innerHTML = dateText;
+      analogSubEl.innerHTML = hours + ':' + mins + ':' + secs + suffix;
+      renderAnalogClock(now);
+    }
   }
+
+  applyClockMode();
 
   formatBtn.innerHTML = use24Hour ? '24H' : '12H';
   formatBtn.onclick = function () {
