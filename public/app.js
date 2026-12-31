@@ -634,7 +634,7 @@
 
   function ntfyFetch(topic, cb) {
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'https://ntfy.sh/' + encodeURIComponent(topic) + '/json?poll=1&since=all&t=' + Date.now(), true);
+    xhr.open('GET', 'https://ntfy.sh/' + encodeURIComponent(topic) + '/json?poll=1&since=all', true);
     try { xhr.timeout = 10000; } catch (e) {}
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
