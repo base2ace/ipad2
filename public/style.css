@@ -159,15 +159,17 @@ html, body {
   font-size: 78px;
   font-weight: normal;
   line-height: 1.02;
-  color: #ffffff;
+  color: #7dd3fc;
   letter-spacing: -3px;
   margin-top: 8px;
+  text-align: center;
 }
 
 .clock-date {
   font-size: 17px;
   color: #cbd5e1;
   margin-top: 8px;
+  text-align: center;
 }
 
 .analog-wrap {
@@ -198,7 +200,7 @@ html, body {
   display: inline;
   font-size: 13px;
   font-weight: bold;
-  color: #ffffff;
+  color: #7dd3fc;
   margin-left: 8px;
 }
 
