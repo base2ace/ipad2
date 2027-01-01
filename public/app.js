@@ -520,7 +520,7 @@
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
       lastStaticDataTs = data.updatedAt ? Date.parse(data.updatedAt) : 0;
-      if (!ntfySyncOk && (!lastLocalSaveTs || lastStaticDataTs > lastLocalSaveTs)) {
+      if (!gasUrl && !ntfySyncOk && (!lastLocalSaveTs || lastStaticDataTs > lastLocalSaveTs)) {
         notesSyncLabelEl.innerHTML = fromCache ? 'Cached' : 'Synced via GitHub Pages';
         notes = data.notes;
         safeSetStorage('dash_notes', JSON.stringify(notes));

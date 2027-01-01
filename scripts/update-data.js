@@ -3,6 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_CITY = 'Pimpri Chinchwad, Maharashtra';
+const DEFAULT_GAS_URL =
+  process.env.GAS_URL ||
+  'https://script.google.com/macros/s/AKfycbxWapo7mNskNsIszPhp656uff9jbz2zWf-aOSjIwrlYWSMkKYuuilb6cAPdTnejJ08j/exec';
 const DEFAULT_NTFY_TOPIC = process.env.NTFY_TOPIC || 'ipad2-dashboard';
 const OUT_FILE = path.join(__dirname, '..', 'public', 'data.json');
 
@@ -302,7 +305,37 @@ async function fetchNtfyNotes() {
   return merged;
 }
 
+function httpsGetFollow(url, headers, redirectsLeft = 5) {
+  return new Promise((resolve, reject) => {
+    https
+      .get(url, { timeout: 10000, headers: headers || { 'User-Agent': 'ipad2-dashboard/1.0' } }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirectsLeft > 0) {
+          res.resume();
+          return resolve(httpsGetFollow(res.headers.location, headers, redirectsLeft - 1));
+        }
+        let body = '';
+        res.on('data', (chunk) => {
+          body += chunk;
+        });
+        res.on('end', () => resolve({ status: res.statusCode, body }));
+      })
+      .on('error', reject)
+      .on('timeout', function () {
+        this.destroy(new Error('Request timed out'));
+      });
+  });
+}
+
 async function fetchGistNotes() {
+  if (DEFAULT_GAS_URL) {
+    try {
+      const res = await httpsGetFollow(`${DEFAULT_GAS_URL}?action=get&t=${Date.now()}`);
+      const json = JSON.parse(res.body);
+      if (json && json.ok && Array.isArray(json.notes)) {
+        return json.notes;
+      }
+    } catch (_) {}
+  }
   return fetchNtfyNotes().catch(() => readPreviousNotes());
 }
 

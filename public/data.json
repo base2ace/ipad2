@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2027-01-01T08:19:32.963Z",
+  "updatedAt": "2027-01-01T08:50:08.545Z",
   "weather": {
-    "city": "Pimpri",
-    "tempC": 28,
-    "tempF": 83,
+    "city": "Chinchiwad",
+    "tempC": 30,
+    "tempF": 86,
     "feelsLikeC": 28,
     "feelsLikeF": 82,
     "highC": 30,
     "lowC": 19,
     "highF": 87,
     "lowF": 66,
-    "humidity": 42,
-    "windKmph": 16,
+    "humidity": 37,
+    "windKmph": 15,
     "windDir": "ESE",
     "uvIndex": 7,
     "rainChance": 6,
@@ -19,11 +19,11 @@
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 42,
+    "aqi": 39,
     "aqiLabel": "Good",
     "aqiLevel": "good",
-    "pm25": 25.1,
-    "pm10": 26.3
+    "pm25": 23.6,
+    "pm10": 24.7
   },
   "news": [
     {
@@ -55,11 +55,11 @@
       "pubDate": "Thu, 31 Dec 2026 12:00:03 +0000"
     },
     {
-      "title": "New financial rules from Jan 1, 2027: Banking SMS alerts, fraud compensation & more",
-      "summary": "Under the RBI’s revised framework governing customer liability, eligible individuals who suffer losses due to unauthorised electronic banking transactions will be entitled to financial compensation, subject to the prescribed conditions. For qualifying...",
-      "url": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms",
+      "title": "India, Pakistan swap nuclear info: Inside the 36-yr-old tradition",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/india-pakistan-to-swap-nuclear-info-today-inside-the-36-yr-old-tradition/articleshow/137214261.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 12:06:58 +0530"
+      "pubDate": "Fri, 01 Jan 2027 08:06:06 +0530"
     },
     {
       "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
@@ -69,11 +69,11 @@
       "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
     },
     {
-      "title": "Watch: Army launches massive search & rescue op in avalanche-hit Gurez",
+      "title": "Telangana Police issue LOC against KTR's wife in alleged IVF racket case",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/iaf-mobilises-helicopters-across-avalanche-hit-kashmir-and-ladakh-as-gurez-toll-mounts-videos/articleshow/137216781.cms",
+      "url": "https://timesofindia.indiatimes.com/india/telangana-police-issue-loc-against-ktrs-wife-in-alleged-ivf-racket-case/articleshow/137219780.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 11:22:04 +0530"
+      "pubDate": "Fri, 01 Jan 2027 14:02:43 +0530"
     },
     {
       "title": "The Trump Administration doesn't have a science policy; it has four",
@@ -83,11 +83,11 @@
       "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
     },
     {
-      "title": "Starc gives injury update ahead of fourth Test, hints at white-ball retirement",
-      "summary": "Mitchell Starc is racing to recover from a hamstring injury ahead of Australia's fourth Test against New Zealand in Sydney. The left-arm pacer has completed most of his rehabilitation but awaits clearance from selectors and medical staff. Starc also hinted...",
-      "url": "https://timesofindia.indiatimes.com/sports/cricket/news/mitchell-starc-gives-injury-update-ahead-of-australia-new-zealand-fourth-test/articleshow/137216590.cms",
+      "title": "New financial rules from Jan 1, 2027: Banking SMS alerts, fraud compensation & more",
+      "summary": "Under the RBI’s revised framework governing customer liability, eligible individuals who suffer losses due to unauthorised electronic banking transactions will be entitled to financial compensation, subject to the prescribed conditions. For qualifying...",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 11:08:02 +0530"
+      "pubDate": "Fri, 01 Jan 2027 12:06:58 +0530"
     },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
@@ -101,16 +101,10 @@
     {
       "name": "NIFTY 50",
       "symbol": "^NSEI",
-      "price": 25227.6,
-      "change": 148.9,
-      "changePct": 0.59,
+      "price": 25267,
+      "change": 188.3,
+      "changePct": 0.75,
       "spark": [
-        25284.05,
-        25282.3,
-        25299.95,
-        25301.6,
-        25312.95,
-        25312.7,
         25307.15,
         25312.05,
         25310.9,
@@ -127,23 +121,23 @@
         25285.5,
         25279.85,
         25270,
-        25230.7,
-        25227.6
+        25233.1,
+        25231.7,
+        25255.75,
+        25257.85,
+        25261.55,
+        25264.05,
+        25268.9,
+        25267
       ]
     },
     {
       "name": "BANK NIFTY",
       "symbol": "^NSEBANK",
-      "price": 62642.55,
-      "change": -10.85,
-      "changePct": -0.02,
+      "price": 62749.45,
+      "change": 96.05,
+      "changePct": 0.15,
       "spark": [
-        62857.5,
-        62849.5,
-        62924.3,
-        62895.9,
-        62951,
-        62953.05,
         62907.55,
         62922.4,
         62910.7,
@@ -160,23 +154,23 @@
         62826.8,
         62814.35,
         62740.85,
-        62674.2,
-        62642.55
+        62664.15,
+        62667.05,
+        62725.95,
+        62730.45,
+        62735.45,
+        62738.35,
+        62750.3,
+        62749.45
       ]
     },
     {
       "name": "BSE SENSEX",
       "symbol": "^BSESN",
-      "price": 82196.36,
-      "change": 649.96,
-      "changePct": 0.8,
+      "price": 82090.61,
+      "change": 544.21,
+      "changePct": 0.67,
       "spark": [
-        82196.15,
-        82242.15,
-        82243.91,
-        82224.97,
-        82201.03,
-        82287.53,
         82271.24,
         82311.66,
         82302.51,
@@ -193,12 +187,28 @@
         82340.68,
         82318.1,
         82324.15,
-        82264.18,
-        82196.36
+        82161.73,
+        82189.76,
+        82140.73,
+        81992.08,
+        81999.84,
+        82072.02,
+        82103.45,
+        82090.61
       ]
     }
   ],
   "notes": [
+    {
+      "id": 1798792498003,
+      "text": "Working",
+      "done": false
+    },
+    {
+      "id": 1798790788002,
+      "text": "triggered",
+      "done": false
+    },
     {
       "id": 1798790786001,
       "text": "Year",
@@ -207,56 +217,6 @@
     {
       "id": 1798789649000,
       "text": "Happy",
-      "done": false
-    },
-    {
-      "id": 1798742946010,
-      "text": "Pragati",
-      "done": false
-    },
-    {
-      "id": 1798724197009,
-      "text": "Gk",
-      "done": false
-    },
-    {
-      "id": 1798724170007,
-      "text": "Test",
-      "done": false
-    },
-    {
-      "id": 1798722622006,
-      "text": "Testing",
-      "done": false
-    },
-    {
-      "id": 1798721673005,
-      "text": "Ok",
-      "done": false
-    },
-    {
-      "id": 1798721583004,
-      "text": "triggered",
-      "done": false
-    },
-    {
-      "id": 1798721581003,
-      "text": "Tow",
-      "done": false
-    },
-    {
-      "id": 1798720970002,
-      "text": "New",
-      "done": false
-    },
-    {
-      "id": 1798720517001,
-      "text": "Hi",
-      "done": false
-    },
-    {
-      "id": 1798720462000,
-      "text": "Hello",
       "done": false
     }
   ]
