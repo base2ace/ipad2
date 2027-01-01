@@ -864,13 +864,7 @@
             renderNotes();
             return;
           }
-          if (lastStaticNotes) {
-            notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
-            notes = lastStaticNotes;
-            renderNotes();
-            return;
-          }
-          notesSyncLabelEl.innerHTML = 'Google error (' + (err ? err.message : '') + '/' + (jErr ? jErr.message : '') + ')';
+          notesSyncLabelEl.innerHTML = 'Google sync retrying...';
         });
       });
       return;
