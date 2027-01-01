@@ -3,7 +3,6 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_CITY = 'Pimpri Chinchwad, Maharashtra';
-const DEFAULT_GIST_ID = process.env.GIST_ID || 'f032fd77eba44146c86065518d9b5eda';
 const DEFAULT_NTFY_TOPIC = process.env.NTFY_TOPIC || 'ipad2-dashboard';
 const OUT_FILE = path.join(__dirname, '..', 'public', 'data.json');
 
@@ -252,8 +251,19 @@ async function fetchMarkets() {
   return results;
 }
 
+function readPreviousNotes() {
+  try {
+    if (!fs.existsSync(OUT_FILE)) return [];
+    const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+    return Array.isArray(prev.notes) ? prev.notes : [];
+  } catch (_) {
+    return [];
+  }
+}
+
 async function fetchNtfyNotes() {
-  if (!DEFAULT_NTFY_TOPIC) return null;
+  const prevNotes = readPreviousNotes();
+  if (!DEFAULT_NTFY_TOPIC) return prevNotes;
   const url = `https://ntfy.sh/${encodeURIComponent(DEFAULT_NTFY_TOPIC)}/json?poll=1&since=all`;
   const res = await httpsGet(url);
   const lines = (res.body || '').split('\n');
@@ -279,8 +289,7 @@ async function fetchNtfyNotes() {
       }
     } catch (_) {}
   }
-  if (latestSnap === null && extraMsgs.length === 0) return null;
-  const merged = latestSnap ? latestSnap.slice() : [];
+  const merged = latestSnap !== null ? latestSnap.slice() : prevNotes.slice();
   for (let j = 0; j < extraMsgs.length; j++) {
     const em = extraMsgs[j];
     if (em.time > latestSnapTime) {
@@ -294,13 +303,7 @@ async function fetchNtfyNotes() {
 }
 
 async function fetchGistNotes() {
-  const ntfyNotes = await fetchNtfyNotes().catch(() => null);
-  if (ntfyNotes && ntfyNotes.length > 0) return ntfyNotes;
-  if (!DEFAULT_GIST_ID) return null;
-  const url = `https://gist.githubusercontent.com/raw/${encodeURIComponent(DEFAULT_GIST_ID)}/deskdash-tasks.json?t=${Date.now()}`;
-  const res = await httpsGet(url);
-  const parsed = JSON.parse(res.body);
-  return Array.isArray(parsed) ? parsed : null;
+  return fetchNtfyNotes().catch(() => readPreviousNotes());
 }
 
 async function main() {

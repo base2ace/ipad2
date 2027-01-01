@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2027-01-01T03:31:08.412Z",
+  "updatedAt": "2027-01-01T07:53:49.235Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 20,
-    "tempF": 68,
-    "feelsLikeC": 20,
-    "feelsLikeF": 68,
+    "tempC": 28,
+    "tempF": 83,
+    "feelsLikeC": 28,
+    "feelsLikeF": 82,
     "highC": 30,
     "lowC": 19,
     "highF": 87,
     "lowF": 66,
-    "humidity": 68,
-    "windKmph": 6,
-    "windDir": "ENE",
-    "uvIndex": 0,
+    "humidity": 42,
+    "windKmph": 16,
+    "windDir": "ESE",
+    "uvIndex": 7,
     "rainChance": 6,
     "condition": "Sunny",
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 46,
+    "aqi": 43,
     "aqiLabel": "Good",
     "aqiLevel": "good",
-    "pm25": 27.5,
-    "pm10": 28.4
+    "pm25": 25.5,
+    "pm10": 26.7
   },
   "news": [
     {
-      "title": "Two Indian seafarers missing after projectile strikes oil tanker near Strait of Hormuz",
+      "title": "Beijing's nuclear mystery: China slows weapons buildup; US in the dark as to why",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/two-indian-seafarers-missing-after-projectile-strikes-oil-tanker-near-strait-of-hormuz/articleshow/137214297.cms",
+      "url": "https://timesofindia.indiatimes.com/defence/international/chinas-nuclear-stockpile-stalls-in-600s-pentagon-questions-2030-target/articleshow/137216304.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 08:07:19 +0530"
+      "pubDate": "Fri, 01 Jan 2027 10:44:55 +0530"
     },
     {
       "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
@@ -41,11 +41,11 @@
       "pubDate": "Thu, 31 Dec 2026 13:00:55 +0000"
     },
     {
-      "title": "Avalanche buries J&K village along LoC, 31 bodies recovered, 25 still missing",
-      "summary": "At least 60 people died in avalanche and snow-related incidents across Jammu and Kashmir and Ladakh since December 26. In north Kashmir’s Gurez valley, 31 bodies were recovered after an avalanche buried Gund Gul Sheikh village on December 27, while 25...",
-      "url": "https://timesofindia.indiatimes.com/india/31-dead-as-december-27-avalanche-buries-gurez-village-along-loc-jk-ladakh-snow-toll-60/articleshow/137209517.cms",
+      "title": "New financial rules from Jan 1, 2027: Banking SMS alerts, fraud compensation & more",
+      "summary": "Under the RBI’s revised framework governing customer liability, eligible individuals who suffer losses due to unauthorised electronic banking transactions will be entitled to financial compensation, subject to the prescribed conditions. For qualifying...",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 00:39:24 +0530"
+      "pubDate": "Fri, 01 Jan 2027 12:06:58 +0530"
     },
     {
       "title": "The best cars Ars Technica drove in 2026",
@@ -55,11 +55,11 @@
       "pubDate": "Thu, 31 Dec 2026 12:00:03 +0000"
     },
     {
-      "title": "PM Modi rings in 2027 with new year wishes, shares Rigvedic verse on wisdom & resolve",
+      "title": "Watch: Army launches massive search & rescue op in avalanche-hit Gurez",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/pm-modi-rings-in-2027-with-new-year-wishes-shares-rigvedic-verse-on-wisdom-resolve/articleshow/137214564.cms",
+      "url": "https://timesofindia.indiatimes.com/india/iaf-mobilises-helicopters-across-avalanche-hit-kashmir-and-ladakh-as-gurez-toll-mounts-videos/articleshow/137216781.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 08:28:36 +0530"
+      "pubDate": "Fri, 01 Jan 2027 11:22:04 +0530"
     },
     {
       "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
@@ -69,11 +69,11 @@
       "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
     },
     {
-      "title": "'Neighbour wants puppet govt': Maldives President Muizzu jabs India",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/neighbour-wants-puppet-govt-maldives-president-muizzu-jabs-india/articleshow/137213439.cms",
+      "title": "Starc gives injury update ahead of fourth Test, hints at white-ball retirement",
+      "summary": "Mitchell Starc is racing to recover from a hamstring injury ahead of Australia's fourth Test against New Zealand in Sydney. The left-arm pacer has completed most of his rehabilitation but awaits clearance from selectors and medical staff. Starc also hinted...",
+      "url": "https://timesofindia.indiatimes.com/sports/cricket/news/mitchell-starc-gives-injury-update-ahead-of-australia-new-zealand-fourth-test/articleshow/137216590.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 06:22:09 +0530"
+      "pubDate": "Fri, 01 Jan 2027 11:08:02 +0530"
     },
     {
       "title": "The Trump Administration doesn't have a science policy; it has four",
@@ -83,11 +83,11 @@
       "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
     },
     {
-      "title": "Once best friend, now accused in murder of JNU roommate",
-      "summary": "A 20-year-old JNU engineering student was arrested for allegedly killing roommate and classmate Ravi Teja. Police said Amgothu Narendhar struck Ravi with a dumbbell during a confrontation inside hostel room. Their relationship reportedly worsened over...",
-      "url": "https://timesofindia.indiatimes.com/city/delhi/once-best-friend-now-accused-of-roommates-murder-how-female-friend-came-between-jnu-students-ravi-teja-and-narendhar/articleshow/137213635.cms",
+      "title": "Doomscrolling through 2026: The year the internet lost its mind",
+      "summary": "From GTA VI and viral memes to AI obsessions, celebrity drama and the moments that made the world emotional.",
+      "url": "https://timesofindia.indiatimes.com/india/snape-went-gangster-ravi-kishan-became-a-meme-and-ai-fruits-found-love-the-internet-in-2026/articleshow/137173549.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 07:11:09 +0530"
+      "pubDate": "Fri, 01 Jan 2027 11:43:25 +0530"
     },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
@@ -101,107 +101,157 @@
     {
       "name": "NIFTY 50",
       "symbol": "^NSEI",
-      "price": 25309.9,
-      "change": 35.1,
-      "changePct": 0.14,
+      "price": 25318.15,
+      "change": 8.25,
+      "changePct": 0.03,
       "spark": [
-        25147.2,
-        25146,
-        25145.7,
-        25157.95,
-        25158.1,
-        25149.05,
-        25148.15,
-        25175.5,
-        25197.25,
-        25204.3,
-        25184.9,
-        25186.15,
-        25201.8,
-        25194.2,
-        25186.4,
-        25206,
-        25188.3,
-        25222.8,
-        25225.55,
-        25243,
-        25251.9,
-        25260.75,
-        25258.85,
-        25309.9
+        25282.95,
+        25283.7,
+        25275.85,
+        25287.5,
+        25288.25,
+        25284.05,
+        25282.3,
+        25299.95,
+        25301.6,
+        25312.95,
+        25312.7,
+        25307.15,
+        25312.05,
+        25310.9,
+        25318.25,
+        25323,
+        25332.85,
+        25305.4,
+        25303.85,
+        25310.5,
+        25313.9,
+        25329.95,
+        25323.35,
+        25318.15
       ]
     },
     {
       "name": "BANK NIFTY",
       "symbol": "^NSEBANK",
-      "price": 62959.55,
-      "change": 109.75,
-      "changePct": 0.17,
+      "price": 62908.95,
+      "change": -50.6,
+      "changePct": -0.08,
       "spark": [
-        62629.05,
-        62626.9,
-        62579.5,
-        62608.5,
-        62615.5,
-        62590.45,
-        62563.85,
-        62601.75,
-        62702.8,
-        62723.4,
-        62665.3,
-        62676.25,
-        62721.75,
-        62703.7,
-        62685.2,
-        62737.9,
-        62691.65,
-        62780.8,
-        62796.5,
-        62826.5,
-        62850.55,
-        62845.2,
-        62836.6,
-        62959.55
+        62853.75,
+        62836.95,
+        62841.45,
+        62848.3,
+        62871.95,
+        62857.5,
+        62849.5,
+        62924.3,
+        62895.9,
+        62951,
+        62953.05,
+        62907.55,
+        62922.4,
+        62910.7,
+        62913.75,
+        62919.1,
+        62956,
+        62861.7,
+        62825.8,
+        62849.1,
+        62853.35,
+        62919.65,
+        62919.5,
+        62908.95
       ]
     },
     {
       "name": "BSE SENSEX",
       "symbol": "^BSESN",
-      "price": 82115.24,
-      "change": -66.76,
-      "changePct": -0.08,
+      "price": 82253.75,
+      "change": 4.56,
+      "changePct": 0.01,
       "spark": [
-        81789.87,
-        81807.97,
-        81792.9,
-        81831.74,
-        81818.32,
-        81806.88,
-        81809.17,
-        81881.14,
-        81950.47,
-        81992.35,
-        81939.21,
-        81928.88,
-        81980.39,
-        81946.97,
-        81921.13,
-        81994.94,
-        81927,
-        82027.71,
-        82028.97,
-        82133.75,
-        82087.15,
-        82097.18,
-        82115.31,
-        82115.24
+        82286.2,
+        82264.93,
+        82232.88,
+        82227.6,
+        82204.81,
+        82196.15,
+        82242.15,
+        82243.91,
+        82224.97,
+        82201.03,
+        82287.53,
+        82271.24,
+        82311.66,
+        82302.51,
+        82299.68,
+        82302.73,
+        82301.9,
+        82325.13,
+        82331.2,
+        82359.43,
+        82276.67,
+        82261.46,
+        82245.03,
+        82253.75
       ]
     }
   ],
   "notes": [
     {
-      "id": 1798742946000,
+      "id": 1798789649000,
+      "text": "Happy",
+      "done": false
+    },
+    {
+      "id": 1798742946010,
       "text": "Pragati",
+      "done": false
+    },
+    {
+      "id": 1798724197009,
+      "text": "Gk",
+      "done": false
+    },
+    {
+      "id": 1798724170007,
+      "text": "Test",
+      "done": false
+    },
+    {
+      "id": 1798722622006,
+      "text": "Testing",
+      "done": false
+    },
+    {
+      "id": 1798721673005,
+      "text": "Ok",
+      "done": false
+    },
+    {
+      "id": 1798721583004,
+      "text": "triggered",
+      "done": false
+    },
+    {
+      "id": 1798721581003,
+      "text": "Tow",
+      "done": false
+    },
+    {
+      "id": 1798720970002,
+      "text": "New",
+      "done": false
+    },
+    {
+      "id": 1798720517001,
+      "text": "Hi",
+      "done": false
+    },
+    {
+      "id": 1798720462000,
+      "text": "Hello",
       "done": false
     }
   ]

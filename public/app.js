@@ -668,7 +668,7 @@
           }
         }
       }
-      cb(null, merged, latestSnap !== null || extraMsgs.length > 0);
+      cb(null, merged, latestSnap !== null, extraMsgs.length > 0);
     };
     xhr.ontimeout = function () { cb(new Error('Timeout')); };
     xhr.send(null);
@@ -770,7 +770,7 @@
       return;
     }
     if (ntfyTopic) {
-      ntfyFetch(ntfyTopic, function (err, list, hasData) {
+      ntfyFetch(ntfyTopic, function (err, list, hasSnap, hasExtra) {
         if (err) {
           ntfySyncOk = false;
           if (lastStaticNotes) {
@@ -789,10 +789,28 @@
         }
         ntfySyncOk = true;
         notesSyncLabelEl.innerHTML = 'Synced via ntfy';
-        if (hasData) {
+        if (hasSnap) {
           notes = list;
           safeSetStorage('dash_notes', JSON.stringify(notes));
           renderNotes();
+        } else if (hasExtra) {
+          // Merge new plain-text messages into existing local notes so 12h ntfy expiry never wipes tasks
+          var changed = false;
+          for (var i = list.length - 1; i >= 0; i--) {
+            var item = list[i];
+            var found = false;
+            for (var j = 0; j < notes.length; j++) {
+              if (notes[j].text === item.text) { found = true; break; }
+            }
+            if (!found) {
+              notes.unshift(item);
+              changed = true;
+            }
+          }
+          if (changed) {
+            safeSetStorage('dash_notes', JSON.stringify(notes));
+            renderNotes();
+          }
         }
       });
       return;
@@ -862,15 +880,51 @@
     setInterval(loadNews, 15 * 60 * 1000);
   }
 
+  // Hydrate saved notes immediately on boot so 12h ntfy expiry never shows an empty list
+  try {
+    var savedRawNotes = safeGetStorage('dash_notes');
+    if (savedRawNotes) {
+      var savedParsed = JSON.parse(savedRawNotes);
+      if (Object.prototype.toString.call(savedParsed) === '[object Array]') {
+        notes = savedParsed;
+        renderNotes();
+      }
+    }
+  } catch (e) {}
+
   loadNotes();
   setInterval(function () {
     if (!isStaticHost) {
-      loadNotes();
+      // Hydrate saved notes immediately on boot so 12h ntfy expiry never shows an empty list
+  try {
+    var savedRawNotes = safeGetStorage('dash_notes');
+    if (savedRawNotes) {
+      var savedParsed = JSON.parse(savedRawNotes);
+      if (Object.prototype.toString.call(savedParsed) === '[object Array]') {
+        notes = savedParsed;
+        renderNotes();
+      }
+    }
+  } catch (e) {}
+
+  loadNotes();
     }
   }, 8000);
   setInterval(function () {
     if (ntfyTopic) {
-      loadNotes();
+      // Hydrate saved notes immediately on boot so 12h ntfy expiry never shows an empty list
+  try {
+    var savedRawNotes = safeGetStorage('dash_notes');
+    if (savedRawNotes) {
+      var savedParsed = JSON.parse(savedRawNotes);
+      if (Object.prototype.toString.call(savedParsed) === '[object Array]') {
+        notes = savedParsed;
+        renderNotes();
+      }
+    }
+  } catch (e) {}
+
+  loadNotes();
     }
   }, 10000);
 })();
