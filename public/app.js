@@ -14,15 +14,22 @@
   var savedCity = safeGetStorage('dash_city') || 'Pimpri Chinchwad, Maharashtra';
   var isStaticHost = window.location.hostname.indexOf('github.io') !== -1 || window.location.protocol === 'file:';
 
-  // Parse ?ntfy=TOPIC from URL
+  // Parse ?gas=URL or ?ntfy=TOPIC from URL
   (function () {
     var qs = window.location.search || '';
+    var gm = qs.match(/[?&]gas=([^&]+)/);
+    if (gm && gm[1]) {
+      try {
+        safeSetStorage('dash_gas_url', decodeURIComponent(gm[1]));
+      } catch (e) {}
+    }
     var nm = qs.match(/[?&]ntfy=([a-zA-Z0-9_-]+)/);
     if (nm && nm[1]) {
       safeSetStorage('dash_ntfy_topic', nm[1]);
     }
   })();
 
+  var gasUrl = safeGetStorage('dash_gas_url') || '';
   var ntfyTopic = safeGetStorage('dash_ntfy_topic') || '';
 
   var clockModeBtn = document.getElementById('clock-mode-btn');
@@ -61,6 +68,7 @@
   var refreshAllBtn = document.getElementById('refresh-all-btn');
   var toggleSyncBtn = document.getElementById('toggle-sync-btn');
   var syncBoxEl = document.getElementById('sync-box');
+  var gasUrlInput = document.getElementById('gas-url-input');
   var ntfyTopicInput = document.getElementById('ntfy-topic-input');
   var saveSyncBtn = document.getElementById('save-sync-btn');
   var syncShareUrlEl = document.getElementById('sync-share-url');
@@ -569,12 +577,19 @@
     });
   }
 
-  // --- To-do & Sync (ntfy) ---
+  // --- To-do & Sync (Google Script + ntfy) ---
   function updateSyncShareUi() {
+    if (gasUrlInput) gasUrlInput.value = gasUrl;
     if (ntfyTopicInput) ntfyTopicInput.value = ntfyTopic;
     if (!syncShareUrlEl) return;
     var base = window.location.origin + window.location.pathname;
-    syncShareUrlEl.innerHTML = ntfyTopic ? 'iPad: ' + base + '?ntfy=' + ntfyTopic : '';
+    if (gasUrl) {
+      syncShareUrlEl.innerHTML = 'iPad: ' + base + '?gas=' + encodeURIComponent(gasUrl);
+    } else if (ntfyTopic) {
+      syncShareUrlEl.innerHTML = 'iPad: ' + base + '?ntfy=' + ntfyTopic;
+    } else {
+      syncShareUrlEl.innerHTML = '';
+    }
   }
 
   if (toggleSyncBtn) {
@@ -608,7 +623,9 @@
 
   if (saveSyncBtn) {
     saveSyncBtn.onclick = function () {
+      gasUrl = gasUrlInput ? gasUrlInput.value.replace(/^\s+|\s+$/g, '') : '';
       ntfyTopic = ntfyTopicInput ? ntfyTopicInput.value.replace(/^\s+|\s+$/g, '') : '';
+      safeSetStorage('dash_gas_url', gasUrl);
       safeSetStorage('dash_ntfy_topic', ntfyTopic);
       updateSyncShareUi();
       loadNotes(true);
@@ -682,6 +699,15 @@
   function saveNotes() {
     lastLocalSaveTs = Date.now();
     safeSetStorage('dash_notes', JSON.stringify(notes));
+    if (gasUrl) {
+      notesSyncLabelEl.innerHTML = 'Syncing Google...';
+      var sep = gasUrl.indexOf('?') === -1 ? '?' : '&';
+      var saveEndpoint = gasUrl + sep + 'action=save&notes=' + encodeURIComponent(JSON.stringify(notes)) + '&t=' + Date.now();
+      ajax('GET', saveEndpoint, null, function (err, res) {
+        notesSyncLabelEl.innerHTML = !err && res && res.ok ? 'Synced via Google' : 'Google sync error';
+      });
+      return;
+    }
     if (ntfyTopic) {
       notesSyncLabelEl.innerHTML = 'Syncing ntfy...';
       ntfyPost(ntfyTopic, 'SNAP:' + JSON.stringify(notes), function (err) {
@@ -772,6 +798,22 @@
 
   function loadNotes(force) {
     if (!force && Date.now() - lastLocalSaveTs < 15000) {
+      return;
+    }
+    if (gasUrl) {
+      var sep = gasUrl.indexOf('?') === -1 ? '?' : '&';
+      var getEndpoint = gasUrl + sep + 'action=get&t=' + Date.now();
+      ajax('GET', getEndpoint, null, function (err, res) {
+        if (!err && res && res.ok && Object.prototype.toString.call(res.notes) === '[object Array]') {
+          ntfySyncOk = true;
+          notesSyncLabelEl.innerHTML = 'Synced via Google';
+          notes = res.notes;
+          safeSetStorage('dash_notes', JSON.stringify(notes));
+          renderNotes();
+          return;
+        }
+        notesSyncLabelEl.innerHTML = 'Google sync error';
+      });
       return;
     }
     if (ntfyTopic) {
@@ -899,37 +941,8 @@
 
   loadNotes();
   setInterval(function () {
-    if (!isStaticHost) {
-      // Hydrate saved notes immediately on boot so 12h ntfy expiry never shows an empty list
-  try {
-    var savedRawNotes = safeGetStorage('dash_notes');
-    if (savedRawNotes) {
-      var savedParsed = JSON.parse(savedRawNotes);
-      if (Object.prototype.toString.call(savedParsed) === '[object Array]') {
-        notes = savedParsed;
-        renderNotes();
-      }
-    }
-  } catch (e) {}
-
-  loadNotes();
+    if (gasUrl || ntfyTopic || !isStaticHost) {
+      loadNotes();
     }
   }, 8000);
-  setInterval(function () {
-    if (ntfyTopic) {
-      // Hydrate saved notes immediately on boot so 12h ntfy expiry never shows an empty list
-  try {
-    var savedRawNotes = safeGetStorage('dash_notes');
-    if (savedRawNotes) {
-      var savedParsed = JSON.parse(savedRawNotes);
-      if (Object.prototype.toString.call(savedParsed) === '[object Array]') {
-        notes = savedParsed;
-        renderNotes();
-      }
-    }
-  } catch (e) {}
-
-  loadNotes();
-    }
-  }, 10000);
 })();
