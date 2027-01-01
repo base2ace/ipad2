@@ -29,7 +29,8 @@
     }
   })();
 
-  var gasUrl = safeGetStorage('dash_gas_url') || '';
+  var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxWapo7mNskNsIszPhp656uff9jbz2zWf-aOSjIwrlYWSMkKYuuilb6cAPdTnejJ08j/exec';
+  var gasUrl = safeGetStorage('dash_gas_url') || DEFAULT_GAS_URL;
   var ntfyTopic = safeGetStorage('dash_ntfy_topic') || '';
 
   var clockModeBtn = document.getElementById('clock-mode-btn');
