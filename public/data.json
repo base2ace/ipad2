@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2026-12-31T22:52:02.390Z",
+  "updatedAt": "2027-01-01T03:31:08.412Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 19,
-    "tempF": 67,
+    "tempC": 20,
+    "tempF": 68,
     "feelsLikeC": 20,
-    "feelsLikeF": 67,
+    "feelsLikeF": 68,
     "highC": 30,
     "lowC": 19,
     "highF": 87,
     "lowF": 66,
-    "humidity": 69,
-    "windKmph": 4,
+    "humidity": 68,
+    "windKmph": 6,
     "windDir": "ENE",
     "uvIndex": 0,
     "rainChance": 6,
-    "condition": "Clear ",
+    "condition": "Sunny",
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 80,
-    "aqiLabel": "Satisfactory",
-    "aqiLevel": "moderate",
-    "pm25": 47.5,
-    "pm10": 48.9
+    "aqi": 46,
+    "aqiLabel": "Good",
+    "aqiLevel": "good",
+    "pm25": 27.5,
+    "pm10": 28.4
   },
   "news": [
     {
-      "title": "IAF evacuates 36 people from avalanche-hit Gurez, airlifts total 67 civilians",
-      "summary": "Every possible help being provided to people affected by avalanche: Rajnath",
-      "url": "https://timesofindia.indiatimes.com/india/iaf-evacuates-36-people-from-avalanche-hit-gurez-airlifts-total-67-civilians/articleshow/137207377.cms",
+      "title": "Two Indian seafarers missing after projectile strikes oil tanker near Strait of Hormuz",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/two-indian-seafarers-missing-after-projectile-strikes-oil-tanker-near-strait-of-hormuz/articleshow/137214297.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 23:04:16 +0530"
+      "pubDate": "Fri, 01 Jan 2027 08:07:19 +0530"
     },
     {
       "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
@@ -41,11 +41,11 @@
       "pubDate": "Thu, 31 Dec 2026 13:00:55 +0000"
     },
     {
-      "title": "'Focus on price stability, impact of rate hike on growth low, economy robust': RBI chief",
-      "summary": "RBI Governor Sanjay Malhotra expects India's economy to grow around 7.5% in FY27, while prioritising price stability, financial inclusion and cyber security. He said rate cuts were off the table under the calibrated tightening stance, but the impact on...",
-      "url": "https://timesofindia.indiatimes.com/business/india-business/focus-on-price-stability-impact-of-rate-hike-on-growth-low-economy-robust-rbi-governor-sanjay-malhotra/articleshow/137212621.cms",
+      "title": "Avalanche buries J&K village along LoC, 31 bodies recovered, 25 still missing",
+      "summary": "At least 60 people died in avalanche and snow-related incidents across Jammu and Kashmir and Ladakh since December 26. In north Kashmir’s Gurez valley, 31 bodies were recovered after an avalanche buried Gund Gul Sheikh village on December 27, while 25...",
+      "url": "https://timesofindia.indiatimes.com/india/31-dead-as-december-27-avalanche-buries-gurez-village-along-loc-jk-ladakh-snow-toll-60/articleshow/137209517.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 04:11:49 +0530"
+      "pubDate": "Fri, 01 Jan 2027 00:39:24 +0530"
     },
     {
       "title": "The best cars Ars Technica drove in 2026",
@@ -55,11 +55,11 @@
       "pubDate": "Thu, 31 Dec 2026 12:00:03 +0000"
     },
     {
-      "title": "Leaked video, apology, billions lost: How Gucci's 'milk them like cows' row unfolded",
+      "title": "PM Modi rings in 2027 with new year wishes, shares Rigvedic verse on wisdom & resolve",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/business/international-business/leaked-video-ceos-apology-and-billions-in-market-value-lost-how-guccis-milk-them-like-cows-controversy-unfolded/articleshow/137193581.cms",
+      "url": "https://timesofindia.indiatimes.com/india/pm-modi-rings-in-2027-with-new-year-wishes-shares-rigvedic-verse-on-wisdom-resolve/articleshow/137214564.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 14:10:54 +0530"
+      "pubDate": "Fri, 01 Jan 2027 08:28:36 +0530"
     },
     {
       "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
@@ -69,11 +69,11 @@
       "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
     },
     {
-      "title": "Oppn raises Justice Sharma's SC orders as he assumes charge of delimit panel",
-      "summary": "Stayed HC order, P 17",
-      "url": "https://timesofindia.indiatimes.com/india/oppn-raises-justice-sharmas-sc-orders-as-he-assumes-charge-of-delimit-panel/articleshow/137210913.cms",
+      "title": "'Neighbour wants puppet govt': Maldives President Muizzu jabs India",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/neighbour-wants-puppet-govt-maldives-president-muizzu-jabs-india/articleshow/137213439.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 03:29:07 +0530"
+      "pubDate": "Fri, 01 Jan 2027 06:22:09 +0530"
     },
     {
       "title": "The Trump Administration doesn't have a science policy; it has four",
@@ -83,11 +83,11 @@
       "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
     },
     {
-      "title": "After deadly Gurez avalanche, 24 hours red alert issued for J&K, Ladakh",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/after-deadly-gurez-avalanche-24-hours-red-alert-issued-for-jk-ladakh-warnings-across-himachal-uttarakhand/articleshow/137200159.cms",
+      "title": "Once best friend, now accused in murder of JNU roommate",
+      "summary": "A 20-year-old JNU engineering student was arrested for allegedly killing roommate and classmate Ravi Teja. Police said Amgothu Narendhar struck Ravi with a dumbbell during a confrontation inside hostel room. Their relationship reportedly worsened over...",
+      "url": "https://timesofindia.indiatimes.com/city/delhi/once-best-friend-now-accused-of-roommates-murder-how-female-friend-came-between-jnu-students-ravi-teja-and-narendhar/articleshow/137213635.cms",
       "source": "India",
-      "pubDate": "Thu, 31 Dec 2026 18:43:07 +0530"
+      "pubDate": "Fri, 01 Jan 2027 07:11:09 +0530"
     },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
@@ -200,53 +200,8 @@
   ],
   "notes": [
     {
-      "id": 1798742946010,
+      "id": 1798742946000,
       "text": "Pragati",
-      "done": false
-    },
-    {
-      "id": 1798724197009,
-      "text": "Gk",
-      "done": false
-    },
-    {
-      "id": 1798724170007,
-      "text": "Test",
-      "done": false
-    },
-    {
-      "id": 1798722622006,
-      "text": "Testing",
-      "done": false
-    },
-    {
-      "id": 1798721673005,
-      "text": "Ok",
-      "done": false
-    },
-    {
-      "id": 1798721583004,
-      "text": "triggered",
-      "done": false
-    },
-    {
-      "id": 1798721581003,
-      "text": "Tow",
-      "done": false
-    },
-    {
-      "id": 1798720970002,
-      "text": "New",
-      "done": false
-    },
-    {
-      "id": 1798720517001,
-      "text": "Hi",
-      "done": false
-    },
-    {
-      "id": 1798720462000,
-      "text": "Hello",
       "done": false
     }
   ]
