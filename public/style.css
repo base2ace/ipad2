@@ -853,6 +853,9 @@ html, body {
   .p-sun-val, .p-mkt-val {
     font-size: 15px;
   }
+  .analog-date, .analog-sub {
+    font-size: 11px;
+  }
   .todo-body {
     width: 68%;
   }
