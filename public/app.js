@@ -152,25 +152,34 @@
 
   function ajax(method, url, data, cb) {
     var xhr = new XMLHttpRequest();
+    var done = false;
+    function finish(err, res) {
+      if (done) return;
+      done = true;
+      cb(err, res);
+    }
     xhr.open(method, url, true);
     try { xhr.timeout = 15000; } catch (e) {}
     if (data !== null) {
       xhr.setRequestHeader('Content-Type', 'application/json');
     }
     xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
+      if (xhr.readyState !== 4 || done) return;
       if (xhr.status >= 200 && xhr.status < 300) {
         try {
-          cb(null, JSON.parse(xhr.responseText));
+          finish(null, JSON.parse(xhr.responseText));
         } catch (e) {
-          cb(e);
+          finish(e);
         }
       } else {
-        cb(new Error('HTTP ' + xhr.status));
+        finish(new Error('HTTP ' + xhr.status));
       }
     };
+    xhr.onerror = function () {
+      finish(new Error('Network error'));
+    };
     xhr.ontimeout = function () {
-      cb(new Error('Timeout'));
+      finish(new Error('Timeout'));
     };
     xhr.send(data !== null ? JSON.stringify(data) : null);
   }
@@ -492,6 +501,9 @@
     } else {
       urls.push(p + 'public/data.json?t=' + t);
     }
+    if (window.location.hostname.indexOf('github.io') !== -1 && p.indexOf('/ipad2/public/') === -1) {
+      urls.push('/ipad2/public/data.json?t=' + t);
+    }
     return urls;
   }
 
@@ -509,13 +521,13 @@
     }
     if (data.weather) {
       lastWeather = data.weather;
-      renderWeather();
+      try { renderWeather(); } catch (e) {}
     }
     if (data.markets) {
-      renderPortraitMarkets(data.markets);
+      try { renderPortraitMarkets(data.markets); } catch (e) {}
     }
     if (data.news && data.news.length > 0) {
-      renderNewsTicker(data.news);
+      try { renderNewsTicker(data.news); } catch (e) {}
     }
     if (data.notes && Object.prototype.toString.call(data.notes) === '[object Array]') {
       lastStaticNotes = data.notes;
@@ -540,29 +552,23 @@
 
   function loadStaticData() {
     var urls = getStaticDataUrls();
-    ajax('GET', urls[0], null, function (err, data) {
-      if (!err && data) {
-        applyStaticData(data, false);
+    function tryNext(idx, lastErr) {
+      if (idx >= urls.length) {
+        statusDotEl.className = 'status-dot offline';
+        statusEl.innerHTML = 'Retrying...';
+        laptopMetaEl.innerHTML = (lastErr ? lastErr.message : 'Error');
+        scheduleStaticRetry();
         return;
       }
-      if (urls[1]) {
-        ajax('GET', urls[1], null, function (err2, data2) {
-          if (!err2 && data2) {
-            applyStaticData(data2, false);
-            return;
-          }
-          statusDotEl.className = 'status-dot offline';
-          statusEl.innerHTML = 'Retrying...';
-          laptopMetaEl.innerHTML = (err2 ? err2.message : 'Error');
-          scheduleStaticRetry();
-        });
-        return;
-      }
-      statusDotEl.className = 'status-dot offline';
-      statusEl.innerHTML = 'Retrying...';
-      laptopMetaEl.innerHTML = (err ? err.message : 'Error');
-      scheduleStaticRetry();
-    });
+      ajax('GET', urls[idx], null, function (err, data) {
+        if (!err && data) {
+          applyStaticData(data, false);
+          return;
+        }
+        tryNext(idx + 1, err);
+      });
+    }
+    tryNext(0, null);
   }
 
   function loadWeather() {
