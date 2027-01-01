@@ -1,26 +1,19 @@
-name: Deploy Dashboard to GitHub Pages
+name: Update Dashboard Data
 
 on:
-  push:
-    branches: ["main", "master"]
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "update-data"
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  update-data:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,15 +34,3 @@ jobs:
           git add public/data.json
           git diff --staged --quiet || git commit -m "chore: update dashboard data.json"
           git push
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload public folder
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "public"
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

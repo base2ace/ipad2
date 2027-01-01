@@ -440,9 +440,14 @@
   function getStaticDataUrls() {
     var p = window.location.pathname.replace(/\/index\.html$/, '');
     if (p.slice(-1) !== '/') p += '/';
-    var primary = p + 'data.json?t=' + Date.now();
-    var fallback = p.indexOf('/public/') === -1 ? p + 'public/data.json?t=' + Date.now() : null;
-    return fallback ? [primary, fallback] : [primary];
+    var t = Date.now();
+    var urls = [p + 'data.json?t=' + t];
+    if (p.indexOf('/public/') !== -1) {
+      urls.push(p.replace('/public/', '/') + 'data.json?t=' + t);
+    } else {
+      urls.push(p + 'public/data.json?t=' + t);
+    }
+    return urls;
   }
 
   function applyStaticData(data, fromCache) {
