@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T07:57:21.316Z",
+  "updatedAt": "2027-01-01T08:17:04.769Z",
   "weather": {
     "city": "Pimpri",
     "tempC": 28,
@@ -19,19 +19,19 @@
     "sunrise": "07:07 AM",
     "sunset": "06:09 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 43,
+    "aqi": 42,
     "aqiLabel": "Good",
     "aqiLevel": "good",
-    "pm25": 25.5,
-    "pm10": 26.7
+    "pm25": 25.1,
+    "pm10": 26.3
   },
   "news": [
     {
-      "title": "Beijing's nuclear mystery: China slows weapons buildup; US in the dark as to why",
+      "title": "J&K avalanche rescue ops: IAF's AN-32 lands in Kargil with aid, food supplies",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/defence/international/chinas-nuclear-stockpile-stalls-in-600s-pentagon-questions-2030-target/articleshow/137216304.cms",
+      "url": "https://timesofindia.indiatimes.com/india/jk-avalanche-rescue-ops-iafs-an-32-lands-in-kargil-with-aid-food-supplies/articleshow/137215375.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 10:44:55 +0530"
+      "pubDate": "Fri, 01 Jan 2027 10:03:53 +0530"
     },
     {
       "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
@@ -41,11 +41,11 @@
       "pubDate": "Thu, 31 Dec 2026 13:00:55 +0000"
     },
     {
-      "title": "New financial rules from Jan 1, 2027: Banking SMS alerts, fraud compensation & more",
-      "summary": "Under the RBI’s revised framework governing customer liability, eligible individuals who suffer losses due to unauthorised electronic banking transactions will be entitled to financial compensation, subject to the prescribed conditions. For qualifying...",
-      "url": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms",
+      "title": "Beijing's nuclear mystery: China slows weapons buildup; US in the dark as to why",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/defence/international/chinas-nuclear-stockpile-stalls-in-600s-pentagon-questions-2030-target/articleshow/137216304.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 12:06:58 +0530"
+      "pubDate": "Fri, 01 Jan 2027 10:44:55 +0530"
     },
     {
       "title": "The best cars Ars Technica drove in 2026",
@@ -55,11 +55,11 @@
       "pubDate": "Thu, 31 Dec 2026 12:00:03 +0000"
     },
     {
-      "title": "Watch: Army launches massive search & rescue op in avalanche-hit Gurez",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/iaf-mobilises-helicopters-across-avalanche-hit-kashmir-and-ladakh-as-gurez-toll-mounts-videos/articleshow/137216781.cms",
+      "title": "New financial rules from Jan 1, 2027: Banking SMS alerts, fraud compensation & more",
+      "summary": "Under the RBI’s revised framework governing customer liability, eligible individuals who suffer losses due to unauthorised electronic banking transactions will be entitled to financial compensation, subject to the prescribed conditions. For qualifying...",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 11:22:04 +0530"
+      "pubDate": "Fri, 01 Jan 2027 12:06:58 +0530"
     },
     {
       "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
@@ -69,11 +69,11 @@
       "pubDate": "Wed, 30 Dec 2026 21:07:58 +0000"
     },
     {
-      "title": "Starc gives injury update ahead of fourth Test, hints at white-ball retirement",
-      "summary": "Mitchell Starc is racing to recover from a hamstring injury ahead of Australia's fourth Test against New Zealand in Sydney. The left-arm pacer has completed most of his rehabilitation but awaits clearance from selectors and medical staff. Starc also hinted...",
-      "url": "https://timesofindia.indiatimes.com/sports/cricket/news/mitchell-starc-gives-injury-update-ahead-of-australia-new-zealand-fourth-test/articleshow/137216590.cms",
+      "title": "Watch: Army launches massive search & rescue op in avalanche-hit Gurez",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/iaf-mobilises-helicopters-across-avalanche-hit-kashmir-and-ladakh-as-gurez-toll-mounts-videos/articleshow/137216781.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 11:08:02 +0530"
+      "pubDate": "Fri, 01 Jan 2027 11:22:04 +0530"
     },
     {
       "title": "The Trump Administration doesn't have a science policy; it has four",
@@ -83,11 +83,11 @@
       "pubDate": "Wed, 30 Dec 2026 20:12:33 +0000"
     },
     {
-      "title": "Doomscrolling through 2026: The year the internet lost its mind",
-      "summary": "From GTA VI and viral memes to AI obsessions, celebrity drama and the moments that made the world emotional.",
-      "url": "https://timesofindia.indiatimes.com/india/snape-went-gangster-ravi-kishan-became-a-meme-and-ai-fruits-found-love-the-internet-in-2026/articleshow/137173549.cms",
+      "title": "Starc gives injury update ahead of fourth Test, hints at white-ball retirement",
+      "summary": "Mitchell Starc is racing to recover from a hamstring injury ahead of Australia's fourth Test against New Zealand in Sydney. The left-arm pacer has completed most of his rehabilitation but awaits clearance from selectors and medical staff. Starc also hinted...",
+      "url": "https://timesofindia.indiatimes.com/sports/cricket/news/mitchell-starc-gives-injury-update-ahead-of-australia-new-zealand-fourth-test/articleshow/137216590.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 11:43:25 +0530"
+      "pubDate": "Fri, 01 Jan 2027 11:08:02 +0530"
     },
     {
       "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
@@ -101,19 +101,15 @@
     {
       "name": "NIFTY 50",
       "symbol": "^NSEI",
-      "price": 25333,
-      "change": 23.1,
-      "changePct": 0.09,
+      "price": 25262.85,
+      "change": 184.15,
+      "changePct": 0.73,
       "spark": [
-        25283.7,
-        25275.85,
-        25287.5,
-        25288.25,
-        25283.9,
+        25284.05,
         25282.3,
         25299.95,
         25301.6,
-        25312.85,
+        25312.95,
         25312.7,
         25307.15,
         25312.05,
@@ -127,21 +123,21 @@
         25313.9,
         25329.95,
         25325.25,
-        25333.25,
-        25333
+        25330.25,
+        25285.5,
+        25279.85,
+        25270,
+        25264,
+        25262.85
       ]
     },
     {
       "name": "BANK NIFTY",
       "symbol": "^NSEBANK",
-      "price": 62932.75,
-      "change": -26.8,
-      "changePct": -0.04,
+      "price": 62756.4,
+      "change": 103,
+      "changePct": 0.16,
       "spark": [
-        62836.95,
-        62841.45,
-        62848.3,
-        62871.95,
         62857.5,
         62849.5,
         62924.3,
@@ -160,21 +156,21 @@
         62853.35,
         62919.65,
         62917.1,
-        62936.2,
-        62932.75
+        62925.05,
+        62826.8,
+        62814.35,
+        62740.85,
+        62750.55,
+        62756.4
       ]
     },
     {
       "name": "BSE SENSEX",
       "symbol": "^BSESN",
-      "price": 82271.48,
-      "change": 22.29,
-      "changePct": 0.03,
+      "price": 82286.7,
+      "change": 740.3,
+      "changePct": 0.91,
       "spark": [
-        82264.93,
-        82232.88,
-        82227.6,
-        82204.81,
         82196.15,
         82242.15,
         82243.91,
@@ -193,12 +189,21 @@
         82276.67,
         82261.46,
         82275.21,
-        82265.7,
-        82271.48
+        82273.59,
+        82340.68,
+        82318.1,
+        82324.15,
+        82286.15,
+        82286.7
       ]
     }
   ],
   "notes": [
+    {
+      "id": 1798790786001,
+      "text": "Year",
+      "done": false
+    },
     {
       "id": 1798789649000,
       "text": "Happy",
