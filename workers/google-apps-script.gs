@@ -55,26 +55,31 @@ function mergeNtfy(notes) {
   return notes;
 }
 
-function jsonOut(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+function jsonOut(obj, callbackName) {
+  var json = JSON.stringify(obj);
+  if (callbackName && /^[a-zA-Z0-9_.$]+$/.test(callbackName)) {
+    return ContentService.createTextOutput(callbackName + '(' + json + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doGet(e) {
   var params = (e && e.parameter) || {};
   var action = params.action || 'get';
+  var cb = params.callback || '';
 
   if (action === 'save' && params.notes) {
     try {
       var incoming = JSON.parse(params.notes);
       if (Array.isArray(incoming)) {
         writeNotes(incoming);
-        return jsonOut({ ok: true, notes: incoming });
+        return jsonOut({ ok: true, notes: incoming }, cb);
       }
     } catch (err) {
-      return jsonOut({ ok: false, error: err.message });
+      return jsonOut({ ok: false, error: err.message }, cb);
     }
   }
 
   var notes = mergeNtfy(readNotes());
-  return jsonOut({ ok: true, notes: notes });
+  return jsonOut({ ok: true, notes: notes }, cb);
 }

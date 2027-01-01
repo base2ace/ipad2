@@ -114,6 +114,42 @@
     return n < 10 ? '0' + n : '' + n;
   }
 
+  function jsonp(url, cb) {
+    var cbName = 'corehudCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    var script = document.createElement('script');
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      cleanup();
+      cb(new Error('JSONP Timeout'));
+    }, 12000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script && script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function (data) {
+      if (done) return;
+      done = true;
+      cleanup();
+      cb(null, data);
+    };
+
+    script.onerror = function () {
+      if (done) return;
+      done = true;
+      cleanup();
+      cb(new Error('JSONP Error'));
+    };
+
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    script.src = url + sep + 'callback=' + cbName;
+    document.body.appendChild(script);
+  }
+
   function ajax(method, url, data, cb) {
     var xhr = new XMLHttpRequest();
     xhr.open(method, url, true);
@@ -705,7 +741,13 @@
       var sep = gasUrl.indexOf('?') === -1 ? '?' : '&';
       var saveEndpoint = gasUrl + sep + 'action=save&notes=' + encodeURIComponent(JSON.stringify(notes)) + '&t=' + Date.now();
       ajax('GET', saveEndpoint, null, function (err, res) {
-        notesSyncLabelEl.innerHTML = !err && res && res.ok ? 'Synced via Google' : 'Google sync error';
+        if (!err && res && res.ok) {
+          notesSyncLabelEl.innerHTML = 'Synced via Google';
+          return;
+        }
+        jsonp(saveEndpoint, function (jErr, jRes) {
+          notesSyncLabelEl.innerHTML = !jErr && jRes && jRes.ok ? 'Synced via Google' : 'Google sync error (' + (jErr ? jErr.message : 'err') + ')';
+        });
       });
       return;
     }
@@ -813,7 +855,23 @@
           renderNotes();
           return;
         }
-        notesSyncLabelEl.innerHTML = 'Google sync error';
+        jsonp(getEndpoint, function (jErr, jRes) {
+          if (!jErr && jRes && jRes.ok && Object.prototype.toString.call(jRes.notes) === '[object Array]') {
+            ntfySyncOk = true;
+            notesSyncLabelEl.innerHTML = 'Synced via Google';
+            notes = jRes.notes;
+            safeSetStorage('dash_notes', JSON.stringify(notes));
+            renderNotes();
+            return;
+          }
+          if (lastStaticNotes) {
+            notesSyncLabelEl.innerHTML = 'Synced via GitHub Pages';
+            notes = lastStaticNotes;
+            renderNotes();
+            return;
+          }
+          notesSyncLabelEl.innerHTML = 'Google error (' + (err ? err.message : '') + '/' + (jErr ? jErr.message : '') + ')';
+        });
       });
       return;
     }
