@@ -784,7 +784,7 @@
         var tagCls = 'ticker-tag ticker-tag-' + srcKey;
         var tagTxt = srcKey.toUpperCase();
         html += '<span class="' + tagCls + '">' + tagTxt + '</span>';
-        html += '<a class="ticker-link" href="' + url + '" target="_blank">' + title + '</a>';
+        html += '<a class="ticker-link ticker-link-' + srcKey + '" href="' + url + '" target="_blank">' + title + '</a>';
         if (sum) {
           html += '<span class="ticker-summary"> &mdash; ' + sum + '</span>';
         }

@@ -819,8 +819,14 @@ body.theme-light .clock-day {
   vertical-align: middle;
 }
 
+.ticker-link-india { color: #fcd34d; }
+.ticker-link-world { color: #7dd3fc; }
+.ticker-link-cricket { color: #86efac; }
+.ticker-link-tech { color: #5eead4; }
+.ticker-link-biz { color: #d8b4fe; }
+
 .ticker-summary {
-  color: #94a3b8;
+  color: #e2e8f0;
   font-size: 16px;
   font-weight: normal;
   vertical-align: middle;
@@ -1250,7 +1256,12 @@ body.theme-light .p-mkt-val { color: #0f172a; }
 body.theme-light .p-up { color: #15803d; }
 body.theme-light .p-down { color: #b91c1c; }
 body.theme-light .ticker-link { color: #0f172a; }
-body.theme-light .ticker-summary { color: #475569; }
+body.theme-light .ticker-link-india { color: #b45309; }
+body.theme-light .ticker-link-world { color: #0369a1; }
+body.theme-light .ticker-link-cricket { color: #15803d; }
+body.theme-light .ticker-link-tech { color: #0f766e; }
+body.theme-light .ticker-link-biz { color: #7e22ce; }
+body.theme-light .ticker-summary { color: #334155; }
 body.theme-light .ticker-badge { background-color: rgba(2, 132, 199, 0.12); color: #0284c7; }
 body.theme-light .ticker-sep { color: #0284c7; }
 body.theme-light .ticker-tag-india { background-color: rgba(180, 83, 9, 0.12); color: #b45309; }
