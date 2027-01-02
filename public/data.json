@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2027-01-02T00:53:26.085Z",
+  "updatedAt": "2027-01-02T07:29:11.218Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 19,
-    "tempF": 65,
-    "feelsLikeC": 18,
-    "feelsLikeF": 65,
+    "tempC": 29,
+    "tempF": 84,
+    "feelsLikeC": 27,
+    "feelsLikeF": 81,
     "highC": 30,
     "lowC": 18,
     "highF": 87,
     "lowF": 65,
-    "humidity": 66,
-    "windKmph": 5,
-    "windDir": "ENE",
-    "uvIndex": 0,
+    "humidity": 37,
+    "windKmph": 12,
+    "windDir": "ESE",
+    "uvIndex": 7,
     "rainChance": 5,
-    "condition": "Clear ",
+    "condition": "Sunny",
     "sunrise": "07:08 AM",
     "sunset": "06:10 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 66,
+    "aqi": 63,
     "aqiLabel": "Satisfactory",
     "aqiLevel": "moderate",
-    "pm25": 39.3,
-    "pm10": 40.9
+    "pm25": 37.6,
+    "pm10": 39.2
   },
   "news": [
     {
-      "title": "'Supreme Leader and IRGC squandered chances': Trump after fresh US strikes on Iran",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/world/middle-east/fresh-blasts-reported-across-iran-after-trump-warns-tehran-against-misbehaving/articleshow/137236088.cms",
+      "title": "'Can develop 10 alternatives if Twitter pulls out of India': Vaishnaw warns tech giants",
+      "summary": "Ashwini Vaishnaw said India could swiftly build at least ten homegrown alternatives if a major foreign social platform leaves. He pointed to possible Indian-made rivals to WhatsApp and Telegram in 2027, backed by sovereign digital infrastructure. He also...",
+      "url": "https://timesofindia.indiatimes.com/india/india-can-roll-out-10-alternatives-if-twitter-shuts-down-says-ashwini-vaishnaw-says-govt-ready-to-support-companies/articleshow/137241391.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 04:43:13 +0530"
+      "pubDate": "Sat, 02 Jan 2027 12:19:31 +0530"
     },
     {
       "title": "Exotic quantum vortexes can be modeled with soap bubbles",
@@ -41,11 +41,11 @@
       "pubDate": "Fri, 01 Jan 2027 19:01:50 +0000"
     },
     {
-      "title": "Hasina blames Muhammad Yunus, Bangladesh PM Tarique Rahman for 'turmoil'",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/world/south-asia/sheikh-hasina-blames-muhammad-yunus-bangladesh-pm-tarique-rahman-for-turmoil/articleshow/137235501.cms",
+      "title": "UP polls: Congress & Samajwadi caught between FOBO and FOMO",
+      "summary": "Congress and the Samajwadi Party remain undecided over an alliance for Uttar Pradesh’s 2027 Assembly elections. Congress leaders consider contesting alone to build support among Muslim and Dalit voters ahead of 2029. Samajwadi leaders fear seat concessions...",
+      "url": "https://timesofindia.indiatimes.com/city/lucknow/sp-cong-alliance-dilemma-too-risky-to-split-too-wary-to-unite/articleshow/137233486.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 03:42:20 +0530"
+      "pubDate": "Sat, 02 Jan 2027 05:55:00 +0530"
     },
     {
       "title": "Bacterial debris can reset cells' internal clocks",
@@ -55,11 +55,11 @@
       "pubDate": "Fri, 01 Jan 2027 17:01:02 +0000"
     },
     {
-      "title": "Trapped under 15 feet of snow: How Gurez villagers' night of fear turned tragic",
-      "summary": "Residents of Gund Gul Sheikh stayed awake all night, wearing shoes and socks in anticipation of danger, before a massive avalanche struck as they prepared breakfast. The disaster in Jammu and Kashmir's Gurez sector has killed 31 people, with 25 still...",
-      "url": "https://timesofindia.indiatimes.com/city/srinagar/they-were-making-breakfast-after-a-night-without-sleep-when-tragedy-struck-the-harrowing-story-of-gurez-villagers-who-kept-their-shoes-and-socks-on-in-fear-before-a-massive-avalanche-claimed-31-lives/articleshow/137220666.cms",
+      "title": "J&K avalanche: Army steps up rescue push, deploys Chinook choppers; toll reaches 72",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/standing-shoulder-to-shoulder-army-steps-up-rescue-efforts-in-avalanche-hit-gurez-valley-as-toll-reaches-72/articleshow/137240842.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 15:30:00 +0530"
+      "pubDate": "Sat, 02 Jan 2027 11:43:59 +0530"
     },
     {
       "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
@@ -69,11 +69,11 @@
       "pubDate": "Fri, 01 Jan 2027 16:21:15 +0000"
     },
     {
-      "title": "After Muizzu's attack, Delhi says Maldives remains an important ally",
-      "summary": "India said immigration procedures were followed in denying entry to Maldivian official Mohamed Latheef at Chennai airport, amid tensions over President Mohamed Muizzu's allegations of undue Indian influence. Government sources cited Latheef's alleged...",
-      "url": "https://timesofindia.indiatimes.com/india/after-muizzus-attack-delhi-says-maldives-remains-an-important-ally/articleshow/137233144.cms",
+      "title": "Kohli on the cusp of history, eyes another Tendulkar record at Eden Gardens",
+      "summary": "Virat Kohli will target Sachin Tendulkar’s Eden Gardens ODI run record when India meet Zimbabwe on Sunday. He needs 66 runs to pass Tendulkar’s 496, after scoring 431 in eight appearances at the Kolkata venue. Shreyas Iyer will captain India in the...",
+      "url": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-zimbabwe/virat-kohli-on-the-cusp-of-history-eyes-another-sachin-tendulkar-record-at-eden-gardens/articleshow/137240945.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 00:38:31 +0530"
+      "pubDate": "Sat, 02 Jan 2027 11:47:00 +0530"
     },
     {
       "title": "Disney rings in the new year with full trailer for Ahsoka S2",
@@ -83,11 +83,11 @@
       "pubDate": "Fri, 01 Jan 2027 14:11:07 +0000"
     },
     {
-      "title": "Hormuz crisis turns Indian ports into transshipment hubs",
-      "summary": "Indian ports, particularly government-owned major ports, are emerging as safe havens for vessels amid attacks on ships around the Strait of Hormuz. Container transshipment surged over 270% during April-November year-on-year. Kandla port handled 35.8...",
-      "url": "https://timesofindia.indiatimes.com/india/hormuz-crisis-turns-indian-ports-into-transshipment-hubs/articleshow/137233605.cms",
+      "title": "8 tech firms who had their Green Card sponsorship suspended in 2026",
+      "summary": "The US Department of Labor suspended PERM processing for eight technology companies in October 2026 amid investigations. Microsoft, Adobe, Cognizant, Infosys, TCS, Wipro, HCLTech and Capgemini were included in the suspension announced by authorities. PERM...",
+      "url": "https://timesofindia.indiatimes.com/technology/tech-news/8-technology-companies-who-had-their-green-card-sponsorship-suspended-by-the-us-government-in-2026/articleshow/137241768.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 01:33:44 +0530"
+      "pubDate": "Sat, 02 Jan 2027 12:30:24 +0530"
     },
     {
       "title": "Strange prehistoric squid was the chunkiest of its kind",
@@ -102,14 +102,14 @@
       "name": "NIFTY 50",
       "symbol": "^NSEI",
       "price": 25275.5,
-      "change": 196.8,
-      "changePct": 0.78,
+      "change": -34.4,
+      "changePct": -0.14,
       "spark": [
         25279.85,
         25270,
         25233.1,
         25231.7,
-        25255.75,
+        25255.85,
         25258.6,
         25261.55,
         25264.05,
@@ -122,7 +122,7 @@
         25285.15,
         25297.4,
         25305.3,
-        25298.65,
+        25298.15,
         25292.85,
         25301.9,
         25310.1,
@@ -135,8 +135,8 @@
       "name": "BANK NIFTY",
       "symbol": "^NSEBANK",
       "price": 62838,
-      "change": 184.6,
-      "changePct": 0.29,
+      "change": -121.55,
+      "changePct": -0.19,
       "spark": [
         62814.35,
         62740.85,
@@ -168,8 +168,8 @@
       "name": "BSE SENSEX",
       "symbol": "^BSESN",
       "price": 82228.83,
-      "change": 682.43,
-      "changePct": 0.84,
+      "change": -20.37,
+      "changePct": -0.02,
       "spark": [
         82189.76,
         82140.73,
@@ -200,9 +200,14 @@
   ],
   "notes": [
     {
+      "id": 1798864496003,
+      "text": "Hello",
+      "done": false
+    },
+    {
       "id": 1798830331010,
       "text": "Mom's Pendrive",
-      "done": false
+      "done": true
     },
     {
       "id": 1798828524009,
