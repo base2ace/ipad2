@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=104">
+  <link rel="stylesheet" href="style.css?v=105">
 </head>
 <body>
   <div class="dashboard">
@@ -28,67 +28,62 @@
     <div class="main-split clearfix">
       <!-- LEFT COLUMN: Weather/Time/Metrics + Daily Motivation -->
       <div class="col-left">
-        <!-- Unified Time, Weather & 6-Tile Metrics Card -->
-        <div class="card card-main">
-          <!-- Top Hero Split -->
-          <div class="hero-split clearfix">
-            <!-- Local Time -->
-            <div class="hero-time">
-              <div class="clearfix" style="margin-bottom: 2px;">
-                <button class="pill-mini" id="clock-mode-btn" type="button">Analog</button>
-                <button class="pill-mini" id="clock-24h-btn" type="button" style="margin-left:5px;">AM/PM</button>
-                <button class="pill-mini" id="timer-alarm-btn" type="button" style="margin-left:5px;">Timer / Alarm</button>
-              </div>
-              <div class="active-ta-pill hidden" id="active-ta-pill"></div>
-              <div id="digital-clock-view">
-                <div class="clock-time" id="clock-time">--:--</div>
-                <div class="clock-date" id="clock-date">Loading...</div>
-              </div>
-              <div id="analog-clock-view" class="analog-wrap clearfix hidden">
-                <div class="analog-face" id="analog-face"></div>
-                <div class="analog-meta">
-                  <div class="analog-date" id="analog-date">Loading...</div>
-                  <div class="analog-sub" id="analog-sub">--:--</div>
-                </div>
-              </div>
+        <!-- Top Split: Time Widget & Weather Widget -->
+        <div class="top-widgets-row clearfix">
+          <!-- Time Card -->
+          <div class="card card-time">
+            <div class="clearfix" style="margin-bottom: 2px;">
+              <button class="pill-mini" id="clock-mode-btn" type="button">Analog</button>
+              <button class="pill-mini" id="clock-24h-btn" type="button" style="margin-left:5px;">AM/PM</button>
+              <button class="pill-mini" id="timer-alarm-btn" type="button" style="margin-left:5px;">Timer / Alarm</button>
             </div>
-
-            <!-- City & Weather -->
-            <div class="hero-weather">
-              <div class="eyebrow weather-city-right" id="weather-city-label">WEATHER</div>
-              <div class="weather-row clearfix">
-                <div class="weather-art" id="weather-icon"></div>
-                <div class="weather-num-wrap">
-                  <div class="weather-temp" id="weather-temp">--&deg;</div>
-                  <div class="weather-cond" id="weather-cond">Loading...</div>
-                </div>
+            <div class="active-ta-pill hidden" id="active-ta-pill"></div>
+            <div id="digital-clock-view">
+              <div class="clock-time" id="clock-time">--:--</div>
+              <div class="clock-date" id="clock-date">Loading...</div>
+            </div>
+            <div id="analog-clock-view" class="analog-wrap clearfix hidden">
+              <div class="analog-face" id="analog-face"></div>
+              <div class="analog-meta">
+                <div class="analog-date" id="analog-date">Loading...</div>
+                <div class="analog-sub" id="analog-sub">--:--</div>
               </div>
-              <div class="weather-hl" id="weather-feels">H --&deg; / L --&deg;</div>
             </div>
           </div>
 
-          <div class="hero-divider"></div>
+          <!-- Weather Card (Dynamic Day/Night Sky Gradient) -->
+          <div class="card card-weather" id="weather-card">
+            <div class="eyebrow weather-city-right" id="weather-city-label">WEATHER</div>
+            <div class="weather-row clearfix">
+              <div class="weather-art" id="weather-icon"></div>
+              <div class="weather-num-wrap">
+                <div class="weather-temp" id="weather-temp">--&deg;</div>
+                <div class="weather-cond" id="weather-cond">Loading...</div>
+              </div>
+            </div>
+            <div class="weather-hl" id="weather-feels">H --&deg; / L --&deg;</div>
+          </div>
+        </div>
 
-          <!-- Full-width AQI + Particulates Tile -->
-          <div class="grid-row grid-row-last clearfix">
-            <div class="tile tile-full">
-              <div class="aqi-cols clearfix">
-                <div class="aqi-col aqi-col-main">
-                  <div class="tile-label">INDIA AQI <span class="aqi-pill" id="aqi-badge">--</span></div>
-                  <div class="tile-val metric-green" id="aqi-val">--</div>
-                </div>
-                <div class="aqi-col aqi-col-pm">
-                  <div class="tile-label">PM2.5</div>
-                  <div class="pm-val"><span id="pm25-val">--</span> <span class="pm-unit">&mu;g/m&sup3;</span></div>
-                </div>
-                <div class="aqi-col aqi-col-pm aqi-col-last">
-                  <div class="tile-label">PM10</div>
-                  <div class="pm-val"><span id="pm10-val">--</span> <span class="pm-unit">&mu;g/m&sup3;</span></div>
-                </div>
+        <!-- Full-width AQI + Particulates Card -->
+        <div class="card card-aqi">
+          <div class="tile tile-full">
+            <div class="aqi-cols clearfix">
+              <div class="aqi-col aqi-col-main">
+                <div class="tile-label">INDIA AQI <span class="aqi-pill" id="aqi-badge">--</span></div>
+                <div class="tile-val metric-green" id="aqi-val">--</div>
               </div>
-              <div class="aqi-spectrum">
-                <div class="aqi-marker" id="aqi-marker" style="left: 10%;"></div>
+              <div class="aqi-col aqi-col-pm">
+                <div class="tile-label">PM2.5</div>
+                <div class="pm-val"><span id="pm25-val">--</span> <span class="pm-unit">&mu;g/m&sup3;</span></div>
               </div>
+              <div class="aqi-col aqi-col-pm aqi-col-last">
+                <div class="tile-label">PM10</div>
+                <div class="pm-val"><span id="pm10-val">--</span> <span class="pm-unit">&mu;g/m&sup3;</span></div>
+              </div>
+            </div>
+            <div class="aqi-spectrum">
+              <div class="aqi-marker" id="aqi-marker" style="left: 10%;"></div>
             </div>
           </div>
         </div>
@@ -319,6 +314,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=104"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <script src="app.js?v=105"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>

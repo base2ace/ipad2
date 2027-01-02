@@ -43,6 +43,7 @@
   var clockTimeEl = document.getElementById('clock-time');
   var clockDateEl = document.getElementById('clock-date');
 
+  var weatherCardEl = document.getElementById('weather-card');
   var weatherCityLabelEl = document.getElementById('weather-city-label');
   var weatherIconEl = document.getElementById('weather-icon');
   var weatherTempEl = document.getElementById('weather-temp');
@@ -700,6 +701,11 @@
     var temp = useFahrenheit ? lastWeather.tempF + '&deg;' : lastWeather.tempC + '&deg;';
     var hi = useFahrenheit ? lastWeather.highF + '&deg;' : lastWeather.highC + '&deg;';
     var lo = useFahrenheit ? lastWeather.lowF + '&deg;' : lastWeather.lowC + '&deg;';
+
+    var phase = getSkyPhase();
+    if (weatherCardEl) {
+      weatherCardEl.className = 'card card-weather sky-' + phase;
+    }
 
     weatherCityLabelEl.innerHTML = (lastWeather.city || 'LOCAL').toUpperCase();
     weatherIconEl.innerHTML = getWeatherSvg(lastWeather.condition);

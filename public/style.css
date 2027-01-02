@@ -91,9 +91,68 @@ html, body {
   overflow: hidden;
 }
 
-.card-main {
-  height: 368px;
+.top-widgets-row {
   margin-bottom: 12px;
+}
+
+.card-time {
+  float: left;
+  width: 50%;
+  height: 240px;
+  padding: 16px 16px;
+}
+
+.card-weather {
+  float: right;
+  width: 48%;
+  height: 240px;
+  padding: 14px 16px;
+}
+
+.card-weather.sky-sunrise {
+  background-color: #4a2c38;
+  background-image: -webkit-linear-gradient(155deg, #2b2140 0%, #6d3b47 52%, #b45309 100%);
+  background-image: linear-gradient(155deg, #2b2140 0%, #6d3b47 52%, #b45309 100%);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.card-weather.sky-midday {
+  background-color: #163a5f;
+  background-image: -webkit-linear-gradient(160deg, #0f2947 0%, #1b4d7e 58%, #2563eb 100%);
+  background-image: linear-gradient(160deg, #0f2947 0%, #1b4d7e 58%, #2563eb 100%);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+.card-weather.sky-afternoon {
+  background-color: #253b56;
+  background-image: -webkit-linear-gradient(160deg, #172b45 0%, #2f4b6e 56%, #78523a 100%);
+  background-image: linear-gradient(160deg, #172b45 0%, #2f4b6e 56%, #78523a 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+.card-weather.sky-sunset {
+  background-color: #3b2342;
+  background-image: -webkit-linear-gradient(155deg, #1e1b4b 0%, #6b2d4c 52%, #c2410c 100%);
+  background-image: linear-gradient(155deg, #1e1b4b 0%, #6b2d4c 52%, #c2410c 100%);
+  border-color: rgba(251, 146, 60, 0.38);
+}
+.card-weather.sky-night {
+  background-color: #0b1324;
+  background-image: -webkit-linear-gradient(160deg, #070d19 0%, #0f1b33 58%, #1e293b 100%);
+  background-image: linear-gradient(160deg, #070d19 0%, #0f1b33 58%, #1e293b 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+body.theme-light .card-weather .weather-temp { color: #ffffff; }
+body.theme-light .card-weather .weather-cond { color: #e2e8f0; }
+body.theme-light .card-weather .weather-city-right { color: #5eead4; }
+body.theme-light .card-weather .w-hi { color: #fbbf24; }
+body.theme-light .card-weather .w-lo { color: #cbd5e1; }
+body.theme-light .card-weather .w-wind { color: #c4b5fd; }
+body.theme-light .card-weather .w-rain { color: #7dd3fc; }
+body.theme-light .card-weather .w-hum { color: #6ee7b7; }
+
+.card-aqi {
+  height: 116px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
 }
 
 /* Daily Motivation */
@@ -1109,14 +1168,12 @@ body.theme-light .p-mkt-col {
   .portrait-only-card {
     padding: 18px 20px;
   }
-  .card-main {
-    height: 406px;
+  .card-time, .card-weather {
+    height: 256px;
   }
-  .hero-split {
-    height: 214px;
-  }
-  .hero-time {
-    height: 210px;
+  .card-aqi {
+    height: 138px;
+    padding: 12px;
   }
   .tile-full {
     height: 114px;
@@ -1181,7 +1238,13 @@ body.theme-light .p-mkt-col {
   .portrait-only-row {
     display: block;
   }
-  .card-main, .card-motivation {
+  .card-time, .card-weather {
+    float: none;
+    width: 100%;
+    height: auto;
+    margin-bottom: 12px;
+  }
+  .card-aqi, .card-motivation {
     height: auto;
   }
   .card-todo {
