@@ -200,15 +200,19 @@ async function fetchRssFeed(url, sourceName, maxItems) {
 }
 
 async function fetchTechNews() {
-  const [tech, india] = await Promise.all([
-    fetchRssFeed('https://feeds.arstechnica.com/arstechnica/index', 'Tech', 5).catch(() => []),
-    fetchRssFeed('https://timesofindia.indiatimes.com/rssfeedstopstories.cms', 'India', 5).catch(() => [])
+  const feeds = await Promise.all([
+    fetchRssFeed('https://timesofindia.indiatimes.com/rssfeedstopstories.cms', 'India', 4).catch(() => []),
+    fetchRssFeed('https://feeds.bbci.co.uk/news/world/rss.xml', 'World', 4).catch(() => []),
+    fetchRssFeed('https://feeds.bbci.co.uk/sport/cricket/rss.xml', 'Cricket', 4).catch(() => []),
+    fetchRssFeed('https://feeds.arstechnica.com/arstechnica/index', 'Tech', 4).catch(() => []),
+    fetchRssFeed('https://feeds.bbci.co.uk/news/business/rss.xml', 'Biz', 4).catch(() => [])
   ]);
   const combined = [];
-  const maxLen = Math.max(tech.length, india.length);
+  const maxLen = Math.max.apply(null, feeds.map((f) => f.length));
   for (let i = 0; i < maxLen; i++) {
-    if (india[i]) combined.push(india[i]);
-    if (tech[i]) combined.push(tech[i]);
+    for (let f = 0; f < feeds.length; f++) {
+      if (feeds[f][i]) combined.push(feeds[f][i]);
+    }
   }
   return combined;
 }

@@ -740,9 +740,24 @@ body.theme-light .todo-age-bar {
   color: #fbbf24;
 }
 
+.ticker-tag-world {
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.ticker-tag-cricket {
+  background-color: rgba(74, 222, 128, 0.18);
+  color: #4ade80;
+}
+
 .ticker-tag-tech {
   background-color: rgba(94, 234, 212, 0.16);
   color: #5eead4;
+}
+
+.ticker-tag-biz {
+  background-color: rgba(192, 132, 252, 0.18);
+  color: #c084fc;
 }
 
 .ticker-link {
@@ -1011,7 +1026,10 @@ body.theme-light .ticker-summary { color: #475569; }
 body.theme-light .ticker-badge { background-color: rgba(2, 132, 199, 0.12); color: #0284c7; }
 body.theme-light .ticker-sep { color: #0284c7; }
 body.theme-light .ticker-tag-india { background-color: rgba(180, 83, 9, 0.12); color: #b45309; }
-body.theme-light .ticker-tag-tech { background-color: rgba(2, 132, 199, 0.12); color: #0284c7; }
+body.theme-light .ticker-tag-world { background-color: rgba(2, 132, 199, 0.12); color: #0369a1; }
+body.theme-light .ticker-tag-cricket { background-color: rgba(21, 128, 61, 0.12); color: #15803d; }
+body.theme-light .ticker-tag-tech { background-color: rgba(15, 118, 110, 0.12); color: #0f766e; }
+body.theme-light .ticker-tag-biz { background-color: rgba(126, 34, 206, 0.12); color: #7e22ce; }
 body.theme-light .btn-sync-primary {
   background-color: #0284c7;
   color: #ffffff;

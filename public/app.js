@@ -476,9 +476,12 @@
         if (rawSum.length > 140) rawSum = rawSum.slice(0, 137).replace(/\s+\S*$/, '') + '...';
         var sum = rawSum.replace(/</g, '&lt;').replace(/>/g, '&gt;');
         var url = String(it.url || '#').replace(/"/g, '&quot;');
-        var isIndia = String(it.source || '').toLowerCase() === 'india';
-        var tagCls = isIndia ? 'ticker-tag ticker-tag-india' : 'ticker-tag ticker-tag-tech';
-        var tagTxt = isIndia ? 'INDIA' : 'TECH';
+        var srcKey = String(it.source || 'tech').toLowerCase();
+        if (srcKey !== 'india' && srcKey !== 'world' && srcKey !== 'cricket' && srcKey !== 'biz') {
+          srcKey = 'tech';
+        }
+        var tagCls = 'ticker-tag ticker-tag-' + srcKey;
+        var tagTxt = srcKey.toUpperCase();
         html += '<span class="' + tagCls + '">' + tagTxt + '</span>';
         html += '<a class="ticker-link" href="' + url + '" target="_blank">' + title + '</a>';
         if (sum) {

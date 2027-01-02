@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T07:29:11.218Z",
+  "updatedAt": "2027-01-02T07:46:08.333Z",
   "weather": {
     "city": "Pimpri",
     "tempC": 29,
@@ -34,11 +34,32 @@
       "pubDate": "Sat, 02 Jan 2027 12:19:31 +0530"
     },
     {
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "source": "World",
+      "pubDate": "Sat, 02 Jan 2027 07:20:17 GMT"
+    },
+    {
+      "title": "The sidearm men - meet England's secret weapons",
+      "summary": "How sidearm specialists Saurabh Ambatkar and Aalim Ansari are helping England on a Test tour for the first time.",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/ckpqqe77nnepo?at_medium=RSS&at_campaign=rss",
+      "source": "Cricket",
+      "pubDate": "Sat, 02 Jan 2027 06:41:20 GMT"
+    },
+    {
       "title": "Exotic quantum vortexes can be modeled with soap bubbles",
       "summary": "Math describing a soap solution flowing past an obstacle matches quantum behavior.",
       "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
       "source": "Tech",
       "pubDate": "Fri, 01 Jan 2027 19:01:50 +0000"
+    },
+    {
+      "title": "Energy bills rise for millions as price cap jumps by 26%",
+      "summary": "Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+      "source": "Biz",
+      "pubDate": "Fri, 01 Jan 2027 10:43:50 GMT"
     },
     {
       "title": "UP polls: Congress & Samajwadi caught between FOBO and FOMO",
@@ -48,11 +69,32 @@
       "pubDate": "Sat, 02 Jan 2027 05:55:00 +0530"
     },
     {
+      "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+      "summary": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
+      "url": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+      "source": "World",
+      "pubDate": "Sat, 02 Jan 2027 03:28:53 GMT"
+    },
+    {
+      "title": "Patterson-White can handle decider - Atkinson",
+      "summary": "Liam Patterson-White can handle the prospect of making his Test debut in England’s series decider against South Africa, says Gus Atkinson.",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cqz00drllv9ro?at_medium=RSS&at_campaign=rss",
+      "source": "Cricket",
+      "pubDate": "Fri, 01 Jan 2027 12:36:19 GMT"
+    },
+    {
       "title": "Bacterial debris can reset cells' internal clocks",
       "summary": "Different cells respond differently, and we don't know what mediates the effect.",
       "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
       "source": "Tech",
       "pubDate": "Fri, 01 Jan 2027 17:01:02 +0000"
+    },
+    {
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "source": "Biz",
+      "pubDate": "Fri, 01 Jan 2027 04:10:27 GMT"
     },
     {
       "title": "J&K avalanche: Army steps up rescue push, deploys Chinook choppers; toll reaches 72",
@@ -62,11 +104,32 @@
       "pubDate": "Sat, 02 Jan 2027 11:43:59 +0530"
     },
     {
+      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "summary": "The US and Israel launched missile and drone strikes on Friday night against Iran.",
+      "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+      "source": "World",
+      "pubDate": "Sat, 02 Jan 2027 06:53:12 GMT"
+    },
+    {
+      "title": "Tribe could have lost some sight in right eye without Christmas operation",
+      "summary": "England batter Asa Tribe reveals he could have lost some sight in his right eye if he had not undergone emergency surgery on Christmas Eve.",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cjzxx150rrpwo?at_medium=RSS&at_campaign=rss",
+      "source": "Cricket",
+      "pubDate": "Thu, 31 Dec 2026 06:23:35 GMT"
+    },
+    {
       "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
       "summary": "Eileen Buckholtz's new book tells the stories of NSA's computing women from the '60s, '70s, and '80s",
       "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
       "source": "Tech",
       "pubDate": "Fri, 01 Jan 2027 16:21:15 +0000"
+    },
+    {
+      "title": "Why has the US banned Chinese cars?",
+      "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+      "source": "Biz",
+      "pubDate": "Thu, 31 Dec 2026 15:16:36 GMT"
     },
     {
       "title": "Kohli on the cusp of history, eyes another Tendulkar record at Eden Gardens",
@@ -76,6 +139,20 @@
       "pubDate": "Sat, 02 Jan 2027 11:47:00 +0530"
     },
     {
+      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+      "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+      "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+      "source": "World",
+      "pubDate": "Fri, 01 Jan 2027 18:18:02 GMT"
+    },
+    {
+      "title": "Heat thrash Hurricanes by eight wickets - Big Bash scorecard",
+      "summary": "Latest scorecard as Brisbane Heat face Hobart Hurricanes in the Big Bash League.",
+      "url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-243267?at_medium=RSS&at_campaign=rss",
+      "source": "Cricket",
+      "pubDate": "Fri, 01 Jan 2027 00:00:00 GMT"
+    },
+    {
       "title": "Disney rings in the new year with full trailer for Ahsoka S2",
       "summary": "\"I had a vision. I saw gods, wars, and the dark side.\"",
       "url": "https://arstechnica.com/culture/2027/01/disney-rings-in-the-new-year-with-full-trailer-for-ahsoka-s2/",
@@ -83,18 +160,11 @@
       "pubDate": "Fri, 01 Jan 2027 14:11:07 +0000"
     },
     {
-      "title": "8 tech firms who had their Green Card sponsorship suspended in 2026",
-      "summary": "The US Department of Labor suspended PERM processing for eight technology companies in October 2026 amid investigations. Microsoft, Adobe, Cognizant, Infosys, TCS, Wipro, HCLTech and Capgemini were included in the suspension announced by authorities. PERM...",
-      "url": "https://timesofindia.indiatimes.com/technology/tech-news/8-technology-companies-who-had-their-green-card-sponsorship-suspended-by-the-us-government-in-2026/articleshow/137241768.cms",
-      "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 12:30:24 +0530"
-    },
-    {
-      "title": "Strange prehistoric squid was the chunkiest of its kind",
-      "summary": "A \"relict branch\" of the squid family tree bulked up in a new environment.",
-      "url": "https://arstechnica.com/science/2027/01/strange-prehistoric-squid-was-the-chonkiest-of-its-kind/",
-      "source": "Tech",
-      "pubDate": "Fri, 01 Jan 2027 13:00:00 +0000"
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "summary": "Company leaders' ill-judged remarks can provoke a backlash which takes time to undo.",
+      "url": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+      "source": "Biz",
+      "pubDate": "Thu, 31 Dec 2026 12:06:55 GMT"
     }
   ],
   "markets": [
@@ -109,8 +179,8 @@
         25270,
         25233.1,
         25231.7,
-        25255.85,
-        25258.6,
+        25255.75,
+        25257.85,
         25261.55,
         25264.05,
         25266.4,
@@ -122,7 +192,7 @@
         25285.15,
         25297.4,
         25305.3,
-        25298.15,
+        25298.65,
         25292.85,
         25301.9,
         25310.1,
