@@ -53,10 +53,10 @@
   var aqiMarkerEl = document.getElementById('aqi-marker');
   var pm25El = document.getElementById('pm25-val');
   var pm10El = document.getElementById('pm10-val');
-  var pSunriseEl = document.getElementById('p-sunrise');
-  var pSunsetEl = document.getElementById('p-sunset');
   var pUvEl = document.getElementById('p-uv');
-  var pMoonEl = document.getElementById('p-moon');
+  var pUvBadgeEl = document.getElementById('p-uv-badge');
+  var pUvTipEl = document.getElementById('p-uv-tip');
+  var pUvMarkerEl = document.getElementById('p-uv-marker');
   var pMarketsGridEl = document.getElementById('p-markets-grid');
   var tickerTrackEl = document.getElementById('ticker-track');
 
@@ -485,13 +485,29 @@
     pm25El.innerHTML = lastWeather.pm25 !== null ? lastWeather.pm25 : '--';
     pm10El.innerHTML = lastWeather.pm10 !== null ? lastWeather.pm10 : '--';
 
-    footerWeatherInfoEl.innerHTML =
-      'UV ' + lastWeather.uvIndex + ' &middot; ' + (lastWeather.moonPhase || '') + ' &middot; ' + (lastWeather.sunrise || '') + ' – ' + (lastWeather.sunset || '');
+    var uvNum = parseFloat(lastWeather.uvIndex);
+    var uvInfo = { label: 'Low', pill: 'good', cls: 'metric-green', tip: 'Low risk — safe outside' };
+    if (!isNaN(uvNum)) {
+      if (uvNum >= 11) uvInfo = { label: 'Extreme', pill: 'very-unhealthy', cls: 'metric-red', tip: 'Avoid midday sun' };
+      else if (uvNum >= 8) uvInfo = { label: 'Very High', pill: 'unhealthy', cls: 'metric-red', tip: 'Extra protection needed' };
+      else if (uvNum >= 6) uvInfo = { label: 'High', pill: 'sensitive', cls: 'metric-orange', tip: 'Sunscreen & shade advised' };
+      else if (uvNum >= 3) uvInfo = { label: 'Moderate', pill: 'moderate', cls: 'metric-amber', tip: 'Wear sunglasses' };
+    }
 
-    if (pSunriseEl) pSunriseEl.innerHTML = lastWeather.sunrise || '--:--';
-    if (pSunsetEl) pSunsetEl.innerHTML = lastWeather.sunset || '--:--';
-    if (pUvEl) pUvEl.innerHTML = lastWeather.uvIndex;
-    if (pMoonEl) pMoonEl.innerHTML = lastWeather.moonPhase || '--';
+    footerWeatherInfoEl.innerHTML = 'UV ' + (isNaN(uvNum) ? '--' : uvNum + ' (' + uvInfo.label + ')');
+
+    if (pUvEl) {
+      pUvEl.innerHTML = isNaN(uvNum) ? '--' : uvNum;
+      pUvEl.className = 'uv-val ' + uvInfo.cls;
+    }
+    if (pUvBadgeEl) {
+      pUvBadgeEl.innerHTML = uvInfo.label;
+      pUvBadgeEl.className = 'aqi-pill ' + uvInfo.pill;
+    }
+    if (pUvTipEl) pUvTipEl.innerHTML = uvInfo.tip;
+    if (pUvMarkerEl && !isNaN(uvNum)) {
+      pUvMarkerEl.style.left = Math.min(96, Math.max(4, Math.round((uvNum / 11) * 100))) + '%';
+    }
   }
 
   function renderPortraitMarkets(items) {

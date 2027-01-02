@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=89">
+  <link rel="stylesheet" href="style.css?v=90">
 </head>
 <body>
   <div class="dashboard">
@@ -92,25 +92,17 @@
           </div>
         </div>
 
-        <!-- Portrait-only Widgets: Sun & Sky + Indian Markets -->
+        <!-- Portrait-only Widgets: UV Index + Indian Markets -->
         <div class="card portrait-only-card" id="portrait-sun-card">
-          <div class="p-sun-grid clearfix">
-            <div class="p-sun-col">
-              <div class="tile-label">SUNRISE</div>
-              <div class="p-sun-val" id="p-sunrise">--:--</div>
+          <div class="uv-header clearfix">
+            <div class="uv-left">
+              <div class="tile-label">UV INDEX <span class="aqi-pill" id="p-uv-badge">--</span></div>
+              <div class="uv-tip" id="p-uv-tip">Checking UV...</div>
             </div>
-            <div class="p-sun-col">
-              <div class="tile-label">SUNSET</div>
-              <div class="p-sun-val" id="p-sunset">--:--</div>
-            </div>
-            <div class="p-sun-col">
-              <div class="tile-label">UV INDEX</div>
-              <div class="p-sun-val" id="p-uv">--</div>
-            </div>
-            <div class="p-sun-col p-col-last">
-              <div class="tile-label">MOON</div>
-              <div class="p-sun-val" id="p-moon">--</div>
-            </div>
+            <div class="uv-val metric-green" id="p-uv">--</div>
+          </div>
+          <div class="aqi-spectrum uv-spectrum">
+            <div class="aqi-marker" id="p-uv-marker" style="left: 10%;"></div>
           </div>
         </div>
 
@@ -289,6 +281,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=89"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <script src="app.js?v=90"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>
