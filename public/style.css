@@ -988,3 +988,305 @@ body.theme-light .btn-sync-primary {
   background-color: #0284c7;
   color: #ffffff;
 }
+
+/* Task Age Indicators (12-24h Amber, >24h Red) */
+.todo-item.todo-amber {
+  border-left: 3px solid #fbbf24;
+  padding-left: 8px;
+}
+.todo-item.todo-amber .todo-text {
+  color: #fbbf24;
+}
+.todo-item.todo-amber .todo-time {
+  color: #fcd34d;
+}
+.todo-item.todo-red {
+  border-left: 3px solid #f87171;
+  padding-left: 8px;
+}
+.todo-item.todo-red .todo-text {
+  color: #f87171;
+}
+.todo-item.todo-red .todo-time {
+  color: #fca5a5;
+}
+.todo-age-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.todo-item.todo-amber .todo-age-tag {
+  background-color: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+.todo-item.todo-red .todo-age-tag {
+  background-color: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+body.theme-light .todo-item.todo-amber .todo-text,
+body.theme-light .todo-item.todo-amber .todo-time { color: #b45309; }
+body.theme-light .todo-item.todo-red .todo-text,
+body.theme-light .todo-item.todo-red .todo-time { color: #b91c1c; }
+
+/* Active Timer/Alarm Pill in Clock Card */
+.active-ta-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  background-color: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  cursor: pointer;
+}
+body.theme-light .active-ta-pill {
+  background-color: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0369a1;
+}
+
+/* Modals (Reminders, Timer & Alarm, Ringing) */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(9, 14, 24, 0.78);
+  z-index: 900;
+  padding: 36px 16px;
+  overflow-y: auto;
+}
+.modal-card {
+  max-width: 460px;
+  margin: 0 auto;
+  background-color: #182334;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  color: #f8fafc;
+}
+.modal-header {
+  margin-bottom: 10px;
+}
+.modal-title {
+  float: left;
+  font-size: 17px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+.modal-title-red {
+  color: #f87171;
+}
+.modal-close {
+  float: right;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 22px;
+  line-height: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.modal-sub {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+.reminder-list {
+  list-style: none;
+  margin: 0 0 14px 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.reminder-item {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background-color: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+.reminder-text {
+  font-size: 13px;
+  color: #fecaca;
+  font-weight: bold;
+}
+.reminder-age {
+  font-size: 11px;
+  color: #f87171;
+  margin-top: 2px;
+}
+.reminder-done-btn {
+  float: right;
+  margin-top: 2px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+.modal-actions {
+  margin-top: 10px;
+  text-align: right;
+}
+.modal-actions .btn-sync {
+  margin-left: 8px;
+}
+
+/* Timer & Alarm Modal Controls */
+.ta-section {
+  margin-bottom: 12px;
+}
+.ta-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 12px 0;
+}
+.ta-presets .btn-sync {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+.ta-min-input {
+  width: 64px;
+  display: inline-block;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+.ta-active-row {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+.ta-live-time {
+  font-size: 24px;
+  font-weight: bold;
+  color: #7dd3fc;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.ta-select {
+  width: 64px;
+  display: inline-block;
+}
+.ta-colon {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 4px;
+  color: #cbd5e1;
+}
+.ta-label-input {
+  width: 170px;
+  display: inline-block;
+  margin: 0 6px;
+}
+.ta-alarms-list {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+.ta-alarm-item {
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ta-alarm-time {
+  font-size: 15px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+.ta-alarm-label {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-left: 8px;
+}
+.ta-alarm-actions {
+  float: right;
+}
+.ta-alarm-actions .btn-sync {
+  padding: 3px 8px;
+  font-size: 11px;
+  margin-left: 6px;
+}
+.ta-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ta-hint {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 26px;
+}
+
+/* Ringing Alert */
+.ringing-backdrop {
+  z-index: 999;
+  background-color: rgba(127, 29, 29, 0.84);
+}
+.ringing-card {
+  text-align: center;
+  border-color: #f87171;
+  padding: 26px 22px;
+}
+.ringing-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  background-color: rgba(248, 113, 113, 0.25);
+  color: #fecaca;
+  margin-bottom: 10px;
+}
+.ringing-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.ringing-sub {
+  font-size: 15px;
+  color: #fecaca;
+  margin-bottom: 18px;
+}
+.btn-ring-stop {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 8px 20px;
+}
+
+body.theme-light .modal-card {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+body.theme-light .modal-title,
+body.theme-light .ta-alarm-time { color: #0f172a; }
+body.theme-light .modal-sub,
+body.theme-light .ta-hint,
+body.theme-light .ta-alarm-label { color: #475569; }
+body.theme-light .ta-live-time { color: #0284c7; }
+body.theme-light .ta-alarm-item {
+  background-color: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body.theme-light .ringing-card {
+  background-color: #7f1d1d;
+  color: #ffffff;
+}
+body.theme-light .ringing-title { color: #ffffff; }

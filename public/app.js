@@ -778,6 +778,18 @@
     return dayName + ' ' + d.getDate() + ' ' + monName + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
+  function getTaskAgeInfo(id) {
+    if (!id || id < 1000000000000) return null;
+    var ageMs = Date.now() - id;
+    if (ageMs < 12 * 3600000) return null;
+    var hrs = Math.floor(ageMs / 3600000);
+    var label = hrs >= 48 ? Math.floor(hrs / 24) + 'd' : hrs + 'h';
+    if (ageMs >= 24 * 3600000) {
+      return { level: 'red', label: label + ' old' };
+    }
+    return { level: 'amber', label: label + ' old' };
+  }
+
   function renderNotes() {
     var total = notes.length;
     var doneCount = 0;
@@ -793,8 +805,9 @@
     for (var k = 0; k < total; k++) {
       (function (idx) {
         var note = notes[idx];
+        var ageInfo = !note.done ? getTaskAgeInfo(note.id) : null;
         var li = document.createElement('li');
-        li.className = 'todo-item' + (note.done ? ' done' : '');
+        li.className = 'todo-item' + (note.done ? ' done' : '') + (ageInfo ? ' todo-' + ageInfo.level : '');
 
         var check = document.createElement('div');
         check.className = 'todo-check';
@@ -820,10 +833,18 @@
         body.appendChild(span);
 
         var timeStr = formatTaskTime(note.id);
-        if (timeStr) {
+        if (timeStr || ageInfo) {
           var timeEl = document.createElement('div');
           timeEl.className = 'todo-time';
-          timeEl.appendChild(document.createTextNode(timeStr));
+          if (timeStr) {
+            timeEl.appendChild(document.createTextNode(timeStr));
+          }
+          if (ageInfo) {
+            var ageTag = document.createElement('span');
+            ageTag.className = 'todo-age-tag';
+            ageTag.appendChild(document.createTextNode(ageInfo.label));
+            timeEl.appendChild(ageTag);
+          }
           body.appendChild(timeEl);
         }
 
@@ -1004,4 +1025,446 @@
       loadNotes();
     }
   }, 8000);
+
+  // --- Overdue (>24h) Task Reminders (4h Snooze) ---
+  var reminderModalEl = document.getElementById('reminder-modal');
+  var reminderListEl = document.getElementById('reminder-list');
+  var reminderCloseBtn = document.getElementById('reminder-close-btn');
+  var reminderSnoozeBtn = document.getElementById('reminder-snooze-btn');
+  var reminderDismissBtn = document.getElementById('reminder-dismiss-btn');
+
+  function getOverdueTasks() {
+    var list = [];
+    var now = Date.now();
+    for (var i = 0; i < notes.length; i++) {
+      var n = notes[i];
+      if (!n.done && n.id && n.id > 1000000000000 && (now - n.id) >= 24 * 3600000) {
+        list.push({ idx: i, note: n, hrs: Math.floor((now - n.id) / 3600000) });
+      }
+    }
+    return list;
+  }
+
+  function snoozeReminders4h() {
+    safeSetStorage('dash_reminder_snooze_until', String(Date.now() + 4 * 3600000));
+    if (reminderModalEl) reminderModalEl.className = 'modal-backdrop hidden';
+  }
+
+  function checkOverdueReminders(force) {
+    if (!reminderModalEl || !reminderListEl) return;
+    var overdue = getOverdueTasks();
+    if (overdue.length === 0) {
+      reminderModalEl.className = 'modal-backdrop hidden';
+      return;
+    }
+    if (!force) {
+      var snoozeUntil = parseInt(safeGetStorage('dash_reminder_snooze_until') || '0', 10);
+      if (snoozeUntil && Date.now() < snoozeUntil) return;
+    }
+    reminderListEl.innerHTML = '';
+    for (var i = 0; i < overdue.length; i++) {
+      (function (item) {
+        var li = document.createElement('li');
+        li.className = 'reminder-item clearfix';
+
+        var doneBtn = document.createElement('button');
+        doneBtn.type = 'button';
+        doneBtn.className = 'btn-sync reminder-done-btn';
+        doneBtn.innerHTML = 'Done';
+        doneBtn.onclick = function () {
+          if (notes[item.idx]) {
+            notes[item.idx].done = true;
+            renderNotes();
+            saveNotes();
+          }
+          checkOverdueReminders(true);
+        };
+
+        var txt = document.createElement('div');
+        txt.className = 'reminder-text';
+        txt.appendChild(document.createTextNode(item.note.text));
+
+        var age = document.createElement('div');
+        age.className = 'reminder-age';
+        var ageStr = item.hrs >= 48 ? Math.floor(item.hrs / 24) + ' days pending' : item.hrs + ' hours pending';
+        age.appendChild(document.createTextNode(ageStr));
+
+        li.appendChild(doneBtn);
+        li.appendChild(txt);
+        li.appendChild(age);
+        reminderListEl.appendChild(li);
+      })(overdue[i]);
+    }
+    reminderModalEl.className = 'modal-backdrop';
+  }
+
+  if (reminderCloseBtn) reminderCloseBtn.onclick = snoozeReminders4h;
+  if (reminderSnoozeBtn) reminderSnoozeBtn.onclick = snoozeReminders4h;
+  if (reminderDismissBtn) reminderDismissBtn.onclick = snoozeReminders4h;
+
+  setTimeout(function () { checkOverdueReminders(false); }, 3500);
+  setInterval(function () { checkOverdueReminders(false); }, 15 * 60 * 1000);
+
+  // --- Timers & Alarms + WebAudio Chime ---
+  var timerAlarmBtn = document.getElementById('timer-alarm-btn');
+  var activeTaPillEl = document.getElementById('active-ta-pill');
+  var taModalEl = document.getElementById('timer-alarm-modal');
+  var taCloseBtn = document.getElementById('ta-close-btn');
+  var timerMinInput = document.getElementById('timer-min-input');
+  var timerStartBtn = document.getElementById('timer-start-btn');
+  var timerActiveRowEl = document.getElementById('timer-active-row');
+  var timerLiveTimeEl = document.getElementById('timer-live-time');
+  var timerPauseBtn = document.getElementById('timer-pause-btn');
+  var timerResetBtn = document.getElementById('timer-reset-btn');
+  var alarmHourEl = document.getElementById('alarm-hour');
+  var alarmMinEl = document.getElementById('alarm-min');
+  var alarmLabelInput = document.getElementById('alarm-label-input');
+  var alarmAddBtn = document.getElementById('alarm-add-btn');
+  var alarmsListEl = document.getElementById('alarms-list');
+  var taTestSoundBtn = document.getElementById('ta-test-sound-btn');
+
+  var ringingModalEl = document.getElementById('ringing-modal');
+  var ringingBadgeEl = document.getElementById('ringing-badge');
+  var ringingTitleEl = document.getElementById('ringing-title');
+  var ringingSubEl = document.getElementById('ringing-sub');
+  var ringingStopBtn = document.getElementById('ringing-stop-btn');
+  var ringingSnoozeBtn = document.getElementById('ringing-snooze-btn');
+
+  var audioCtx = null;
+  var ringInterval = null;
+
+  function unlockAudio() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) {
+        audioCtx.resume();
+      }
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      gain.gain.value = 0.001;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(0);
+      osc.stop(audioCtx.currentTime + 0.02);
+    } catch (e) {}
+  }
+
+  function playChimeOnce() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) {
+        audioCtx.resume();
+      }
+      var now = audioCtx.currentTime;
+      var notesHz = [880, 1174.66];
+      for (var i = 0; i < notesHz.length; i++) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notesHz[i];
+        gain.gain.setValueAtTime(0.001, now + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.28, now + i * 0.18 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.18);
+        osc.stop(now + i * 0.18 + 0.38);
+      }
+    } catch (e) {}
+  }
+
+  function stopRinging() {
+    if (ringInterval) {
+      clearInterval(ringInterval);
+      ringInterval = null;
+    }
+    if (ringingModalEl) ringingModalEl.className = 'modal-backdrop ringing-backdrop hidden';
+  }
+
+  function startRinging(badge, title, sub) {
+    stopRinging();
+    if (ringingBadgeEl) ringingBadgeEl.innerHTML = badge;
+    if (ringingTitleEl) ringingTitleEl.innerHTML = title;
+    if (ringingSubEl) ringingSubEl.innerHTML = sub;
+    if (ringingModalEl) ringingModalEl.className = 'modal-backdrop ringing-backdrop';
+    playChimeOnce();
+    ringInterval = setInterval(playChimeOnce, 2400);
+  }
+
+  var timerState = { running: false, endTs: 0, remainingMs: 0 };
+  try {
+    var savedTimer = safeGetStorage('dash_timer_state');
+    if (savedTimer) timerState = JSON.parse(savedTimer);
+  } catch (e) {}
+
+  function saveTimerState() {
+    safeSetStorage('dash_timer_state', JSON.stringify(timerState));
+  }
+
+  var alarms = [];
+  try {
+    var savedAlarms = safeGetStorage('dash_alarms');
+    if (savedAlarms) alarms = JSON.parse(savedAlarms);
+  } catch (e) {}
+
+  function saveAlarms() {
+    safeSetStorage('dash_alarms', JSON.stringify(alarms));
+  }
+
+  function formatCountdown(ms) {
+    if (ms < 0) ms = 0;
+    var totalSec = Math.ceil(ms / 1000);
+    var hrs = Math.floor(totalSec / 3600);
+    var mins = Math.floor((totalSec % 3600) / 60);
+    var secs = totalSec % 60;
+    if (hrs > 0) return pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs);
+    return pad2(mins) + ':' + pad2(secs);
+  }
+
+  function getNextEnabledAlarm() {
+    for (var i = 0; i < alarms.length; i++) {
+      if (alarms[i].enabled) return alarms[i];
+    }
+    return null;
+  }
+
+  function updateTaUi() {
+    var remMs = timerState.running ? (timerState.endTs - Date.now()) : timerState.remainingMs;
+    var hasTimer = timerState.running || timerState.remainingMs > 0;
+    if (timerActiveRowEl && timerLiveTimeEl && timerPauseBtn) {
+      if (hasTimer) {
+        timerActiveRowEl.className = 'ta-active-row clearfix';
+        timerLiveTimeEl.innerHTML = formatCountdown(remMs);
+        timerPauseBtn.innerHTML = timerState.running ? 'Pause' : 'Resume';
+      } else {
+        timerActiveRowEl.className = 'ta-active-row hidden clearfix';
+      }
+    }
+
+    var parts = [];
+    if (hasTimer) {
+      parts.push('Timer ' + formatCountdown(remMs) + (timerState.running ? '' : ' (Paused)'));
+    }
+    var nextAl = getNextEnabledAlarm();
+    if (nextAl) {
+      parts.push('Alarm ' + pad2(nextAl.hour) + ':' + pad2(nextAl.min));
+    }
+    if (activeTaPillEl) {
+      if (parts.length > 0) {
+        activeTaPillEl.innerHTML = parts.join(' &middot; ');
+        activeTaPillEl.className = 'active-ta-pill';
+      } else {
+        activeTaPillEl.className = 'active-ta-pill hidden';
+      }
+    }
+  }
+
+  function renderAlarmsList() {
+    if (!alarmsListEl) return;
+    alarmsListEl.innerHTML = '';
+    for (var i = 0; i < alarms.length; i++) {
+      (function (idx) {
+        var al = alarms[idx];
+        var li = document.createElement('li');
+        li.className = 'ta-alarm-item clearfix';
+
+        var actions = document.createElement('div');
+        actions.className = 'ta-alarm-actions';
+
+        var toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn-sync' + (al.enabled ? ' btn-sync-primary' : '');
+        toggleBtn.innerHTML = al.enabled ? 'On' : 'Off';
+        toggleBtn.onclick = function () {
+          unlockAudio();
+          alarms[idx].enabled = !alarms[idx].enabled;
+          saveAlarms();
+          renderAlarmsList();
+          updateTaUi();
+        };
+
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-sync';
+        delBtn.innerHTML = 'Del';
+        delBtn.onclick = function () {
+          alarms.splice(idx, 1);
+          saveAlarms();
+          renderAlarmsList();
+          updateTaUi();
+        };
+
+        actions.appendChild(toggleBtn);
+        actions.appendChild(delBtn);
+
+        var timeSpan = document.createElement('span');
+        timeSpan.className = 'ta-alarm-time';
+        timeSpan.innerHTML = pad2(al.hour) + ':' + pad2(al.min);
+
+        li.appendChild(actions);
+        li.appendChild(timeSpan);
+        if (al.label) {
+          var lblSpan = document.createElement('span');
+          lblSpan.className = 'ta-alarm-label';
+          lblSpan.appendChild(document.createTextNode(al.label));
+          li.appendChild(lblSpan);
+        }
+        alarmsListEl.appendChild(li);
+      })(i);
+    }
+  }
+
+  function startCountdownMinutes(mins) {
+    if (!mins || mins <= 0) return;
+    unlockAudio();
+    timerState = {
+      running: true,
+      endTs: Date.now() + Math.round(mins * 60000),
+      remainingMs: Math.round(mins * 60000)
+    };
+    saveTimerState();
+    updateTaUi();
+  }
+
+  if (alarmHourEl && alarmMinEl) {
+    var nowInit = new Date();
+    for (var h = 0; h < 24; h++) {
+      var optH = document.createElement('option');
+      optH.value = h;
+      optH.innerHTML = pad2(h);
+      if (h === nowInit.getHours()) optH.selected = true;
+      alarmHourEl.appendChild(optH);
+    }
+    for (var m = 0; m < 60; m++) {
+      var optM = document.createElement('option');
+      optM.value = m;
+      optM.innerHTML = pad2(m);
+      if (m === (nowInit.getMinutes() + 1) % 60) optM.selected = true;
+      alarmMinEl.appendChild(optM);
+    }
+  }
+
+  function openTaModal() {
+    unlockAudio();
+    renderAlarmsList();
+    updateTaUi();
+    if (taModalEl) taModalEl.className = 'modal-backdrop';
+  }
+
+  if (timerAlarmBtn) timerAlarmBtn.onclick = openTaModal;
+  if (activeTaPillEl) activeTaPillEl.onclick = openTaModal;
+  if (taCloseBtn) {
+    taCloseBtn.onclick = function () {
+      if (taModalEl) taModalEl.className = 'modal-backdrop hidden';
+    };
+  }
+
+  var presetBtns = document.querySelectorAll('.ta-preset-btn');
+  for (var pIdx = 0; pIdx < presetBtns.length; pIdx++) {
+    (function (btn) {
+      btn.onclick = function () {
+        var mins = parseInt(btn.getAttribute('data-min'), 10);
+        startCountdownMinutes(mins);
+      };
+    })(presetBtns[pIdx]);
+  }
+
+  if (timerStartBtn) {
+    timerStartBtn.onclick = function () {
+      var mins = parseFloat(timerMinInput ? timerMinInput.value : '0');
+      if (mins > 0) {
+        startCountdownMinutes(mins);
+        if (timerMinInput) timerMinInput.value = '';
+      }
+    };
+  }
+
+  if (timerPauseBtn) {
+    timerPauseBtn.onclick = function () {
+      unlockAudio();
+      if (timerState.running) {
+        timerState.remainingMs = Math.max(0, timerState.endTs - Date.now());
+        timerState.running = false;
+      } else if (timerState.remainingMs > 0) {
+        timerState.endTs = Date.now() + timerState.remainingMs;
+        timerState.running = true;
+      }
+      saveTimerState();
+      updateTaUi();
+    };
+  }
+
+  if (timerResetBtn) {
+    timerResetBtn.onclick = function () {
+      timerState = { running: false, endTs: 0, remainingMs: 0 };
+      saveTimerState();
+      updateTaUi();
+    };
+  }
+
+  if (alarmAddBtn) {
+    alarmAddBtn.onclick = function () {
+      unlockAudio();
+      var hh = parseInt(alarmHourEl.value, 10);
+      var mm = parseInt(alarmMinEl.value, 10);
+      var lbl = alarmLabelInput ? alarmLabelInput.value.replace(/^\s+|\s+$/g, '') : '';
+      alarms.push({
+        id: Date.now(),
+        hour: hh,
+        min: mm,
+        label: lbl,
+        enabled: true,
+        lastTriggeredKey: ''
+      });
+      if (alarmLabelInput) alarmLabelInput.value = '';
+      saveAlarms();
+      renderAlarmsList();
+      updateTaUi();
+    };
+  }
+
+  if (taTestSoundBtn) {
+    taTestSoundBtn.onclick = function () {
+      unlockAudio();
+      playChimeOnce();
+    };
+  }
+
+  if (ringingStopBtn) ringingStopBtn.onclick = stopRinging;
+  if (ringingSnoozeBtn) {
+    ringingSnoozeBtn.onclick = function () {
+      stopRinging();
+      startCountdownMinutes(5);
+    };
+  }
+
+  renderAlarmsList();
+  updateTaUi();
+
+  setInterval(function () {
+    var nowMs = Date.now();
+    if (timerState.running && timerState.endTs <= nowMs) {
+      timerState = { running: false, endTs: 0, remainingMs: 0 };
+      saveTimerState();
+      startRinging('TIMER', "Timer Complete!", 'Countdown finished');
+    }
+
+    var dNow = new Date();
+    var minKey = dNow.getFullYear() + '-' + pad2(dNow.getMonth() + 1) + '-' + pad2(dNow.getDate()) + ' ' + pad2(dNow.getHours()) + ':' + pad2(dNow.getMinutes());
+    var changedAlarms = false;
+    for (var i = 0; i < alarms.length; i++) {
+      var al = alarms[i];
+      if (al.enabled && al.hour === dNow.getHours() && al.min === dNow.getMinutes() && al.lastTriggeredKey !== minKey) {
+        al.lastTriggeredKey = minKey;
+        changedAlarms = true;
+        startRinging('ALARM', al.label || 'Alarm', pad2(al.hour) + ':' + pad2(al.min));
+      }
+    }
+    if (changedAlarms) saveAlarms();
+    updateTaUi();
+  }, 1000);
 })();

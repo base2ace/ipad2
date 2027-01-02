@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=70">
+  <link rel="stylesheet" href="style.css?v=71">
 </head>
 <body>
   <div class="dashboard">
@@ -36,7 +36,9 @@
             <div class="hero-time">
               <div class="clearfix" style="margin-bottom: 2px;">
                 <button class="pill-mini" id="clock-mode-btn" type="button">Analog</button>
+                <button class="pill-mini" id="timer-alarm-btn" type="button" style="margin-left:6px;">Timer / Alarm</button>
               </div>
+              <div class="active-ta-pill hidden" id="active-ta-pill"></div>
               <div id="digital-clock-view">
                 <div class="clock-time" id="clock-time">--:--</div>
                 <div class="clock-date" id="clock-date">Loading...</div>
@@ -177,6 +179,80 @@
     </div>
   </div>
 
-  <script src="app.js?v=70"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <!-- Overdue Task Reminder Modal -->
+  <div class="modal-backdrop hidden" id="reminder-modal">
+    <div class="modal-card">
+      <div class="modal-header clearfix">
+        <div class="modal-title modal-title-red">Pending Tasks Over 24 Hours</div>
+        <button class="modal-close" id="reminder-close-btn" type="button">&times;</button>
+      </div>
+      <div class="modal-sub">These tasks have been pending for more than 24 hours:</div>
+      <ul class="reminder-list" id="reminder-list"></ul>
+      <div class="modal-actions clearfix">
+        <button class="btn-sync btn-sync-primary" id="reminder-snooze-btn" type="button">Snooze 4h</button>
+        <button class="btn-sync" id="reminder-dismiss-btn" type="button">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timer & Alarm Modal -->
+  <div class="modal-backdrop hidden" id="timer-alarm-modal">
+    <div class="modal-card">
+      <div class="modal-header clearfix">
+        <div class="modal-title">Timer &amp; Alarm</div>
+        <button class="modal-close" id="ta-close-btn" type="button">&times;</button>
+      </div>
+
+      <div class="ta-section">
+        <div class="eyebrow" style="margin-bottom:8px;">COUNTDOWN TIMER</div>
+        <div class="ta-presets clearfix">
+          <button class="btn-sync ta-preset-btn" data-min="5" type="button">5m</button>
+          <button class="btn-sync ta-preset-btn" data-min="10" type="button">10m</button>
+          <button class="btn-sync ta-preset-btn" data-min="25" type="button">25m</button>
+          <input class="sync-input ta-min-input" id="timer-min-input" type="number" min="1" max="300" placeholder="Min" />
+          <button class="btn-sync btn-sync-primary" id="timer-start-btn" type="button">Start</button>
+        </div>
+        <div class="ta-active-row hidden clearfix" id="timer-active-row">
+          <span class="ta-live-time" id="timer-live-time">00:00</span>
+          <button class="btn-sync" id="timer-pause-btn" type="button">Pause</button>
+          <button class="btn-sync" id="timer-reset-btn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="ta-divider"></div>
+
+      <div class="ta-section">
+        <div class="eyebrow" style="margin-bottom:8px;">ALARMS</div>
+        <div class="ta-alarm-form clearfix">
+          <select class="sync-input ta-select" id="alarm-hour"></select>
+          <span class="ta-colon">:</span>
+          <select class="sync-input ta-select" id="alarm-min"></select>
+          <input class="sync-input ta-label-input" id="alarm-label-input" type="text" placeholder="Label (optional)" maxlength="28" />
+          <button class="btn-sync btn-sync-primary" id="alarm-add-btn" type="button">Set</button>
+        </div>
+        <ul class="ta-alarms-list" id="alarms-list"></ul>
+      </div>
+
+      <div class="ta-footer clearfix">
+        <span class="ta-hint">Keep CoreHUD open for sound alerts.</span>
+        <button class="btn-sync" id="ta-test-sound-btn" type="button" style="float:right;">Test Sound</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ringing Overlay -->
+  <div class="modal-backdrop ringing-backdrop hidden" id="ringing-modal">
+    <div class="modal-card ringing-card">
+      <div class="ringing-badge" id="ringing-badge">ALERT</div>
+      <div class="ringing-title" id="ringing-title">Time's Up!</div>
+      <div class="ringing-sub" id="ringing-sub">--:--</div>
+      <div class="modal-actions clearfix" style="text-align:center;">
+        <button class="btn-sync btn-ring-stop" id="ringing-stop-btn" type="button">Stop</button>
+        <button class="btn-sync" id="ringing-snooze-btn" type="button">Snooze 5m</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=71"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>
