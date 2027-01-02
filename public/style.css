@@ -721,8 +721,8 @@ body.theme-light .todo-age-bar {
 .ticker-track {
   display: inline-block;
   white-space: nowrap;
-  -webkit-animation: tickerScroll 320s linear infinite;
-  animation: tickerScroll 320s linear infinite;
+  -webkit-animation: tickerScroll 400s linear infinite;
+  animation: tickerScroll 400s linear infinite;
 }
 
 .ticker-tag {
