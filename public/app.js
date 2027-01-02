@@ -140,7 +140,7 @@
   function renderCalendarModal() {
     if (!calTbodyEl || !calModalTitleEl) return;
     calModalTitleEl.innerHTML = MONTHS[calViewMonth] + ' ' + calViewYear;
-    var firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+    var firstDay = (new Date(calViewYear, calViewMonth, 1).getDay() + 6) % 7;
     var daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
     var today = new Date();
     var isCurrentMonth = (today.getFullYear() === calViewYear && today.getMonth() === calViewMonth);
@@ -149,8 +149,8 @@
     if (tableEl) {
       var ths = tableEl.getElementsByTagName('th');
       if (ths.length === 7) {
-        ths[0].className = 'cal-sun';
-        ths[6].className = 'cal-sat';
+        ths[5].className = 'cal-sat';
+        ths[6].className = 'cal-sun';
       }
     }
 
@@ -167,8 +167,8 @@
           var hol = getHolidayName(calViewYear, calViewMonth, day);
           if (hol) monthHolidays.push({ day: day, name: hol });
           var classes = [];
-          if (col === 0) classes.push('cal-sun');
-          else if (col === 6) classes.push('cal-sat');
+          if (col === 5) classes.push('cal-sat');
+          else if (col === 6) classes.push('cal-sun');
           if (hol) classes.push('cal-holiday');
           if (isCurrentMonth && day === today.getDate()) classes.push('cal-today');
           var clsAttr = classes.length ? ' class="' + classes.join(' ') + '"' : '';
