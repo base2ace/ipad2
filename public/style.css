@@ -1018,10 +1018,6 @@ body.theme-light .btn-sync-primary {
 }
 
 /* Task Age Indicators (12-24h Amber, >24h Red) */
-.todo-item.todo-amber {
-  border-left: 3px solid #fbbf24;
-  padding-left: 8px;
-}
 .todo-item.todo-amber .todo-text {
   color: #fbbf24;
 }
