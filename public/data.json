@@ -1,44 +1,44 @@
 {
-  "updatedAt": "2027-01-02T11:37:12.770Z",
+  "updatedAt": "2027-01-02T14:45:48.067Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 30,
-    "tempF": 86,
-    "feelsLikeC": 29,
-    "feelsLikeF": 83,
+    "tempC": 26,
+    "tempF": 79,
+    "feelsLikeC": 26,
+    "feelsLikeF": 78,
     "highC": 30,
     "lowC": 18,
     "highF": 86,
     "lowF": 65,
-    "humidity": 33,
-    "windKmph": 10,
-    "windDir": "ESE",
-    "uvIndex": 1.2,
+    "humidity": 42,
+    "windKmph": 7,
+    "windDir": "E",
+    "uvIndex": 0,
     "rainChance": 5,
-    "condition": "Sunny",
+    "condition": "Clear ",
     "sunrise": "07:08 AM",
     "sunset": "06:10 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 60,
+    "aqi": 71,
     "aqiLabel": "Satisfactory",
     "aqiLevel": "moderate",
-    "pm25": 35.6,
-    "pm10": 37.3
+    "pm25": 42,
+    "pm10": 43.5
   },
   "news": [
     {
-      "title": "Former foreign secretary Vikram Misri appointed additional national security advisor",
-      "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/former-foreign-secretary-vikram-misri-appointed-additional-national-security-advisor/articleshow/137245556.cms",
+      "title": "Meerut horror: 3-year-old girl sexually assaulted, killed inside university classroom",
+      "summary": "A three-year-old girl was allegedly assaulted and killed in an examination room at CCSU in Meerut. Police said the accused lured her with snacks, took her upstairs and fled after she became unresponsive. Her family found her, and doctors declared her dead...",
+      "url": "https://timesofindia.indiatimes.com/city/meerut/biscuits-lure-unanswered-cries-3-year-old-raped-murdered-inside-meerut-university-exam-underway-next-door-students-protest/articleshow/137250541.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 15:50:05 +0530"
+      "pubDate": "Sat, 02 Jan 2027 19:34:26 +0530"
     },
     {
-      "title": "What we know about US and Israel's latest strikes on Iran",
-      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
-      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "title": "Jeremy Bowen: Successful wars have clear strategic objectives - this one hasn't",
+      "summary": "The United States and Israel have reignited their war against Iran. But what is the objective of this conflict?",
+      "url": "https://www.bbc.co.uk/news/articles/c5399x2vlkvwo?at_medium=RSS&at_campaign=rss",
       "source": "World",
-      "pubDate": "Sat, 02 Jan 2027 11:13:58 GMT"
+      "pubDate": "Sat, 02 Jan 2027 13:33:15 GMT"
     },
     {
       "title": "The sidearm men - meet England's secret weapons",
@@ -55,25 +55,25 @@
       "pubDate": "Fri, 01 Jan 2027 19:01:50 +0000"
     },
     {
-      "title": "Energy bills rise for millions as price cap jumps by 26%",
-      "summary": "Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.",
-      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+      "title": "Middle East conflict could tip world closer to recession, economist warns",
+      "summary": "Higher energy costs and mortgage rates are \"almost inevitable\" if the latest escalation between the US, Israel, and Iran continues, Mohamed El-Erian says.",
+      "url": "https://www.bbc.co.uk/news/articles/cmwyywkxe011o?at_medium=RSS&at_campaign=rss",
       "source": "Biz",
-      "pubDate": "Fri, 01 Jan 2027 10:43:50 GMT"
+      "pubDate": "Sat, 02 Jan 2027 10:51:56 GMT"
     },
     {
-      "title": "6 killed after gunfire in Hasina's home district; Awami League calls for shutdown",
+      "title": "9 killed after gunfire in Hasina's home district; Awami League calls for shutdown",
       "summary": "Tap headline to read full story.",
       "url": "https://timesofindia.indiatimes.com/world/south-asia/6-killed-after-gunfire-in-hasinas-home-district-awami-league-calls-for-shutdown/articleshow/137246605.cms",
       "source": "India",
       "pubDate": "Sat, 02 Jan 2027 16:48:30 +0530"
     },
     {
-      "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
-      "summary": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
-      "url": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
       "source": "World",
-      "pubDate": "Sat, 02 Jan 2027 03:28:53 GMT"
+      "pubDate": "Sat, 02 Jan 2027 14:05:09 GMT"
     },
     {
       "title": "Scorchers skittled for 72 in thrashing by Thunder - Big Bash scorecard",
@@ -90,25 +90,25 @@
       "pubDate": "Fri, 01 Jan 2027 17:01:02 +0000"
     },
     {
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "title": "How Pepsi lost its fizz in the soda wars",
+      "summary": "The brand faces the loss of major contracts, a shift in consumer habits and household cost of living pressures.",
+      "url": "https://www.bbc.co.uk/news/articles/cwzr5gk76vj6o?at_medium=RSS&at_campaign=rss",
       "source": "Biz",
-      "pubDate": "Fri, 01 Jan 2027 04:10:27 GMT"
+      "pubDate": "Sat, 02 Jan 2027 01:07:52 GMT"
     },
     {
-      "title": "Watch: Russian couple hangs from moving Mumbai local train buffers 'for fun'; detained",
-      "summary": "Two Russian nationals were detained after performing stunts while hanging from a Western Railway train, police said. Train manager MA Sheikh alerted authorities, and RPF personnel apprehended the couple at Dadar station. They faced action under railway and...",
-      "url": "https://timesofindia.indiatimes.com/city/mumbai/watch-russian-couple-hangs-from-moving-mumbai-local-train-buffers-for-fun-rpf-detains-both-at-dadar-station/articleshow/137244969.cms",
+      "title": "Bihar reverses order to fill women's quota vacancies with men, retains 35% reservation",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/india/bihar-reverses-order-to-fill-womens-quota-vacancies-with-men-retains-35-reservation/articleshow/137247738.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 15:22:15 +0530"
+      "pubDate": "Sat, 02 Jan 2027 19:43:44 +0530"
     },
     {
-      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
-      "summary": "The US and Israel launched missile and drone strikes on Friday night against Iran.",
-      "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+      "title": "What is the 'Mother of All Bombs' and how powerful is this US weapon?",
+      "summary": "The US says it has struck Iran's Farsi island using a bomb thought to be one of the most powerful non-nuclear weapons in its arsenal.",
+      "url": "https://www.bbc.co.uk/news/articles/cx7vv79ge32yo?at_medium=RSS&at_campaign=rss",
       "source": "World",
-      "pubDate": "Sat, 02 Jan 2027 06:53:12 GMT"
+      "pubDate": "Sat, 02 Jan 2027 14:34:29 GMT"
     },
     {
       "title": "Patterson-White can handle decider - Atkinson",
@@ -125,21 +125,21 @@
       "pubDate": "Fri, 01 Jan 2027 16:21:15 +0000"
     },
     {
-      "title": "Why has the US banned Chinese cars?",
-      "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
-      "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+      "title": "Energy bills rise for millions as price cap jumps by 26%",
+      "summary": "Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
       "source": "Biz",
-      "pubDate": "Thu, 31 Dec 2026 15:16:36 GMT"
+      "pubDate": "Fri, 01 Jan 2027 10:43:50 GMT"
     },
     {
-      "title": "Congress sets up national task force on delimitation, Ajay Maken to convene panel",
+      "title": "‘Holiday in Goa, not abroad’: Fadnavis takes a dig at Rahul Gandhi",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/india/congress-sets-up-national-task-force-on-delimitation-ajay-maken-to-convene-panel/articleshow/137246979.cms",
+      "url": "https://timesofindia.indiatimes.com/india/holiday-in-goa-not-abroad-fadnavis-takes-a-dig-at-rahul-gandhi/articleshow/137250582.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 16:50:51 +0530"
+      "pubDate": "Sat, 02 Jan 2027 19:26:02 +0530"
     },
     {
-      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+      "title": "Cuba says drones targeted in US strikes were for defensive use",
       "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
       "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
       "source": "World",
@@ -160,11 +160,11 @@
       "pubDate": "Fri, 01 Jan 2027 14:11:07 +0000"
     },
     {
-      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
-      "summary": "Company leaders' ill-judged remarks can provoke a backlash which takes time to undo.",
-      "url": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
       "source": "Biz",
-      "pubDate": "Thu, 31 Dec 2026 12:06:55 GMT"
+      "pubDate": "Fri, 01 Jan 2027 04:10:27 GMT"
     }
   ],
   "markets": [
@@ -179,8 +179,8 @@
         25270,
         25233.1,
         25231.7,
-        25255.75,
-        25257.85,
+        25255.85,
+        25258.6,
         25261.55,
         25264.05,
         25266.4,
@@ -192,7 +192,7 @@
         25285.15,
         25297.4,
         25305.3,
-        25298.65,
+        25298.15,
         25292.85,
         25301.9,
         25310.1,
