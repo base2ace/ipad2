@@ -778,6 +778,14 @@
     return dayName + ' ' + d.getDate() + ' ' + monName + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
+  function getTaskMarkerPct(id) {
+    if (!id || id < 1000000000000) return 10;
+    var hrs = (Date.now() - id) / 3600000;
+    if (hrs <= 0) return 8;
+    if (hrs >= 24) return 100;
+    return Math.min(100, Math.max(8, Math.round((hrs / 24) * 100)));
+  }
+
   function getTaskMarkerColor(id) {
     if (!id || id < 1000000000000) return '#5eead4';
     var hrs = (Date.now() - id) / 3600000;
@@ -829,9 +837,20 @@
         var ageInfo = !note.done ? getTaskAgeInfo(note.id) : null;
         var li = document.createElement('li');
         li.className = 'todo-item' + (note.done ? ' done' : '') + (ageInfo ? ' todo-' + ageInfo.level : '');
-        if (!note.done) {
-          li.style.borderLeftColor = getTaskMarkerColor(note.id);
+
+        var ageBar = document.createElement('div');
+        ageBar.className = 'todo-age-bar';
+        var ageFill = document.createElement('div');
+        ageFill.className = 'todo-age-fill';
+        if (note.done) {
+          ageFill.style.height = '100%';
+          ageFill.style.backgroundColor = 'rgba(110, 231, 183, 0.4)';
+        } else {
+          ageFill.style.height = getTaskMarkerPct(note.id) + '%';
+          ageFill.style.backgroundColor = getTaskMarkerColor(note.id);
         }
+        ageBar.appendChild(ageFill);
+        li.appendChild(ageBar);
 
         var check = document.createElement('div');
         check.className = 'todo-check';

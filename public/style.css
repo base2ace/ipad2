@@ -520,14 +520,33 @@ html, body {
 }
 
 .todo-item {
+  position: relative;
   overflow: hidden;
-  padding: 10px 2px 10px 8px;
-  border-left: 3px solid #5eead4;
+  padding: 10px 2px 10px 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.todo-item.done {
-  border-left-color: rgba(110, 231, 183, 0.4);
+.todo-age-bar {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.todo-age-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 2px;
+}
+
+body.theme-light .todo-age-bar {
+  background-color: rgba(15, 23, 42, 0.1);
 }
 
 .todo-item:last-child {
@@ -1008,10 +1027,6 @@ body.theme-light .btn-sync-primary {
 }
 .todo-item.todo-amber .todo-time {
   color: #fcd34d;
-}
-.todo-item.todo-red {
-  border-left: 3px solid #f87171;
-  padding-left: 8px;
 }
 .todo-item.todo-red .todo-text {
   color: #f87171;
