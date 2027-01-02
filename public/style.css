@@ -557,7 +557,8 @@ html, body {
 .todo-text {
   font-size: 17px;
   line-height: 23px;
-  color: #f1f5f9;
+  color: #5eead4;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -566,8 +567,8 @@ html, body {
 
 .todo-time {
   font-size: 13px;
-  font-weight: bold;
-  color: #5eead4;
+  font-weight: normal;
+  color: #cbd5e1;
   line-height: 17px;
   margin-top: 2px;
 }
@@ -951,8 +952,8 @@ body.theme-light .quote-meta { color: #0f766e; }
 body.theme-light .todo-progress-label { color: #475569; }
 body.theme-light .todo-track { background-color: rgba(15, 23, 42, 0.1); }
 body.theme-light .todo-item { border-bottom-color: rgba(15, 23, 42, 0.1); }
-body.theme-light .todo-text { color: #0f172a; }
-body.theme-light .todo-time { color: #0284c7; }
+body.theme-light .todo-text { color: #0284c7; font-weight: 500; }
+body.theme-light .todo-time { color: #475569; }
 body.theme-light .todo-item.done .todo-text { color: #94a3b8; }
 body.theme-light .todo-input {
   background-color: rgba(255, 255, 255, 0.9);
