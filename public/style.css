@@ -526,31 +526,8 @@ html, body {
 .todo-item {
   position: relative;
   overflow: hidden;
-  padding: 10px 2px 8px 2px;
+  padding: 10px 4px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.todo-age-bar {
-  clear: both;
-  position: relative;
-  width: 100%;
-  height: 3px;
-  margin-top: 7px;
-  border-radius: 2px;
-  background-color: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.todo-age-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-radius: 2px;
-}
-
-body.theme-light .todo-age-bar {
-  background-color: rgba(15, 23, 42, 0.1);
 }
 
 .todo-item:last-child {
@@ -1044,11 +1021,23 @@ body.theme-light .btn-sync-primary {
 }
 
 /* Task Age Indicators (12-24h Amber, >24h Red) */
+.todo-item.todo-amber {
+  background-color: rgba(251, 191, 36, 0.09);
+  border-radius: 8px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
 .todo-item.todo-amber .todo-text {
   color: #fbbf24;
 }
 .todo-item.todo-amber .todo-time {
   color: #fcd34d;
+}
+.todo-item.todo-red {
+  background-color: rgba(248, 113, 113, 0.14);
+  border-radius: 8px;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 .todo-item.todo-red .todo-text {
   color: #f87171;
@@ -1059,16 +1048,31 @@ body.theme-light .btn-sync-primary {
 .todo-age-tag {
   display: inline-block;
   margin-left: 6px;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 4px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background-color: rgba(94, 234, 212, 0.15);
+  color: #5eead4;
 }
 .todo-item.todo-amber .todo-age-tag {
-  background-color: rgba(251, 191, 36, 0.18);
+  background-color: rgba(251, 191, 36, 0.22);
   color: #fbbf24;
+}
+.todo-item.todo-red .todo-age-tag {
+  background-color: rgba(248, 113, 113, 0.24);
+  color: #f87171;
+}
+body.theme-light .todo-item.todo-amber {
+  background-color: rgba(217, 119, 6, 0.08);
+}
+body.theme-light .todo-item.todo-red {
+  background-color: rgba(220, 38, 38, 0.09);
+}
+body.theme-light .todo-age-tag {
+  background-color: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
 }
 .todo-item.todo-red .todo-age-tag {
   background-color: rgba(248, 113, 113, 0.2);
