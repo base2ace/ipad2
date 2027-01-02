@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2027-01-01T19:26:36.757Z",
+  "updatedAt": "2027-01-02T00:53:26.085Z",
   "weather": {
     "city": "Pimpri",
-    "tempC": 20,
-    "tempF": 69,
-    "feelsLikeC": 20,
-    "feelsLikeF": 69,
+    "tempC": 19,
+    "tempF": 65,
+    "feelsLikeC": 18,
+    "feelsLikeF": 65,
     "highC": 30,
     "lowC": 18,
     "highF": 87,
     "lowF": 65,
-    "humidity": 60,
-    "windKmph": 4,
+    "humidity": 66,
+    "windKmph": 5,
     "windDir": "ENE",
     "uvIndex": 0,
-    "rainChance": 4,
-    "condition": "Smoky haze",
+    "rainChance": 5,
+    "condition": "Clear ",
     "sunrise": "07:08 AM",
     "sunset": "06:10 PM",
     "moonPhase": "Waning Crescent",
-    "aqi": 73,
+    "aqi": 66,
     "aqiLabel": "Satisfactory",
     "aqiLevel": "moderate",
-    "pm25": 43.4,
-    "pm10": 44.7
+    "pm25": 39.3,
+    "pm10": 40.9
   },
   "news": [
     {
-      "title": "Return of the Red Scare: Trump takes aim at American socialists",
+      "title": "'Supreme Leader and IRGC squandered chances': Trump after fresh US strikes on Iran",
       "summary": "Tap headline to read full story.",
-      "url": "https://timesofindia.indiatimes.com/world/us/return-of-the-red-scare-trump-takes-aim-at-american-socialists/articleshow/137227910.cms",
+      "url": "https://timesofindia.indiatimes.com/world/middle-east/fresh-blasts-reported-across-iran-after-trump-warns-tehran-against-misbehaving/articleshow/137236088.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 20:36:43 +0530"
+      "pubDate": "Sat, 02 Jan 2027 04:43:13 +0530"
     },
     {
       "title": "Exotic quantum vortexes can be modeled with soap bubbles",
@@ -41,11 +41,11 @@
       "pubDate": "Fri, 01 Jan 2027 19:01:50 +0000"
     },
     {
-      "title": "After Muizzu's attack, Delhi says Maldives remains an important ally",
-      "summary": "India said immigration procedures were followed in denying entry to Maldivian official Mohamed Latheef at Chennai airport, amid tensions over President Mohamed Muizzu's allegations of undue Indian influence. Government sources cited Latheef's alleged...",
-      "url": "https://timesofindia.indiatimes.com/india/after-muizzus-attack-delhi-says-maldives-remains-an-important-ally/articleshow/137233144.cms",
+      "title": "Hasina blames Muhammad Yunus, Bangladesh PM Tarique Rahman for 'turmoil'",
+      "summary": "Tap headline to read full story.",
+      "url": "https://timesofindia.indiatimes.com/world/south-asia/sheikh-hasina-blames-muhammad-yunus-bangladesh-pm-tarique-rahman-for-turmoil/articleshow/137235501.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 00:38:31 +0530"
+      "pubDate": "Sat, 02 Jan 2027 03:42:20 +0530"
     },
     {
       "title": "Bacterial debris can reset cells' internal clocks",
@@ -55,11 +55,11 @@
       "pubDate": "Fri, 01 Jan 2027 17:01:02 +0000"
     },
     {
-      "title": "Teenager rescued after 5 days buried under snow, wreckage in north Kashmir",
-      "summary": "A 17-year-old boy, Umar, was rescued alive on Friday after spending five days buried under snow and the wreckage of his home following an avalanche in GG Sheikh village in Tulail valley, north Kashmir. His father died in the disaster. Umar was shifted to...",
-      "url": "https://timesofindia.indiatimes.com/india/teenager-rescued-after-5-days-buried-under-snow-wreckage-in-north-kashmir/articleshow/137232328.cms",
+      "title": "Trapped under 15 feet of snow: How Gurez villagers' night of fear turned tragic",
+      "summary": "Residents of Gund Gul Sheikh stayed awake all night, wearing shoes and socks in anticipation of danger, before a massive avalanche struck as they prepared breakfast. The disaster in Jammu and Kashmir's Gurez sector has killed 31 people, with 25 still...",
+      "url": "https://timesofindia.indiatimes.com/city/srinagar/they-were-making-breakfast-after-a-night-without-sleep-when-tragedy-struck-the-harrowing-story-of-gurez-villagers-who-kept-their-shoes-and-socks-on-in-fear-before-a-massive-avalanche-claimed-31-lives/articleshow/137220666.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 23:59:53 +0530"
+      "pubDate": "Fri, 01 Jan 2027 15:30:00 +0530"
     },
     {
       "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
@@ -69,11 +69,11 @@
       "pubDate": "Fri, 01 Jan 2027 16:21:15 +0000"
     },
     {
-      "title": "'He is considering another dust off': Trump discusses Iran with Eisenkot",
-      "summary": "Trump spoke with Israeli Prime Minister Gadi Eisenkot as officials weighed renewed action against Iran. He met advisers, but no decision was made, while Israel's military remained on high alert. Trump spoke with Qatar's emir, who urged diplomacy, while...",
-      "url": "https://timesofindia.indiatimes.com/world/us/he-is-considering-another-dust-off-donald-trump-discusses-iran-with-israel-pm-eisenkot-amid-fresh-strike-speculation/articleshow/137231448.cms",
+      "title": "After Muizzu's attack, Delhi says Maldives remains an important ally",
+      "summary": "India said immigration procedures were followed in denying entry to Maldivian official Mohamed Latheef at Chennai airport, amid tensions over President Mohamed Muizzu's allegations of undue Indian influence. Government sources cited Latheef's alleged...",
+      "url": "https://timesofindia.indiatimes.com/india/after-muizzus-attack-delhi-says-maldives-remains-an-important-ally/articleshow/137233144.cms",
       "source": "India",
-      "pubDate": "Fri, 01 Jan 2027 23:17:25 +0530"
+      "pubDate": "Sat, 02 Jan 2027 00:38:31 +0530"
     },
     {
       "title": "Disney rings in the new year with full trailer for Ahsoka S2",
@@ -83,11 +83,11 @@
       "pubDate": "Fri, 01 Jan 2027 14:11:07 +0000"
     },
     {
-      "title": "Death toll in avalanche-hit Gurez valley rises to 72, overall 85, one rescued alive",
-      "summary": "At least 72 people have died in avalanche-hit Gurez Valley in north Kashmir, with 24 bodies recovered from GG Sheikh and Abdulahan villages on Friday. Around 85 deaths have been reported across Jammu and Kashmir and Ladakh since Dec 26. A 17-year-old was...",
-      "url": "https://timesofindia.indiatimes.com/india/death-toll-in-avalanche-hit-gurez-valley-rises-to-72-overall-85-one-rescued-alive/articleshow/137232754.cms",
+      "title": "Hormuz crisis turns Indian ports into transshipment hubs",
+      "summary": "Indian ports, particularly government-owned major ports, are emerging as safe havens for vessels amid attacks on ships around the Strait of Hormuz. Container transshipment surged over 270% during April-November year-on-year. Kandla port handled 35.8...",
+      "url": "https://timesofindia.indiatimes.com/india/hormuz-crisis-turns-indian-ports-into-transshipment-hubs/articleshow/137233605.cms",
       "source": "India",
-      "pubDate": "Sat, 02 Jan 2027 00:19:50 +0530"
+      "pubDate": "Sat, 02 Jan 2027 01:33:44 +0530"
     },
     {
       "title": "Strange prehistoric squid was the chunkiest of its kind",
