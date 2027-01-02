@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=75">
+  <link rel="stylesheet" href="style.css?v=76">
 </head>
 <body>
   <div class="dashboard">
@@ -206,14 +206,20 @@
       <div class="ta-section">
         <div class="eyebrow" style="margin-bottom:8px;">COUNTDOWN TIMER</div>
         <div class="ta-presets clearfix">
+          <button class="btn-sync ta-preset-btn" data-min="1" type="button">1m</button>
           <button class="btn-sync ta-preset-btn" data-min="5" type="button">5m</button>
           <button class="btn-sync ta-preset-btn" data-min="10" type="button">10m</button>
+          <button class="btn-sync ta-preset-btn" data-min="15" type="button">15m</button>
           <button class="btn-sync ta-preset-btn" data-min="25" type="button">25m</button>
-          <input class="sync-input ta-min-input" id="timer-min-input" type="number" min="1" max="300" placeholder="Min" />
-          <button class="btn-sync btn-sync-primary" id="timer-start-btn" type="button">Start</button>
+          <button class="btn-sync ta-preset-btn" data-min="45" type="button">45m</button>
+        </div>
+        <div class="ta-custom-row clearfix">
+          <input class="sync-input ta-min-input" id="timer-min-input" type="number" min="1" max="300" placeholder="Custom min" />
+          <button class="btn-sync btn-sync-primary" id="timer-start-btn" type="button">Start Timer</button>
         </div>
         <div class="ta-active-row hidden clearfix" id="timer-active-row">
           <span class="ta-live-time" id="timer-live-time">00:00</span>
+          <button class="btn-sync" id="timer-add1-btn" type="button">+1m</button>
           <button class="btn-sync" id="timer-pause-btn" type="button">Pause</button>
           <button class="btn-sync" id="timer-reset-btn" type="button">Reset</button>
         </div>
@@ -222,13 +228,30 @@
       <div class="ta-divider"></div>
 
       <div class="ta-section">
-        <div class="eyebrow" style="margin-bottom:8px;">ALARMS</div>
-        <div class="ta-alarm-form clearfix">
-          <select class="sync-input ta-select" id="alarm-hour"></select>
-          <span class="ta-colon">:</span>
-          <select class="sync-input ta-select" id="alarm-min"></select>
-          <input class="sync-input ta-label-input" id="alarm-label-input" type="text" placeholder="Label (optional)" maxlength="28" />
-          <button class="btn-sync btn-sync-primary" id="alarm-add-btn" type="button">Set</button>
+        <div class="eyebrow" style="margin-bottom:8px;">SET ALARM</div>
+        <div class="ta-stepper-row clearfix">
+          <div class="ta-stepper">
+            <button class="btn-sync ta-step-btn" id="alarm-hr-up" type="button">&#9650;</button>
+            <div class="ta-step-val" id="alarm-hr-val">10</div>
+            <button class="btn-sync ta-step-btn" id="alarm-hr-dn" type="button">&#9660;</button>
+          </div>
+          <div class="ta-step-colon">:</div>
+          <div class="ta-stepper">
+            <button class="btn-sync ta-step-btn" id="alarm-min-up" type="button">&#9650;</button>
+            <div class="ta-step-val" id="alarm-min-val">45</div>
+            <button class="btn-sync ta-step-btn" id="alarm-min-dn" type="button">&#9660;</button>
+          </div>
+          <div class="ta-alarm-meta">
+            <div class="ta-quick-offsets clearfix">
+              <button class="btn-sync ta-offset-btn" data-offset="15" type="button">+15m</button>
+              <button class="btn-sync ta-offset-btn" data-offset="30" type="button">+30m</button>
+              <button class="btn-sync ta-offset-btn" data-offset="60" type="button">+1h</button>
+            </div>
+            <div class="ta-alarm-inputs clearfix">
+              <input class="sync-input ta-label-input" id="alarm-label-input" type="text" placeholder="Label (optional)" maxlength="28" />
+              <button class="btn-sync btn-sync-primary" id="alarm-add-btn" type="button">Set Alarm</button>
+            </div>
+          </div>
         </div>
         <ul class="ta-alarms-list" id="alarms-list"></ul>
       </div>
@@ -253,6 +276,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=75"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <script src="app.js?v=76"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>

@@ -1116,12 +1116,20 @@
   var timerLiveTimeEl = document.getElementById('timer-live-time');
   var timerPauseBtn = document.getElementById('timer-pause-btn');
   var timerResetBtn = document.getElementById('timer-reset-btn');
-  var alarmHourEl = document.getElementById('alarm-hour');
-  var alarmMinEl = document.getElementById('alarm-min');
+  var timerAdd1Btn = document.getElementById('timer-add1-btn');
+  var alarmHrUpBtn = document.getElementById('alarm-hr-up');
+  var alarmHrDnBtn = document.getElementById('alarm-hr-dn');
+  var alarmMinUpBtn = document.getElementById('alarm-min-up');
+  var alarmMinDnBtn = document.getElementById('alarm-min-dn');
+  var alarmHrValEl = document.getElementById('alarm-hr-val');
+  var alarmMinValEl = document.getElementById('alarm-min-val');
   var alarmLabelInput = document.getElementById('alarm-label-input');
   var alarmAddBtn = document.getElementById('alarm-add-btn');
   var alarmsListEl = document.getElementById('alarms-list');
   var taTestSoundBtn = document.getElementById('ta-test-sound-btn');
+
+  var pickerHour = 10;
+  var pickerMin = 0;
 
   var ringingModalEl = document.getElementById('ringing-modal');
   var ringingBadgeEl = document.getElementById('ringing-badge');
@@ -1330,26 +1338,39 @@
     updateTaUi();
   }
 
-  if (alarmHourEl && alarmMinEl) {
-    var nowInit = new Date();
-    for (var h = 0; h < 24; h++) {
-      var optH = document.createElement('option');
-      optH.value = h;
-      optH.innerHTML = pad2(h);
-      if (h === nowInit.getHours()) optH.selected = true;
-      alarmHourEl.appendChild(optH);
-    }
-    for (var m = 0; m < 60; m++) {
-      var optM = document.createElement('option');
-      optM.value = m;
-      optM.innerHTML = pad2(m);
-      if (m === (nowInit.getMinutes() + 1) % 60) optM.selected = true;
-      alarmMinEl.appendChild(optM);
-    }
+  function renderAlarmPicker() {
+    if (alarmHrValEl) alarmHrValEl.innerHTML = pad2(pickerHour);
+    if (alarmMinValEl) alarmMinValEl.innerHTML = pad2(pickerMin);
+  }
+
+  function setPickerFromOffset(offsetMins) {
+    var d = new Date(Date.now() + offsetMins * 60000);
+    pickerHour = d.getHours();
+    pickerMin = d.getMinutes();
+    renderAlarmPicker();
+  }
+
+  setPickerFromOffset(5);
+
+  if (alarmHrUpBtn) alarmHrUpBtn.onclick = function () { unlockAudio(); pickerHour = (pickerHour + 1) % 24; renderAlarmPicker(); };
+  if (alarmHrDnBtn) alarmHrDnBtn.onclick = function () { unlockAudio(); pickerHour = (pickerHour + 23) % 24; renderAlarmPicker(); };
+  if (alarmMinUpBtn) alarmMinUpBtn.onclick = function () { unlockAudio(); pickerMin = (pickerMin + 1) % 60; renderAlarmPicker(); };
+  if (alarmMinDnBtn) alarmMinDnBtn.onclick = function () { unlockAudio(); pickerMin = (pickerMin + 59) % 60; renderAlarmPicker(); };
+
+  var offsetBtns = document.querySelectorAll('.ta-offset-btn');
+  for (var oIdx = 0; oIdx < offsetBtns.length; oIdx++) {
+    (function (btn) {
+      btn.onclick = function () {
+        unlockAudio();
+        var off = parseInt(btn.getAttribute('data-offset'), 10);
+        if (off > 0) setPickerFromOffset(off);
+      };
+    })(offsetBtns[oIdx]);
   }
 
   function openTaModal() {
     unlockAudio();
+    setPickerFromOffset(5);
     renderAlarmsList();
     updateTaUi();
     if (taModalEl) taModalEl.className = 'modal-backdrop';
@@ -1360,6 +1381,20 @@
   if (taCloseBtn) {
     taCloseBtn.onclick = function () {
       if (taModalEl) taModalEl.className = 'modal-backdrop hidden';
+    };
+  }
+  if (taModalEl) {
+    taModalEl.onclick = function (e) {
+      if (e && e.target === taModalEl) {
+        taModalEl.className = 'modal-backdrop hidden';
+      }
+    };
+  }
+  if (reminderModalEl) {
+    reminderModalEl.onclick = function (e) {
+      if (e && e.target === reminderModalEl) {
+        snoozeReminders4h();
+      }
     };
   }
 
@@ -1398,6 +1433,19 @@
     };
   }
 
+  if (timerAdd1Btn) {
+    timerAdd1Btn.onclick = function () {
+      unlockAudio();
+      if (timerState.running) {
+        timerState.endTs += 60000;
+      } else {
+        timerState.remainingMs += 60000;
+      }
+      saveTimerState();
+      updateTaUi();
+    };
+  }
+
   if (timerResetBtn) {
     timerResetBtn.onclick = function () {
       timerState = { running: false, endTs: 0, remainingMs: 0 };
@@ -1409,8 +1457,8 @@
   if (alarmAddBtn) {
     alarmAddBtn.onclick = function () {
       unlockAudio();
-      var hh = parseInt(alarmHourEl.value, 10);
-      var mm = parseInt(alarmMinEl.value, 10);
+      var hh = pickerHour;
+      var mm = pickerMin;
       var lbl = alarmLabelInput ? alarmLabelInput.value.replace(/^\s+|\s+$/g, '') : '';
       alarms.push({
         id: Date.now(),
