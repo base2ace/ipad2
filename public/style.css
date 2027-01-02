@@ -794,22 +794,26 @@ body.theme-light .clock-day {
 .footer-right { float: right; width: 30%; text-align: right; }
 
 /* Portrait-only widgets (hidden in landscape) */
-.portrait-only-card {
+.portrait-only-card,
+.portrait-only-row {
   display: none;
   margin-bottom: 14px;
+}
+.portrait-only-card {
   padding: 14px 18px;
 }
 
-.p-uv-col {
+.p-uv-card {
   float: left;
-  width: 60%;
-  padding-right: 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  width: 58.5%;
+  padding: 14px 16px;
+  height: 86px;
 }
-.p-cal-col {
-  float: left;
-  width: 40%;
-  padding-left: 12px;
+.p-cal-card {
+  float: right;
+  width: 38.5%;
+  padding: 14px 16px;
+  height: 86px;
   cursor: pointer;
 }
 .p-cal-main {
@@ -948,8 +952,11 @@ body.theme-light .cal-table td.cal-today {
 
 /* iPad Portrait (768x1024: fill ~904px height on both 60/40 columns) */
 @media screen and (orientation: portrait) and (min-width: 641px), screen and (max-width: 900px) and (min-width: 641px) {
-  .portrait-only-card {
+  .portrait-only-card,
+  .portrait-only-row {
     display: block;
+  }
+  .portrait-only-card {
     padding: 18px 20px;
   }
   .card-main {
@@ -1020,7 +1027,8 @@ body.theme-light .cal-table td.cal-today {
     padding: 0;
     margin-bottom: 14px;
   }
-  .portrait-only-card {
+  .portrait-only-card,
+  .portrait-only-row {
     display: block;
   }
   .card-main, .card-motivation {

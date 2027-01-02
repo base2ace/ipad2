@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=92">
+  <link rel="stylesheet" href="style.css?v=93">
 </head>
 <body>
   <div class="dashboard">
@@ -92,29 +92,28 @@
           </div>
         </div>
 
-        <!-- Portrait-only Widgets: UV Index + Calendar -->
-        <div class="card portrait-only-card" id="portrait-sun-card">
-          <div class="p-uv-cal-row clearfix">
-            <div class="p-uv-col">
-              <div class="uv-header clearfix">
-                <div class="uv-left">
-                  <div class="tile-label">UV INDEX <span class="aqi-pill" id="p-uv-badge">--</span></div>
-                  <div class="uv-tip" id="p-uv-tip">Checking UV...</div>
-                </div>
-                <div class="uv-val metric-green" id="p-uv">--</div>
+        <!-- Portrait-only Widgets: UV Index + Calendar (2 separate cards) -->
+        <div class="portrait-only-row clearfix">
+          <div class="card p-uv-card" id="portrait-sun-card">
+            <div class="uv-header clearfix">
+              <div class="uv-left">
+                <div class="tile-label">UV INDEX <span class="aqi-pill" id="p-uv-badge">--</span></div>
+                <div class="uv-tip" id="p-uv-tip">Checking UV...</div>
               </div>
-              <div class="aqi-spectrum uv-spectrum">
-                <div class="aqi-marker" id="p-uv-marker" style="left: 10%;"></div>
-              </div>
+              <div class="uv-val metric-green" id="p-uv">--</div>
             </div>
-            <div class="p-cal-col" id="calendar-widget-btn">
-              <div class="tile-label">CALENDAR</div>
-              <div class="p-cal-main clearfix">
-                <div class="p-cal-num" id="p-cal-num">--</div>
-                <div class="p-cal-meta">
-                  <div class="p-cal-month" id="p-cal-month">--- ----</div>
-                  <div class="p-cal-day" id="p-cal-day">---</div>
-                </div>
+            <div class="aqi-spectrum uv-spectrum">
+              <div class="aqi-marker" id="p-uv-marker" style="left: 10%;"></div>
+            </div>
+          </div>
+
+          <div class="card p-cal-card" id="calendar-widget-btn">
+            <div class="tile-label">CALENDAR</div>
+            <div class="p-cal-main clearfix">
+              <div class="p-cal-num" id="p-cal-num">--</div>
+              <div class="p-cal-meta">
+                <div class="p-cal-month" id="p-cal-month">--- ----</div>
+                <div class="p-cal-day" id="p-cal-day">---</div>
               </div>
             </div>
           </div>
@@ -318,6 +317,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=92"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <script src="app.js?v=93"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>
