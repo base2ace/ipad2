@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=91">
+  <link rel="stylesheet" href="style.css?v=92">
 </head>
 <body>
   <div class="dashboard">
@@ -92,17 +92,31 @@
           </div>
         </div>
 
-        <!-- Portrait-only Widgets: UV Index + Indian Markets -->
+        <!-- Portrait-only Widgets: UV Index + Calendar -->
         <div class="card portrait-only-card" id="portrait-sun-card">
-          <div class="uv-header clearfix">
-            <div class="uv-left">
-              <div class="tile-label">UV INDEX <span class="aqi-pill" id="p-uv-badge">--</span></div>
-              <div class="uv-tip" id="p-uv-tip">Checking UV...</div>
+          <div class="p-uv-cal-row clearfix">
+            <div class="p-uv-col">
+              <div class="uv-header clearfix">
+                <div class="uv-left">
+                  <div class="tile-label">UV INDEX <span class="aqi-pill" id="p-uv-badge">--</span></div>
+                  <div class="uv-tip" id="p-uv-tip">Checking UV...</div>
+                </div>
+                <div class="uv-val metric-green" id="p-uv">--</div>
+              </div>
+              <div class="aqi-spectrum uv-spectrum">
+                <div class="aqi-marker" id="p-uv-marker" style="left: 10%;"></div>
+              </div>
             </div>
-            <div class="uv-val metric-green" id="p-uv">--</div>
-          </div>
-          <div class="aqi-spectrum uv-spectrum">
-            <div class="aqi-marker" id="p-uv-marker" style="left: 10%;"></div>
+            <div class="p-cal-col" id="calendar-widget-btn">
+              <div class="tile-label">CALENDAR</div>
+              <div class="p-cal-main clearfix">
+                <div class="p-cal-num" id="p-cal-num">--</div>
+                <div class="p-cal-meta">
+                  <div class="p-cal-month" id="p-cal-month">--- ----</div>
+                  <div class="p-cal-day" id="p-cal-day">---</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -281,6 +295,29 @@
     </div>
   </div>
 
-  <script src="app.js?v=91"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <!-- Calendar Modal -->
+  <div class="modal-backdrop hidden" id="calendar-modal">
+    <div class="modal-card">
+      <div class="modal-header clearfix">
+        <div class="modal-title" id="cal-modal-title">Calendar</div>
+        <button class="modal-close" id="cal-close-btn" type="button">&times;</button>
+      </div>
+      <div class="cal-nav clearfix">
+        <button class="btn-sync" id="cal-prev-btn" type="button">&lsaquo; Prev</button>
+        <button class="btn-sync btn-sync-primary" id="cal-today-btn" type="button">Today</button>
+        <button class="btn-sync" id="cal-next-btn" type="button">Next &rsaquo;</button>
+      </div>
+      <table class="cal-table" id="cal-table">
+        <thead>
+          <tr>
+            <th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th>
+          </tr>
+        </thead>
+        <tbody id="cal-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js?v=92"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>

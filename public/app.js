@@ -84,6 +84,95 @@
   var statusEl = document.getElementById('connection-status');
   var laptopMetaEl = document.getElementById('laptop-meta');
 
+  var pCalNumEl = document.getElementById('p-cal-num');
+  var pCalMonthEl = document.getElementById('p-cal-month');
+  var pCalDayEl = document.getElementById('p-cal-day');
+  var calWidgetBtn = document.getElementById('calendar-widget-btn');
+  var calModalEl = document.getElementById('calendar-modal');
+  var calModalTitleEl = document.getElementById('cal-modal-title');
+  var calCloseBtn = document.getElementById('cal-close-btn');
+  var calPrevBtn = document.getElementById('cal-prev-btn');
+  var calTodayBtn = document.getElementById('cal-today-btn');
+  var calNextBtn = document.getElementById('cal-next-btn');
+  var calTbodyEl = document.getElementById('cal-tbody');
+  var calViewYear = new Date().getFullYear();
+  var calViewMonth = new Date().getMonth();
+
+  function updateCalendarWidget(now) {
+    if (pCalNumEl) pCalNumEl.innerHTML = now.getDate();
+    if (pCalMonthEl) pCalMonthEl.innerHTML = MONTHS[now.getMonth()].slice(0, 3).toUpperCase() + ' ' + now.getFullYear();
+    if (pCalDayEl) pCalDayEl.innerHTML = DAYS[now.getDay()];
+  }
+
+  function renderCalendarModal() {
+    if (!calTbodyEl || !calModalTitleEl) return;
+    calModalTitleEl.innerHTML = MONTHS[calViewMonth] + ' ' + calViewYear;
+    var firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+    var daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+    var today = new Date();
+    var isCurrentMonth = (today.getFullYear() === calViewYear && today.getMonth() === calViewMonth);
+
+    var html = '';
+    var day = 1;
+    for (var row = 0; row < 6; row++) {
+      if (day > daysInMonth) break;
+      html += '<tr>';
+      for (var col = 0; col < 7; col++) {
+        if ((row === 0 && col < firstDay) || day > daysInMonth) {
+          html += '<td class="cal-empty">&nbsp;</td>';
+        } else {
+          var cls = (isCurrentMonth && day === today.getDate()) ? ' class="cal-today"' : '';
+          html += '<td' + cls + '>' + day + '</td>';
+          day++;
+        }
+      }
+      html += '</tr>';
+    }
+    calTbodyEl.innerHTML = html;
+  }
+
+  if (calWidgetBtn) {
+    calWidgetBtn.onclick = function () {
+      var now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      renderCalendarModal();
+      if (calModalEl) calModalEl.className = 'modal-backdrop';
+    };
+  }
+  if (calCloseBtn) {
+    calCloseBtn.onclick = function () {
+      if (calModalEl) calModalEl.className = 'modal-backdrop hidden';
+    };
+  }
+  if (calModalEl) {
+    calModalEl.onclick = function (e) {
+      if (e && e.target === calModalEl) calModalEl.className = 'modal-backdrop hidden';
+    };
+  }
+  if (calPrevBtn) {
+    calPrevBtn.onclick = function () {
+      calViewMonth -= 1;
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; }
+      renderCalendarModal();
+    };
+  }
+  if (calNextBtn) {
+    calNextBtn.onclick = function () {
+      calViewMonth += 1;
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; }
+      renderCalendarModal();
+    };
+  }
+  if (calTodayBtn) {
+    calTodayBtn.onclick = function () {
+      var now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      renderCalendarModal();
+    };
+  }
+
   var lastWeather = null;
   var lastStaticNotes = null;
   var lastStaticDataTs = 0;
@@ -297,6 +386,7 @@
     }
 
     var dateText = '<span class="clock-day">' + DAYS[now.getDay()] + '</span>, ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+    updateCalendarWidget(now);
     clockTimeEl.innerHTML =
       hours + ':' + mins +
       '<span class="clock-sec">:' + secs + '</span>' +

@@ -800,29 +800,124 @@ body.theme-light .clock-day {
   padding: 14px 18px;
 }
 
+.p-uv-col {
+  float: left;
+  width: 60%;
+  padding-right: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.p-cal-col {
+  float: left;
+  width: 40%;
+  padding-left: 12px;
+  cursor: pointer;
+}
+.p-cal-main {
+  margin-top: 4px;
+}
+.p-cal-num {
+  float: left;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1;
+  color: #38bdf8;
+  margin-right: 8px;
+}
+.p-cal-meta {
+  float: left;
+}
+.p-cal-month {
+  font-size: 12px;
+  font-weight: bold;
+  color: #f8fafc;
+  line-height: 15px;
+}
+.p-cal-day {
+  font-size: 11px;
+  color: #fbbf24;
+  line-height: 14px;
+}
 .uv-header {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .uv-left {
   float: left;
 }
 .uv-tip {
-  font-size: 12px;
+  font-size: 11px;
   color: #cbd5e1;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 .uv-val {
   float: right;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: bold;
   line-height: 1;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 .uv-spectrum {
-  margin-top: 6px;
+  margin-top: 4px;
+}
+body.theme-light .p-uv-col {
+  border-right-color: rgba(15, 23, 42, 0.12);
+}
+body.theme-light .p-cal-num {
+  color: #0284c7;
+}
+body.theme-light .p-cal-month {
+  color: #0f172a;
+}
+body.theme-light .p-cal-day {
+  color: #b45309;
 }
 body.theme-light .uv-tip {
   color: #475569;
+}
+
+/* Calendar Modal */
+.cal-nav {
+  margin-bottom: 10px;
+  text-align: center;
+}
+.cal-nav .btn-sync {
+  margin: 0 4px;
+}
+.cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.cal-table th {
+  font-size: 11px;
+  color: #94a3b8;
+  padding: 6px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.cal-table td {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #e2e8f0;
+  border-radius: 8px;
+}
+.cal-table td.cal-empty {
+  color: transparent;
+}
+.cal-table td.cal-today {
+  background-color: #0284c7;
+  color: #ffffff;
+  font-weight: bold;
+}
+body.theme-light .cal-table th {
+  color: #475569;
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+body.theme-light .cal-table td {
+  color: #0f172a;
+}
+body.theme-light .cal-table td.cal-today {
+  color: #ffffff;
 }
 
 .p-mkt-col {
