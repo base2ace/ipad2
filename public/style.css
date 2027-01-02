@@ -249,14 +249,26 @@ body.theme-light .clock-day {
 }
 
 .weather-row {
-  margin-top: 4px;
+  position: relative;
+  height: 88px;
+  margin-top: 2px;
 }
 
 .weather-art {
-  float: left;
-  width: 62px;
-  height: 62px;
-  margin-right: 10px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.weather-num-wrap {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 12px;
 }
 
 @-webkit-keyframes sunPulse {
@@ -293,8 +305,6 @@ body.theme-light .clock-day {
 }
 
 .svg-sun-pulse {
-  -webkit-transform-origin: 32px 32px;
-  transform-origin: 32px 32px;
   -webkit-animation: sunPulse 4s ease-in-out infinite;
   animation: sunPulse 4s ease-in-out infinite;
 }

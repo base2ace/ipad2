@@ -544,7 +544,8 @@
     var dayOfYear = Math.floor((now - startOfYear) / 86400000);
     var seasonCos = Math.cos(((dayOfYear - 172) * 2 * Math.PI) / 365);
     // seasonCos: +1 around June 21 (summer), -1 around Dec 21 (winter)
-    var ctrlY = Math.round(8 - seasonCos * 10); // -2 in summer (high arc), +18 in winter (lower arc)
+    // Wide panoramic Bezier: P0(18, 64), P1(120, ctrlY), P2(222, 64)
+    var ctrlY = Math.round(-6 - seasonCos * 14); // -20 in summer (high arch), +8 in winter (lower arch)
 
     var night = mins < sr || mins >= ss;
     var progress;
@@ -557,10 +558,9 @@
     }
     progress = Math.max(0.03, Math.min(0.97, progress));
 
-    // Quadratic Bezier P0(10,44), P1(32, ctrlY), P2(54,44)
     var u = 1 - progress;
-    var x = Math.round(u * u * 10 + 2 * u * progress * 32 + progress * progress * 54);
-    var y = Math.round(u * u * 44 + 2 * u * progress * ctrlY + progress * progress * 44);
+    var x = Math.round(u * u * 18 + 2 * u * progress * 120 + progress * progress * 222);
+    var y = Math.round(u * u * 64 + 2 * u * progress * ctrlY + progress * progress * 64);
 
     var eLabel = seasonCos > 0.35 ? 'ENE' : (seasonCos < -0.35 ? 'ESE' : 'E');
     var wLabel = seasonCos > 0.35 ? 'WNW' : (seasonCos < -0.35 ? 'WSW' : 'W');
@@ -647,52 +647,52 @@
       '</defs>';
 
     var skyBase =
-      '<path d="M10 44 Q 32 ' + arc.ctrlY + ' 54 44" fill="none" stroke="' + (night ? '#38bdf8' : '#fbbf24') + '" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="2,2"/>' +
-      '<line x1="6" y1="45" x2="58" y2="45" stroke="#64748b" stroke-opacity="0.45" stroke-width="1"/>' +
-      '<text x="9" y="57" text-anchor="middle" font-size="7" font-weight="bold" fill="#94a3b8">' + arc.eLabel + '</text>' +
-      '<text x="32" y="57" text-anchor="middle" font-size="7" font-weight="bold" fill="#cbd5e1">' + arc.midLabel + '</text>' +
-      '<text x="55" y="57" text-anchor="middle" font-size="7" font-weight="bold" fill="#94a3b8">' + arc.wLabel + '</text>';
+      '<path d="M18 64 Q 120 ' + arc.ctrlY + ' 222 64" fill="none" stroke="' + (night ? '#38bdf8' : '#fbbf24') + '" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="3,3"/>' +
+      '<line x1="10" y1="65" x2="230" y2="65" stroke="#64748b" stroke-opacity="0.4" stroke-width="1"/>' +
+      '<text x="18" y="79" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#94a3b8">' + arc.eLabel + '</text>' +
+      '<text x="120" y="79" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#cbd5e1">' + arc.midLabel + '</text>' +
+      '<text x="222" y="79" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#94a3b8">' + arc.wLabel + '</text>';
 
     var bodySvg = night
       ? '<g class="svg-moon-float">' +
-        '<circle cx="' + arc.x + '" cy="' + arc.y + '" r="14" fill="url(#moonGlow)"/>' +
-        '<path d="M' + (arc.x + 2) + ' ' + (arc.y - 8) + 'a8 8 0 1 0 7 12 6.5 6.5 0 0 1-7-12z" fill="url(#moonCore)"/>' +
+        '<circle cx="' + arc.x + '" cy="' + arc.y + '" r="22" fill="url(#moonGlow)"/>' +
+        '<path d="M' + (arc.x + 3) + ' ' + (arc.y - 11) + 'a11 11 0 1 0 10 16 9 9 0 0 1-10-16z" fill="url(#moonCore)"/>' +
         '</g>' +
-        '<circle class="svg-star-1" cx="16" cy="14" r="1.2" fill="#e0f2fe"/>' +
-        '<circle class="svg-star-2" cx="48" cy="13" r="1.1" fill="#bae6fd"/>' +
-        '<circle class="svg-star-3" cx="32" cy="10" r="1.0" fill="#bae6fd"/>'
+        '<circle class="svg-star-1" cx="44" cy="20" r="1.6" fill="#e0f2fe"/>' +
+        '<circle class="svg-star-2" cx="194" cy="18" r="1.5" fill="#bae6fd"/>' +
+        '<circle class="svg-star-3" cx="120" cy="10" r="1.3" fill="#bae6fd"/>' +
+        '<circle class="svg-star-2" cx="76" cy="14" r="1.1" fill="#e0f2fe"/>'
       : '<g class="svg-sun-pulse">' +
-        '<circle cx="' + arc.x + '" cy="' + arc.y + '" r="16" fill="url(#sunGlow)"/>' +
-        '<circle cx="' + arc.x + '" cy="' + arc.y + '" r="8.5" fill="url(#sunCore)"/>' +
+        '<circle cx="' + arc.x + '" cy="' + arc.y + '" r="26" fill="url(#sunGlow)"/>' +
+        '<circle cx="' + arc.x + '" cy="' + arc.y + '" r="11" fill="url(#sunCore)"/>' +
         '</g>';
 
     if (c.indexOf('thunder') !== -1 || c.indexOf('storm') !== -1 || c.indexOf('lightning') !== -1) {
-      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs + skyBase +
-        '<path d="M16 35h32a9 9 0 0 0 1-18 13 13 0 0 0-26 1 8 8 0 0 0-7 17z" fill="url(#cloudGrad)"/>' +
-        '<polygon points="33,36 25,47 31,47 28,55 39,43 33,43" fill="#fbbf24"/>' +
+      return '<svg viewBox="0 0 240 86" width="100%" height="86">' + defs + skyBase + bodySvg +
+        '<path d="M24 44h28a7 7 0 0 0 1-14 10 10 0 0 0-20 1 6.5 6.5 0 0 0-9 13z" fill="url(#cloudGrad)"/>' +
+        '<polygon points="38,45 32,54 37,54 34,62 43,51 38,51" fill="#fbbf24"/>' +
         '</svg>';
     }
     if (c.indexOf('rain') !== -1 || c.indexOf('drizzle') !== -1 || c.indexOf('shower') !== -1) {
-      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs + skyBase +
-        '<path d="M16 34h32a9 9 0 0 0 1-18 13 13 0 0 0-26 1 8 8 0 0 0-7 17z" fill="url(#cloudGrad)"/>' +
-        '<line x1="22" y1="39" x2="18" y2="48" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<line x1="32" y1="39" x2="28" y2="48" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<line x1="42" y1="39" x2="38" y2="48" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>' +
+      return '<svg viewBox="0 0 240 86" width="100%" height="86">' + defs + skyBase + bodySvg +
+        '<path d="M24 44h28a7 7 0 0 0 1-14 10 10 0 0 0-20 1 6.5 6.5 0 0 0-9 13z" fill="url(#cloudGrad)"/>' +
+        '<line x1="29" y1="48" x2="26" y2="57" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<line x1="38" y1="48" x2="35" y2="57" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<line x1="47" y1="48" x2="44" y2="57" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>' +
         '</svg>';
     }
     if (c.indexOf('mist') !== -1 || c.indexOf('fog') !== -1 || c.indexOf('haze') !== -1 || c.indexOf('smoke') !== -1) {
-      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs + skyBase + bodySvg +
-        '<path d="M15 36h33a8 8 0 0 0 1-16 12 12 0 0 0-23 1 7.5 7.5 0 0 0-11 15z" fill="url(#cloudGrad)" fill-opacity="0.88"/>' +
-        '<line x1="16" y1="41" x2="48" y2="41" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>' +
+      return '<svg viewBox="0 0 240 86" width="100%" height="86">' + defs + skyBase + bodySvg +
+        '<path d="M24 44h28a7 7 0 0 0 1-14 10 10 0 0 0-20 1 6.5 6.5 0 0 0-9 13z" fill="url(#cloudGrad)" fill-opacity="0.88"/>' +
+        '<line x1="24" y1="50" x2="52" y2="50" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>' +
         '</svg>';
     }
     if (c.indexOf('overcast') !== -1 || c.indexOf('cloud') !== -1) {
-      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs + skyBase +
-        bodySvg +
-        '<path d="M15 41h31a7.5 7.5 0 0 0 1-15 10.5 10.5 0 0 0-20-2 7 7 0 0 0-12 17z" fill="url(#cloudGrad)" fill-opacity="0.92"/>' +
+      return '<svg viewBox="0 0 240 86" width="100%" height="86">' + defs + skyBase + bodySvg +
+        '<path d="M24 46h28a7 7 0 0 0 1-14 10 10 0 0 0-20 1 6.5 6.5 0 0 0-9 13z" fill="url(#cloudGrad)" fill-opacity="0.92"/>' +
         '</svg>';
     }
-    return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs + skyBase + bodySvg + '</svg>';
+    return '<svg viewBox="0 0 240 86" width="100%" height="86">' + defs + skyBase + bodySvg + '</svg>';
   }
 
   function renderWeather() {
