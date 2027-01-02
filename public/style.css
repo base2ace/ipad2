@@ -152,7 +152,7 @@ body.theme-light .card-weather .w-hum { color: #6ee7b7; }
 .card-aqi {
   height: 116px;
   margin-bottom: 12px;
-  padding: 10px 12px;
+  padding: 14px 18px;
 }
 
 /* Daily Motivation */
@@ -1173,7 +1173,7 @@ body.theme-light .p-mkt-col {
   }
   .card-aqi {
     height: 138px;
-    padding: 12px;
+    padding: 18px 20px;
   }
   .tile-full {
     height: 114px;
