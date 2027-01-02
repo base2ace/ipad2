@@ -908,10 +908,38 @@ body.theme-light .uv-tip {
 .cal-table td.cal-empty {
   color: transparent;
 }
+.cal-table td.cal-sat,
+.cal-table th.cal-sat {
+  color: #7dd3fc;
+}
+.cal-table td.cal-sun,
+.cal-table th.cal-sun {
+  color: #fca5a5;
+}
+.cal-table td.cal-holiday {
+  background-color: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+  font-weight: bold;
+}
 .cal-table td.cal-today {
   background-color: #0284c7;
   color: #ffffff;
   font-weight: bold;
+}
+.cal-holidays-list {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.cal-holiday-item {
+  margin-bottom: 4px;
+}
+.cal-holiday-date {
+  color: #fbbf24;
+  font-weight: bold;
+  margin-right: 6px;
 }
 body.theme-light .cal-table th {
   color: #475569;
@@ -920,8 +948,27 @@ body.theme-light .cal-table th {
 body.theme-light .cal-table td {
   color: #0f172a;
 }
+body.theme-light .cal-table td.cal-sat,
+body.theme-light .cal-table th.cal-sat {
+  color: #0284c7;
+}
+body.theme-light .cal-table td.cal-sun,
+body.theme-light .cal-table th.cal-sun {
+  color: #dc2626;
+}
+body.theme-light .cal-table td.cal-holiday {
+  background-color: rgba(217, 119, 6, 0.15);
+  color: #b45309;
+}
 body.theme-light .cal-table td.cal-today {
   color: #ffffff;
+}
+body.theme-light .cal-holidays-list {
+  border-top-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+body.theme-light .cal-holiday-date {
+  color: #b45309;
 }
 
 .p-mkt-col {

@@ -95,8 +95,41 @@
   var calTodayBtn = document.getElementById('cal-today-btn');
   var calNextBtn = document.getElementById('cal-next-btn');
   var calTbodyEl = document.getElementById('cal-tbody');
+  var calHolidaysListEl = document.getElementById('cal-holidays-list');
   var calViewYear = new Date().getFullYear();
   var calViewMonth = new Date().getMonth();
+
+  var FIXED_HOLIDAYS = {
+    '01-01': "New Year's Day",
+    '01-26': 'Republic Day',
+    '05-01': 'Maharashtra / Labour Day',
+    '08-15': 'Independence Day',
+    '10-02': 'Gandhi Jayanti',
+    '12-25': 'Christmas Day'
+  };
+
+  var DATED_HOLIDAYS = {
+    '2027-01-14': 'Makar Sankranti',
+    '2027-03-06': 'Maha Shivratri',
+    '2027-03-10': 'Eid-ul-Fitr',
+    '2027-03-22': 'Holi',
+    '2027-03-26': 'Good Friday',
+    '2027-04-14': 'Ambedkar Jayanti',
+    '2027-04-15': 'Ram Navami',
+    '2027-05-17': 'Eid-ul-Adha',
+    '2027-08-17': 'Raksha Bandhan',
+    '2027-08-25': 'Janmashtami',
+    '2027-09-04': 'Ganesh Chaturthi',
+    '2027-10-10': 'Dussehra',
+    '2027-10-29': 'Diwali',
+    '2027-11-14': 'Guru Nanak Jayanti'
+  };
+
+  function getHolidayName(year, month0, day) {
+    var mmdd = pad2(month0 + 1) + '-' + pad2(day);
+    var full = year + '-' + mmdd;
+    return DATED_HOLIDAYS[full] || FIXED_HOLIDAYS[mmdd] || '';
+  }
 
   function updateCalendarWidget(now) {
     if (pCalNumEl) pCalNumEl.innerHTML = now.getDate();
@@ -112,7 +145,17 @@
     var today = new Date();
     var isCurrentMonth = (today.getFullYear() === calViewYear && today.getMonth() === calViewMonth);
 
+    var tableEl = document.getElementById('cal-table');
+    if (tableEl) {
+      var ths = tableEl.getElementsByTagName('th');
+      if (ths.length === 7) {
+        ths[0].className = 'cal-sun';
+        ths[6].className = 'cal-sat';
+      }
+    }
+
     var html = '';
+    var monthHolidays = [];
     var day = 1;
     for (var row = 0; row < 6; row++) {
       if (day > daysInMonth) break;
@@ -121,14 +164,35 @@
         if ((row === 0 && col < firstDay) || day > daysInMonth) {
           html += '<td class="cal-empty">&nbsp;</td>';
         } else {
-          var cls = (isCurrentMonth && day === today.getDate()) ? ' class="cal-today"' : '';
-          html += '<td' + cls + '>' + day + '</td>';
+          var hol = getHolidayName(calViewYear, calViewMonth, day);
+          if (hol) monthHolidays.push({ day: day, name: hol });
+          var classes = [];
+          if (col === 0) classes.push('cal-sun');
+          else if (col === 6) classes.push('cal-sat');
+          if (hol) classes.push('cal-holiday');
+          if (isCurrentMonth && day === today.getDate()) classes.push('cal-today');
+          var clsAttr = classes.length ? ' class="' + classes.join(' ') + '"' : '';
+          var titleAttr = hol ? ' title="' + hol.replace(/"/g, '&quot;') + '"' : '';
+          html += '<td' + clsAttr + titleAttr + '>' + day + '</td>';
           day++;
         }
       }
       html += '</tr>';
     }
     calTbodyEl.innerHTML = html;
+
+    if (calHolidaysListEl) {
+      if (monthHolidays.length === 0) {
+        calHolidaysListEl.innerHTML = '<div class="cal-holiday-item">No major public holidays this month.</div>';
+      } else {
+        var hHtml = '';
+        var mShort = MONTHS[calViewMonth].slice(0, 3);
+        for (var i = 0; i < monthHolidays.length; i++) {
+          hHtml += '<div class="cal-holiday-item"><span class="cal-holiday-date">' + monthHolidays[i].day + ' ' + mShort + '</span>' + monthHolidays[i].name + '</div>';
+        }
+        calHolidaysListEl.innerHTML = hHtml;
+      }
+    }
   }
 
   if (calWidgetBtn) {
