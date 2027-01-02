@@ -341,8 +341,32 @@
   }, 5 * 60 * 1000);
 
   // --- Weather SVG (Realistic glow) ---
+  function parseAmPmMinutes(str) {
+    if (!str) return null;
+    var m = String(str).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10);
+    var min = parseInt(m[2], 10);
+    var ap = m[3].toUpperCase();
+    if (ap === 'PM' && h < 12) h += 12;
+    if (ap === 'AM' && h === 12) h = 0;
+    return h * 60 + min;
+  }
+
+  function isNightTime() {
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var sr = lastWeather ? parseAmPmMinutes(lastWeather.sunrise) : null;
+    var ss = lastWeather ? parseAmPmMinutes(lastWeather.sunset) : null;
+    if (sr !== null && ss !== null) {
+      return mins < sr || mins >= ss;
+    }
+    return now.getHours() < 6 || now.getHours() >= 19;
+  }
+
   function getWeatherSvg(cond) {
     var c = (cond || '').toLowerCase();
+    var night = isNightTime();
     var defs =
       '<defs>' +
       '<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">' +
@@ -356,12 +380,27 @@
       '<stop offset="80%" stop-color="#f59e0b"/>' +
       '<stop offset="100%" stop-color="#d97706"/>' +
       '</radialGradient>' +
+      '<radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0%" stop-color="#bae6fd" stop-opacity="0.45"/>' +
+      '<stop offset="60%" stop-color="#38bdf8" stop-opacity="0.12"/>' +
+      '<stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<linearGradient id="moonCore" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#f8fafc"/>' +
+      '<stop offset="100%" stop-color="#93c5fd"/>' +
+      '</linearGradient>' +
       '<linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
       '<stop offset="0%" stop-color="#f8fafc"/>' +
       '<stop offset="100%" stop-color="#94a3b8"/>' +
       '</linearGradient>' +
       '</defs>';
 
+    if (c.indexOf('thunder') !== -1 || c.indexOf('storm') !== -1 || c.indexOf('lightning') !== -1) {
+      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
+        '<path d="M16 36h32a9 9 0 0 0 1-18 13 13 0 0 0-26 1 8 8 0 0 0-7 17z" fill="url(#cloudGrad)"/>' +
+        '<polygon points="33,38 25,49 31,49 28,58 39,45 33,45" fill="#fbbf24"/>' +
+        '</svg>';
+    }
     if (c.indexOf('rain') !== -1 || c.indexOf('drizzle') !== -1 || c.indexOf('shower') !== -1) {
       return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
         '<path d="M16 36h32a9 9 0 0 0 1-18 13 13 0 0 0-26 1 8 8 0 0 0-7 17z" fill="url(#cloudGrad)"/>' +
@@ -370,11 +409,36 @@
         '<line x1="42" y1="42" x2="38" y2="52" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>' +
         '</svg>';
     }
-    if (c.indexOf('cloud') !== -1 || c.indexOf('overcast') !== -1) {
+    if (c.indexOf('mist') !== -1 || c.indexOf('fog') !== -1 || c.indexOf('haze') !== -1 || c.indexOf('smoke') !== -1) {
       return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
-        '<circle cx="38" cy="24" r="18" fill="url(#sunGlow)"/>' +
-        '<circle cx="38" cy="24" r="11" fill="url(#sunCore)"/>' +
+        '<path d="M15 36h33a8 8 0 0 0 1-16 12 12 0 0 0-23 1 7.5 7.5 0 0 0-11 15z" fill="url(#cloudGrad)"/>' +
+        '<line x1="16" y1="42" x2="48" y2="42" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<line x1="20" y1="49" x2="44" y2="49" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>' +
+        '</svg>';
+    }
+    if (c.indexOf('overcast') !== -1) {
+      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
+        '<path d="M14 42h35a9 9 0 0 0 1-18 13 13 0 0 0-25 1 8 8 0 0 0-11 17z" fill="url(#cloudGrad)"/>' +
+        '</svg>';
+    }
+    if (c.indexOf('cloud') !== -1) {
+      var behind = night
+        ? '<circle cx="40" cy="24" r="16" fill="url(#moonGlow)"/>' +
+          '<path d="M43 13a11 11 0 1 0 9 16 9 9 0 0 1-9-16z" fill="url(#moonCore)"/>'
+        : '<circle cx="38" cy="24" r="18" fill="url(#sunGlow)"/>' +
+          '<circle cx="38" cy="24" r="11" fill="url(#sunCore)"/>';
+      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
+        behind +
         '<path d="M13 46h32a8 8 0 0 0 1-16 11 11 0 0 0-21-2 7.5 7.5 0 0 0-12 18z" fill="url(#cloudGrad)"/>' +
+        '</svg>';
+    }
+    if (night) {
+      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
+        '<circle cx="32" cy="32" r="26" fill="url(#moonGlow)"/>' +
+        '<path d="M36 16a16 16 0 1 0 13 24 13 13 0 0 1-13-24z" fill="url(#moonCore)"/>' +
+        '<circle cx="47" cy="18" r="1.5" fill="#e0f2fe"/>' +
+        '<circle cx="52" cy="27" r="1.1" fill="#bae6fd"/>' +
+        '<circle cx="17" cy="19" r="1.2" fill="#bae6fd"/>' +
         '</svg>';
     }
     return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
