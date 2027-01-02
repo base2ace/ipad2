@@ -443,10 +443,10 @@ html, body {
 /* Daily Motivation */
 .quote-text {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
-  line-height: 1.36;
+  font-size: 25px;
+  line-height: 1.32;
   color: #fde68a;
-  max-height: 112px;
+  max-height: 122px;
   overflow: hidden;
 }
 
@@ -455,7 +455,7 @@ html, body {
   right: 24px;
   bottom: 16px;
   text-align: right;
-  font-size: 14px;
+  font-size: 17px;
   color: #5eead4;
   margin-top: 0;
 }
@@ -555,8 +555,8 @@ html, body {
 }
 
 .todo-text {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 17px;
+  line-height: 23px;
   color: #f1f5f9;
   cursor: pointer;
   white-space: nowrap;
@@ -565,10 +565,10 @@ html, body {
 }
 
 .todo-time {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: bold;
   color: #5eead4;
-  line-height: 15px;
+  line-height: 17px;
   margin-top: 2px;
 }
 
@@ -829,8 +829,8 @@ html, body {
     padding-top: 28px;
   }
   .quote-text {
-    font-size: 22px;
-    max-height: 128px;
+    font-size: 26px;
+    max-height: 138px;
   }
   .card-todo {
     height: 856px;
@@ -860,12 +860,12 @@ html, body {
     width: 68%;
   }
   .todo-text {
-    font-size: 13px;
-    line-height: 18px;
+    font-size: 16px;
+    line-height: 21px;
   }
   .todo-time {
-    font-size: 10px;
-    line-height: 14px;
+    font-size: 12px;
+    line-height: 16px;
   }
   .todo-item {
     padding: 8px 2px;
