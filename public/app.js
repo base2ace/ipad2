@@ -462,6 +462,10 @@
       analogSubEl.innerHTML = hours + ':' + mins + ':' + secs + suffix;
       renderAnalogClock(now);
     }
+
+    if (lastWeather && now.getSeconds() === 0 && now.getMinutes() % 5 === 0) {
+      renderWeather();
+    }
   }
 
   applyClockMode();
@@ -507,36 +511,65 @@
     return h * 60 + min;
   }
 
-  function isNightTime() {
+  function getSkyPhase() {
     var now = new Date();
     var mins = now.getHours() * 60 + now.getMinutes();
-    var sr = lastWeather ? parseAmPmMinutes(lastWeather.sunrise) : null;
-    var ss = lastWeather ? parseAmPmMinutes(lastWeather.sunset) : null;
-    if (sr !== null && ss !== null) {
-      return mins < sr || mins >= ss;
-    }
-    return now.getHours() < 6 || now.getHours() >= 19;
+    var sr = lastWeather ? parseAmPmMinutes(lastWeather.sunrise) : 6 * 60 + 30;
+    var ss = lastWeather ? parseAmPmMinutes(lastWeather.sunset) : 18 * 60 + 15;
+    if (sr === null) sr = 6 * 60 + 30;
+    if (ss === null) ss = 18 * 60 + 15;
+
+    if (mins < sr - 20 || mins >= ss + 25) return 'night';
+    if (mins < sr + 45) return 'sunrise';
+    if (mins >= ss - 45) return 'sunset';
+    if (mins >= 15 * 60 + 30) return 'afternoon';
+    return 'midday';
+  }
+
+  function isNightTime() {
+    return getSkyPhase() === 'night';
   }
 
   function getWeatherSvg(cond) {
     var c = (cond || '').toLowerCase();
-    var night = isNightTime();
+    var phase = getSkyPhase();
+    var night = phase === 'night';
+
+    var sunInner = '#fffbeb';
+    var sunMid = '#fde047';
+    var sunOuter = '#f59e0b';
+    var sunDeep = '#d97706';
+    var glowOp = '0.55';
+    if (phase === 'afternoon') {
+      sunInner = '#fffdf2';
+      sunMid = '#fef08a';
+      sunOuter = '#fdba74';
+      sunDeep = '#f59e0b';
+      glowOp = '0.36';
+    } else if (phase === 'sunrise' || phase === 'sunset') {
+      sunInner = '#ffedd5';
+      sunMid = '#fbbf24';
+      sunOuter = '#f97316';
+      sunDeep = '#ea580c';
+      glowOp = '0.48';
+    }
+
     var defs =
       '<defs>' +
       '<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">' +
-      '<stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>' +
-      '<stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>' +
-      '<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>' +
+      '<stop offset="0%" stop-color="' + sunMid + '" stop-opacity="' + glowOp + '"/>' +
+      '<stop offset="55%" stop-color="' + sunOuter + '" stop-opacity="0.16"/>' +
+      '<stop offset="100%" stop-color="' + sunOuter + '" stop-opacity="0"/>' +
       '</radialGradient>' +
       '<radialGradient id="sunCore" cx="35%" cy="35%" r="65%">' +
-      '<stop offset="0%" stop-color="#fffbeb"/>' +
-      '<stop offset="35%" stop-color="#fde047"/>' +
-      '<stop offset="80%" stop-color="#f59e0b"/>' +
-      '<stop offset="100%" stop-color="#d97706"/>' +
+      '<stop offset="0%" stop-color="' + sunInner + '"/>' +
+      '<stop offset="35%" stop-color="' + sunMid + '"/>' +
+      '<stop offset="80%" stop-color="' + sunOuter + '"/>' +
+      '<stop offset="100%" stop-color="' + sunDeep + '"/>' +
       '</radialGradient>' +
       '<radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">' +
-      '<stop offset="0%" stop-color="#bae6fd" stop-opacity="0.45"/>' +
-      '<stop offset="60%" stop-color="#38bdf8" stop-opacity="0.12"/>' +
+      '<stop offset="0%" stop-color="#bae6fd" stop-opacity="0.48"/>' +
+      '<stop offset="60%" stop-color="#38bdf8" stop-opacity="0.14"/>' +
       '<stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>' +
       '</radialGradient>' +
       '<linearGradient id="moonCore" x1="0%" y1="0%" x2="100%" y2="100%">' +
@@ -577,10 +610,10 @@
     }
     if (c.indexOf('cloud') !== -1) {
       var behind = night
-        ? '<circle cx="40" cy="24" r="16" fill="url(#moonGlow)"/>' +
-          '<path d="M43 13a11 11 0 1 0 9 16 9 9 0 0 1-9-16z" fill="url(#moonCore)"/>'
-        : '<circle cx="38" cy="24" r="18" fill="url(#sunGlow)"/>' +
-          '<circle cx="38" cy="24" r="11" fill="url(#sunCore)"/>';
+        ? '<g class="svg-moon-float"><circle cx="40" cy="24" r="16" fill="url(#moonGlow)"/>' +
+          '<path d="M43 13a11 11 0 1 0 9 16 9 9 0 0 1-9-16z" fill="url(#moonCore)"/></g>'
+        : '<g class="svg-sun-pulse"><circle cx="38" cy="24" r="18" fill="url(#sunGlow)"/>' +
+          '<circle cx="38" cy="24" r="11" fill="url(#sunCore)"/></g>';
       return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
         behind +
         '<path d="M13 46h32a8 8 0 0 0 1-16 11 11 0 0 0-21-2 7.5 7.5 0 0 0-12 18z" fill="url(#cloudGrad)"/>' +
@@ -588,16 +621,36 @@
     }
     if (night) {
       return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
+        '<g class="svg-moon-float">' +
         '<circle cx="32" cy="32" r="26" fill="url(#moonGlow)"/>' +
         '<path d="M36 16a16 16 0 1 0 13 24 13 13 0 0 1-13-24z" fill="url(#moonCore)"/>' +
-        '<circle cx="47" cy="18" r="1.5" fill="#e0f2fe"/>' +
-        '<circle cx="52" cy="27" r="1.1" fill="#bae6fd"/>' +
-        '<circle cx="17" cy="19" r="1.2" fill="#bae6fd"/>' +
+        '</g>' +
+        '<circle class="svg-star-1" cx="48" cy="17" r="1.6" fill="#e0f2fe"/>' +
+        '<circle class="svg-star-2" cx="53" cy="27" r="1.2" fill="#bae6fd"/>' +
+        '<circle class="svg-star-3" cx="16" cy="18" r="1.3" fill="#bae6fd"/>' +
         '</svg>';
     }
+    if (phase === 'sunrise' || phase === 'sunset') {
+      var arrow = phase === 'sunrise'
+        ? '<path d="M32 14v-6M28 11l4-4 4 4" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+        : '<path d="M32 8v6M28 11l4 4 4-4" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
+        arrow +
+        '<g class="svg-sun-rise">' +
+        '<circle cx="32" cy="36" r="22" fill="url(#sunGlow)"/>' +
+        '<circle cx="32" cy="36" r="12" fill="url(#sunCore)"/>' +
+        '</g>' +
+        '<rect x="6" y="42" width="52" height="18" fill="#182230" fill-opacity="0.72"/>' +
+        '<line x1="10" y1="42" x2="54" y2="42" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>' +
+        '</svg>';
+    }
+    var sunCy = phase === 'afternoon' ? 35 : 32;
+    var sunR = phase === 'afternoon' ? 13 : 15;
     return '<svg viewBox="0 0 64 64" width="62" height="62">' + defs +
-      '<circle cx="32" cy="32" r="28" fill="url(#sunGlow)"/>' +
-      '<circle cx="32" cy="32" r="15" fill="url(#sunCore)"/>' +
+      '<g class="svg-sun-pulse">' +
+      '<circle cx="32" cy="' + sunCy + '" r="27" fill="url(#sunGlow)"/>' +
+      '<circle cx="32" cy="' + sunCy + '" r="' + sunR + '" fill="url(#sunCore)"/>' +
+      '</g>' +
       '</svg>';
   }
 
