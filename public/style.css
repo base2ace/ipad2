@@ -100,7 +100,11 @@ html, body {
 .card-motivation {
   height: 176px;
   position: relative;
-  background-color: rgba(45, 48, 71, 0.65);
+  background-color: #28243d;
+  background-image: -webkit-linear-gradient(135deg, rgba(67, 56, 102, 0.88) 0%, rgba(39, 46, 74, 0.92) 58%, rgba(92, 58, 46, 0.82) 100%);
+  background-image: linear-gradient(135deg, rgba(67, 56, 102, 0.88) 0%, rgba(39, 46, 74, 0.92) 58%, rgba(92, 58, 46, 0.82) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(253, 230, 138, 0.2);
   padding: 20px 24px 40px 24px;
   text-align: center;
 }
@@ -954,7 +958,11 @@ body.theme-light .card {
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
 }
 body.theme-light .card-motivation {
-  background-color: rgba(255, 247, 237, 0.88);
+  background-color: #fffbeb;
+  background-image: -webkit-linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(254, 243, 199, 0.94) 100%);
+  background-image: linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(254, 243, 199, 0.94) 100%);
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 12px 28px rgba(180, 83, 9, 0.12);
 }
 body.theme-light .hero-time { border-right-color: rgba(15, 23, 42, 0.12); }
 body.theme-light .hero-divider { background-color: rgba(15, 23, 42, 0.12); }
