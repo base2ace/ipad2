@@ -102,6 +102,19 @@ html, body {
   padding: 16px 16px;
 }
 
+.clock-btns-row {
+  text-align: right;
+  white-space: nowrap;
+}
+.clock-btns-row .pill-mini {
+  float: none;
+  display: inline-block;
+  margin-left: 4px;
+}
+.clock-btns-row .pill-mini:first-child {
+  margin-left: 0;
+}
+
 .card-weather {
   float: right;
   width: 48%;
@@ -1170,6 +1183,11 @@ body.theme-light .p-mkt-col {
   }
   .card-time, .card-weather {
     height: 256px;
+  }
+  .clock-btns-row .pill-mini {
+    padding: 2px 6px;
+    font-size: 10px;
+    margin-left: 3px;
   }
   .card-aqi {
     height: 138px;
