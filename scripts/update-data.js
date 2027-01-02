@@ -168,6 +168,19 @@ async function fetchWeatherAndAqi() {
     } catch (err) {
       console.warn('AQI fetch failed:', err.message);
     }
+
+    try {
+      const uvUrl = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(
+        lat
+      )}&longitude=${encodeURIComponent(lon)}&current=uv_index&timezone=auto`;
+      const uvRes = await httpsGet(uvUrl);
+      const uvJson = JSON.parse(uvRes.body);
+      if (uvJson && uvJson.current && typeof uvJson.current.uv_index === 'number') {
+        result.uvIndex = Number(uvJson.current.uv_index.toFixed(1));
+      }
+    } catch (err) {
+      console.warn('UV fetch failed:', err.message);
+    }
   }
 
   return result;

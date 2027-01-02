@@ -493,7 +493,16 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // --- Daily Motivation (500+ quotes, rotates every 5 mins) ---
+  // --- Daily Motivation (500+ quotes, shuffled, rotates every 5 mins) ---
+  function shuffleArray(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+  }
+
   function renderQuote() {
     var q = QUOTES[quoteIndex];
     quoteTextEl.innerHTML = '&ldquo;' + q.text + '&rdquo;';
@@ -503,19 +512,22 @@
   function loadQuotes() {
     var p = window.location.pathname.replace(/\/index\.html$/, '');
     if (p.slice(-1) !== '/') p += '/';
-    ajax('GET', p + 'quotes.json', null, function (err, list) {
+    ajax('GET', p + 'quotes.json?t=' + Date.now(), null, function (err, list) {
       if (!err && list && Object.prototype.toString.call(list) === '[object Array]' && list.length > 0) {
         QUOTES = QUOTES.concat(list);
-        quoteIndex = Math.floor(Math.random() * QUOTES.length);
+        shuffleArray(QUOTES);
+        quoteIndex = 0;
         renderQuote();
       }
     });
   }
 
+  shuffleArray(QUOTES);
   renderQuote();
   loadQuotes();
   setInterval(function () {
     quoteIndex = (quoteIndex + 1) % QUOTES.length;
+    if (quoteIndex === 0) shuffleArray(QUOTES);
     renderQuote();
   }, 5 * 60 * 1000);
 
