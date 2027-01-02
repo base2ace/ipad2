@@ -974,11 +974,21 @@ body.theme-light .cal-holiday-date {
 .p-mkt-col {
   float: left;
   width: 33.3333%;
-  padding-right: 10px;
+  padding: 0 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.p-mkt-col:first-child {
+  padding-left: 0;
 }
 
 .p-col-last {
   padding-right: 0;
+  border-right: none;
+}
+
+body.theme-light .p-mkt-col {
+  border-right-color: rgba(15, 23, 42, 0.12);
 }
 
 .p-mkt-val {
