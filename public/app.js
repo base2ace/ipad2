@@ -450,13 +450,19 @@
 
   function updateClock() {
     var now = new Date();
-    var hours = now.getHours();
+    var h24 = now.getHours();
+    var hours = h24;
     var mins = pad2(now.getMinutes());
     var secs = pad2(now.getSeconds());
     var suffix = '';
+    var ampmCls = '';
 
     if (!use24Hour) {
-      suffix = hours >= 12 ? ' PM' : ' AM';
+      suffix = h24 >= 12 ? ' PM' : ' AM';
+      if (h24 < 6) ampmCls = 'clock-ampm-dawn';
+      else if (h24 < 12) ampmCls = 'clock-ampm-am';
+      else if (h24 < 17) ampmCls = 'clock-ampm-pm';
+      else ampmCls = 'clock-ampm-eve';
       hours = hours % 12;
       if (hours === 0) hours = 12;
     } else {
@@ -468,12 +474,12 @@
     clockTimeEl.innerHTML =
       hours + ':' + mins +
       '<span class="clock-sec">:' + secs + '</span>' +
-      (suffix ? '<span class="clock-ampm">' + suffix + '</span>' : '');
+      (suffix ? '<span class="clock-ampm ' + ampmCls + '">' + suffix + '</span>' : '');
     clockDateEl.innerHTML = dateText;
 
     if (clockMode === 'analog') {
       analogDateEl.innerHTML = dateText;
-      analogSubEl.innerHTML = hours + ':' + mins + ':' + secs + suffix;
+      analogSubEl.innerHTML = hours + ':' + mins + ':' + secs + (suffix ? '<span class="clock-ampm ' + ampmCls + '">' + suffix + '</span>' : '');
       renderAnalogClock(now);
     }
 

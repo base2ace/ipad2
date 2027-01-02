@@ -179,10 +179,21 @@ html, body {
 
 .clock-ampm {
   font-size: 16px;
+  font-weight: bold;
   color: #94a3b8;
   letter-spacing: 0;
   margin-left: 4px;
 }
+
+.clock-ampm-dawn { color: #93c5fd; }
+.clock-ampm-am { color: #fde047; }
+.clock-ampm-pm { color: #fb923c; }
+.clock-ampm-eve { color: #c084fc; }
+
+body.theme-light .clock-ampm-dawn { color: #1d4ed8; }
+body.theme-light .clock-ampm-am { color: #d97706; }
+body.theme-light .clock-ampm-pm { color: #ea580c; }
+body.theme-light .clock-ampm-eve { color: #7e22ce; }
 
 .clock-date {
   font-size: 17px;
