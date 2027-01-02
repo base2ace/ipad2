@@ -846,14 +846,13 @@
         var ageFill = document.createElement('div');
         ageFill.className = 'todo-age-fill';
         if (note.done) {
-          ageFill.style.height = '100%';
+          ageFill.style.width = '100%';
           ageFill.style.backgroundColor = 'rgba(110, 231, 183, 0.4)';
         } else {
-          ageFill.style.height = getTaskMarkerPct(note.id) + '%';
+          ageFill.style.width = getTaskMarkerPct(note.id) + '%';
           ageFill.style.backgroundColor = getTaskMarkerColor(note.id);
         }
         ageBar.appendChild(ageFill);
-        li.appendChild(ageBar);
 
         var check = document.createElement('div');
         check.className = 'todo-check';
@@ -907,6 +906,7 @@
         li.appendChild(check);
         li.appendChild(body);
         li.appendChild(delBtn);
+        li.appendChild(ageBar);
         notesListEl.appendChild(li);
       })(k);
     }
