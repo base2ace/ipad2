@@ -160,27 +160,28 @@ html, body {
 }
 
 .clock-time {
-  font-size: 74px;
+  font-size: 70px;
   font-weight: normal;
   line-height: 1.02;
   color: #7dd3fc;
   letter-spacing: -3px;
   margin-top: 26px;
   text-align: center;
+  white-space: nowrap;
 }
 
 .clock-sec {
-  font-size: 30px;
+  font-size: 28px;
   color: #38bdf8;
   letter-spacing: 0;
   margin-left: 3px;
 }
 
 .clock-ampm {
-  font-size: 18px;
+  font-size: 16px;
   color: #94a3b8;
   letter-spacing: 0;
-  margin-left: 6px;
+  margin-left: 4px;
 }
 
 .clock-date {

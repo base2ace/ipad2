@@ -34,6 +34,7 @@
   var ntfyTopic = safeGetStorage('dash_ntfy_topic') || '';
 
   var clockModeBtn = document.getElementById('clock-mode-btn');
+  var clock24hBtn = document.getElementById('clock-24h-btn');
   var digitalViewEl = document.getElementById('digital-clock-view');
   var analogViewEl = document.getElementById('analog-clock-view');
   var analogFaceEl = document.getElementById('analog-face');
@@ -433,6 +434,19 @@
     applyClockMode();
     updateClock();
   };
+
+  function apply24hBtn() {
+    if (clock24hBtn) clock24hBtn.innerHTML = use24Hour ? 'AM/PM' : '24h';
+  }
+  apply24hBtn();
+  if (clock24hBtn) {
+    clock24hBtn.onclick = function () {
+      use24Hour = !use24Hour;
+      safeSetStorage('dash_24h', use24Hour ? '1' : '0');
+      apply24hBtn();
+      updateClock();
+    };
+  }
 
   function updateClock() {
     var now = new Date();
