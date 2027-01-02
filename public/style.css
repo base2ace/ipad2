@@ -1308,10 +1308,10 @@ body.theme-light .ta-step-val {
 /* Ringing Alert */
 .ringing-backdrop {
   z-index: 999;
-  background-color: rgba(127, 29, 29, 0.84);
 }
 .ringing-card {
   text-align: center;
+  background-color: rgba(127, 29, 29, 0.96);
   border-color: #f87171;
   padding: 26px 22px;
 }
