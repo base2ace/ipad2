@@ -19,7 +19,7 @@ html, body {
 .dashboard {
   max-width: 1024px;
   margin: 0 auto;
-  padding: 16px 20px 14px 20px;
+  padding: 12px 20px 10px 20px;
 }
 
 .clearfix:after {
@@ -34,7 +34,7 @@ html, body {
 
 /* Top Bar */
 .top-bar {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .brand {
@@ -67,7 +67,7 @@ html, body {
 
 /* Main 2-Column Split */
 .main-split {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .col-left {
@@ -92,21 +92,21 @@ html, body {
 }
 
 .card-main {
-  height: 380px;
-  margin-bottom: 14px;
+  height: 368px;
+  margin-bottom: 12px;
 }
 
 /* Daily Motivation */
 .card-motivation {
-  height: 182px;
+  height: 176px;
   position: relative;
   background-color: rgba(45, 48, 71, 0.65);
-  padding: 24px 24px 42px 24px;
+  padding: 20px 24px 40px 24px;
   text-align: center;
 }
 
 .card-todo {
-  height: 576px;
+  height: 556px;
   position: relative;
   padding-bottom: 72px;
 }
@@ -667,20 +667,20 @@ html, body {
 
 /* Scrolling News Ticker */
 .ticker-bar {
-  height: 38px;
-  padding: 0 12px;
-  margin-bottom: 10px;
+  height: 56px;
+  padding: 0 14px;
+  margin-bottom: 8px;
   border-radius: 12px;
 }
 
 .ticker-badge {
   float: left;
-  margin-top: 8px;
-  margin-right: 12px;
-  font-size: 10px;
+  margin-top: 15px;
+  margin-right: 14px;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 6px;
   background-color: rgba(94, 234, 212, 0.16);
   color: #5eead4;
@@ -689,8 +689,8 @@ html, body {
 .ticker-viewport {
   overflow: hidden;
   white-space: nowrap;
-  height: 36px;
-  line-height: 36px;
+  height: 54px;
+  line-height: 54px;
 }
 
 .ticker-track {
@@ -701,12 +701,12 @@ html, body {
 }
 
 .ticker-tag {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 0.6px;
-  padding: 2px 6px;
+  padding: 3px 8px;
   border-radius: 5px;
-  margin-right: 7px;
+  margin-right: 9px;
   vertical-align: middle;
 }
 
@@ -723,20 +723,23 @@ html, body {
 .ticker-link {
   color: #f8fafc;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 19px;
   font-weight: bold;
+  vertical-align: middle;
 }
 
 .ticker-summary {
   color: #94a3b8;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: normal;
+  vertical-align: middle;
 }
 
 .ticker-sep {
   color: #5eead4;
-  margin: 0 18px;
-  font-size: 12px;
+  margin: 0 22px;
+  font-size: 16px;
+  vertical-align: middle;
 }
 
 @-webkit-keyframes tickerScroll {
@@ -833,10 +836,10 @@ html, body {
     max-height: 138px;
   }
   .card-todo {
-    height: 856px;
+    height: 838px;
   }
   .todo-list {
-    max-height: 642px;
+    max-height: 624px;
   }
   .clock-time {
     font-size: 56px;
