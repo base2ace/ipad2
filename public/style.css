@@ -157,6 +157,11 @@ html, body {
 .weather-city-right {
   text-align: right;
   margin-bottom: 2px;
+  color: #5eead4;
+}
+
+body.theme-light .weather-city-right {
+  color: #0284c7;
 }
 
 .clock-time {
