@@ -1123,13 +1123,17 @@
   var alarmMinDnBtn = document.getElementById('alarm-min-dn');
   var alarmHrValEl = document.getElementById('alarm-hr-val');
   var alarmMinValEl = document.getElementById('alarm-min-val');
+  var alarmAmpmBtn = document.getElementById('alarm-ampm-btn');
+  var alarmDaysHintEl = document.getElementById('alarm-days-hint');
   var alarmLabelInput = document.getElementById('alarm-label-input');
   var alarmAddBtn = document.getElementById('alarm-add-btn');
   var alarmsListEl = document.getElementById('alarms-list');
   var taTestSoundBtn = document.getElementById('ta-test-sound-btn');
 
+  var DAY_SHORT = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   var pickerHour = 10;
   var pickerMin = 0;
+  var pickerDays = [];
 
   var ringingModalEl = document.getElementById('ringing-modal');
   var ringingBadgeEl = document.getElementById('ringing-badge');
@@ -1259,7 +1263,7 @@
     }
     var nextAl = getNextEnabledAlarm();
     if (nextAl) {
-      parts.push('Alarm ' + pad2(nextAl.hour) + ':' + pad2(nextAl.min));
+      parts.push('Alarm ' + formatAlarm12h(nextAl.hour, nextAl.min));
     }
     if (activeTaPillEl) {
       if (parts.length > 0) {
@@ -1311,19 +1315,35 @@
 
         var timeSpan = document.createElement('span');
         timeSpan.className = 'ta-alarm-time';
-        timeSpan.innerHTML = pad2(al.hour) + ':' + pad2(al.min);
+        timeSpan.innerHTML = formatAlarm12h(al.hour, al.min);
 
         li.appendChild(actions);
         li.appendChild(timeSpan);
-        if (al.label) {
-          var lblSpan = document.createElement('span');
-          lblSpan.className = 'ta-alarm-label';
-          lblSpan.appendChild(document.createTextNode(al.label));
-          li.appendChild(lblSpan);
-        }
+        var daysStr = formatAlarmDays(al.days);
+        var metaText = daysStr + (al.label ? ' \u00b7 ' + al.label : '');
+        var lblSpan = document.createElement('span');
+        lblSpan.className = 'ta-alarm-label';
+        lblSpan.appendChild(document.createTextNode(metaText));
+        li.appendChild(lblSpan);
         alarmsListEl.appendChild(li);
       })(i);
     }
+  }
+
+  function formatAlarm12h(hour24, min) {
+    var ampm = hour24 >= 12 ? 'PM' : 'AM';
+    var h12 = hour24 % 12;
+    if (h12 === 0) h12 = 12;
+    return pad2(h12) + ':' + pad2(min) + ' ' + ampm;
+  }
+
+  function formatAlarmDays(days) {
+    if (!days || days.length === 0 || days.length === 7) return 'Daily';
+    var names = [];
+    for (var i = 0; i < days.length; i++) {
+      names.push(DAY_SHORT[days[i]]);
+    }
+    return names.join(' ');
   }
 
   function startCountdownMinutes(mins) {
@@ -1339,8 +1359,23 @@
   }
 
   function renderAlarmPicker() {
-    if (alarmHrValEl) alarmHrValEl.innerHTML = pad2(pickerHour);
+    var h12 = pickerHour % 12;
+    if (h12 === 0) h12 = 12;
+    if (alarmHrValEl) alarmHrValEl.innerHTML = pad2(h12);
     if (alarmMinValEl) alarmMinValEl.innerHTML = pad2(pickerMin);
+    if (alarmAmpmBtn) alarmAmpmBtn.innerHTML = pickerHour >= 12 ? 'PM' : 'AM';
+  }
+
+  function renderDaysPicker() {
+    var btns = document.querySelectorAll('.ta-day-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var d = parseInt(btns[i].getAttribute('data-day'), 10);
+      var active = pickerDays.indexOf(d) !== -1;
+      btns[i].className = 'btn-sync ta-day-btn' + (active ? ' btn-sync-primary' : '');
+    }
+    if (alarmDaysHintEl) {
+      alarmDaysHintEl.innerHTML = formatAlarmDays(pickerDays);
+    }
   }
 
   function setPickerFromOffset(offsetMins) {
@@ -1351,11 +1386,34 @@
   }
 
   setPickerFromOffset(5);
+  renderDaysPicker();
 
   if (alarmHrUpBtn) alarmHrUpBtn.onclick = function () { unlockAudio(); pickerHour = (pickerHour + 1) % 24; renderAlarmPicker(); };
   if (alarmHrDnBtn) alarmHrDnBtn.onclick = function () { unlockAudio(); pickerHour = (pickerHour + 23) % 24; renderAlarmPicker(); };
   if (alarmMinUpBtn) alarmMinUpBtn.onclick = function () { unlockAudio(); pickerMin = (pickerMin + 1) % 60; renderAlarmPicker(); };
   if (alarmMinDnBtn) alarmMinDnBtn.onclick = function () { unlockAudio(); pickerMin = (pickerMin + 59) % 60; renderAlarmPicker(); };
+  if (alarmAmpmBtn) {
+    alarmAmpmBtn.onclick = function () {
+      unlockAudio();
+      pickerHour = (pickerHour + 12) % 24;
+      renderAlarmPicker();
+    };
+  }
+
+  var dayBtns = document.querySelectorAll('.ta-day-btn');
+  for (var dIdx = 0; dIdx < dayBtns.length; dIdx++) {
+    (function (btn) {
+      btn.onclick = function () {
+        unlockAudio();
+        var d = parseInt(btn.getAttribute('data-day'), 10);
+        var pos = pickerDays.indexOf(d);
+        if (pos === -1) pickerDays.push(d);
+        else pickerDays.splice(pos, 1);
+        pickerDays.sort(function (a, b) { return a - b; });
+        renderDaysPicker();
+      };
+    })(dayBtns[dIdx]);
+  }
 
   var offsetBtns = document.querySelectorAll('.ta-offset-btn');
   for (var oIdx = 0; oIdx < offsetBtns.length; oIdx++) {
@@ -1464,11 +1522,14 @@
         id: Date.now(),
         hour: hh,
         min: mm,
+        days: pickerDays.slice(),
         label: lbl,
         enabled: true,
         lastTriggeredKey: ''
       });
       if (alarmLabelInput) alarmLabelInput.value = '';
+      pickerDays = [];
+      renderDaysPicker();
       saveAlarms();
       renderAlarmsList();
       updateTaUi();
@@ -1506,10 +1567,11 @@
     var changedAlarms = false;
     for (var i = 0; i < alarms.length; i++) {
       var al = alarms[i];
-      if (al.enabled && al.hour === dNow.getHours() && al.min === dNow.getMinutes() && al.lastTriggeredKey !== minKey) {
+      var dayOk = !al.days || al.days.length === 0 || al.days.indexOf(dNow.getDay()) !== -1;
+      if (al.enabled && dayOk && al.hour === dNow.getHours() && al.min === dNow.getMinutes() && al.lastTriggeredKey !== minKey) {
         al.lastTriggeredKey = minKey;
         changedAlarms = true;
-        startRinging('ALARM', al.label || 'Alarm', pad2(al.hour) + ':' + pad2(al.min));
+        startRinging('ALARM', al.label || 'Alarm', formatAlarm12h(al.hour, al.min));
       }
     }
     if (changedAlarms) saveAlarms();

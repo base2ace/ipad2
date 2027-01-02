@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>CoreHUD</title>
-  <link rel="stylesheet" href="style.css?v=76">
+  <link rel="stylesheet" href="style.css?v=77">
 </head>
 <body>
   <div class="dashboard">
@@ -241,6 +241,9 @@
             <div class="ta-step-val" id="alarm-min-val">45</div>
             <button class="btn-sync ta-step-btn" id="alarm-min-dn" type="button">&#9660;</button>
           </div>
+          <div class="ta-ampm-wrap">
+            <button class="btn-sync ta-ampm-btn" id="alarm-ampm-btn" type="button">AM</button>
+          </div>
           <div class="ta-alarm-meta">
             <div class="ta-quick-offsets clearfix">
               <button class="btn-sync ta-offset-btn" data-offset="15" type="button">+15m</button>
@@ -249,9 +252,19 @@
             </div>
             <div class="ta-alarm-inputs clearfix">
               <input class="sync-input ta-label-input" id="alarm-label-input" type="text" placeholder="Label (optional)" maxlength="28" />
-              <button class="btn-sync btn-sync-primary" id="alarm-add-btn" type="button">Set Alarm</button>
+              <button class="btn-sync btn-sync-primary" id="alarm-add-btn" type="button">Set</button>
             </div>
           </div>
+        </div>
+        <div class="ta-days-row clearfix" id="alarm-days-row">
+          <button class="btn-sync ta-day-btn" data-day="0" type="button">Su</button>
+          <button class="btn-sync ta-day-btn" data-day="1" type="button">Mo</button>
+          <button class="btn-sync ta-day-btn" data-day="2" type="button">Tu</button>
+          <button class="btn-sync ta-day-btn" data-day="3" type="button">We</button>
+          <button class="btn-sync ta-day-btn" data-day="4" type="button">Th</button>
+          <button class="btn-sync ta-day-btn" data-day="5" type="button">Fr</button>
+          <button class="btn-sync ta-day-btn" data-day="6" type="button">Sa</button>
+          <span class="ta-days-hint" id="alarm-days-hint">Daily</span>
         </div>
         <ul class="ta-alarms-list" id="alarms-list"></ul>
       </div>
@@ -276,6 +289,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=76"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
+  <script src="app.js?v=77"></script></body></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script></script>
 </body>
 </html>

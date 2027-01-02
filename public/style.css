@@ -1216,8 +1216,33 @@ body.theme-light .active-ta-pill {
 }
 .ta-alarm-meta {
   float: left;
-  width: 268px;
-  padding-left: 14px;
+  width: 222px;
+  padding-left: 10px;
+}
+.ta-ampm-wrap {
+  float: left;
+  padding-left: 6px;
+  padding-top: 26px;
+}
+.ta-ampm-btn {
+  width: 44px;
+  padding: 9px 0;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+.ta-days-row {
+  margin-top: 10px;
+}
+.ta-day-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  margin-right: 4px;
+}
+.ta-days-hint {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-left: 6px;
 }
 .ta-quick-offsets {
   margin-bottom: 10px;
@@ -1228,7 +1253,7 @@ body.theme-light .active-ta-pill {
   font-size: 12px;
 }
 .ta-label-input {
-  width: 154px;
+  width: 148px;
   display: inline-block;
   margin-right: 6px;
 }
