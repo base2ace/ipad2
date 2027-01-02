@@ -296,7 +296,7 @@
       hours = pad2(hours);
     }
 
-    var dateText = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+    var dateText = '<span class="clock-day">' + DAYS[now.getDay()] + '</span>, ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear();
     clockTimeEl.innerHTML =
       hours + ':' + mins +
       '<span class="clock-sec">:' + secs + '</span>' +

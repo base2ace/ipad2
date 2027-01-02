@@ -190,6 +190,15 @@ html, body {
   text-align: center;
 }
 
+.clock-day {
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+body.theme-light .clock-day {
+  color: #b45309;
+}
+
 .analog-wrap {
   margin-top: 0;
   text-align: center;
